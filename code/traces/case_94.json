@@ -1,0 +1,177 @@
+{
+ "case_id": "case_94",
+ "model": "gemini-3.5-flash-lite",
+ "model_calls": [
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 3229,
+   "output": 22,
+   "cache_read": 5519,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 2108,
+   "output": 23,
+   "cache_read": 6698,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 2098,
+   "output": 29,
+   "cache_read": 6763,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 2102,
+   "output": 29,
+   "cache_read": 6821,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 2098,
+   "output": 910,
+   "cache_read": 6885,
+   "cache_write": 0
+  }
+ ],
+ "validation_rounds": [
+  {
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "plan": {
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_71",
+    "scope": {
+     "scope_id": "scope_692"
+    },
+    "allocation_usd": 150.0
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_71",
+    "scope": {
+     "scope_id": "scope_692"
+    },
+    "spend_usd": 492.75,
+    "qualifying_outcomes": 70,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.04,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "invalid_campaign_code_rate",
+     "value": 7.84,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_72",
+    "scope": {
+     "scope_id": "scope_690"
+    },
+    "spend_usd": 492.75,
+    "qualifying_outcomes": 40,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 12.32,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "invalid_campaign_code_rate",
+     "value": 8.14,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "scope_692",
+    "detail": "Eligible scope for Nashik desktop/web with max spend USD 150."
+   },
+   {
+    "source_id": "delivery_1373",
+    "detail": "Ad 71 delivered in scope 692, yielding 70 confirmed outcomes at cost per outcome USD 7.04 and secondary invalid campaign code rate 7.84% (meets limit <= 10%)."
+   },
+   {
+    "source_id": "scope_690",
+    "detail": "Eligible scope for Parbhani desktop/web with max spend USD 150."
+   },
+   {
+    "source_id": "delivery_1371",
+    "detail": "Ad 72 delivered in scope_690, yielding 40 confirmed outcomes at cost per outcome USD 12.32 and secondary invalid campaign code rate 8.14% (meets limit <= 10%)."
+   }
+  ],
+  "rationale": "The campaign has two eligible scopes: scope_690 (Parbhani desktop/web) and scope_692 (Nashik desktop/web). Between the two eligible and passing scopes, Nashik desktop/web (scope_692) running ad_71 achieved the most efficient cost per verified in-store purchase at $7.04 (with an invalid campaign code rate of 7.84%, well below the 10% limit). Therefore, the full $150 budget is allocated to scope_692 up to its max spend limit."
+ },
+ "calls": [
+  {
+   "tool": "read_brief",
+   "input": {
+    "campaign_id": "campaign_16"
+   },
+   "output": "[prefetched into first message]"
+  },
+  {
+   "tool": "get_case_evidence",
+   "input": {},
+   "output": "[prefetched into first message: 8314 chars]"
+  },
+  {
+   "tool": "sql_query",
+   "input": {
+    "sql": "SELECT * FROM sqlite_master;"
+   },
+   "output": "{\"columns\":[\"type\",\"name\",\"tbl_name\",\"rootpage\",\"sql\"],\"rows\":[],\"truncated\":false}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "492.75 / 70"
+   },
+   "output": "{\"result\":7.039285714285715}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "60.0 / 765.0 * 100"
+   },
+   "output": "{\"result\":7.8431372549019605}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "35.0 / 430.0 * 100"
+   },
+   "output": "{\"result\":8.13953488372093}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 1
+   },
+   "output": "{\"ok\":true,\"warnings\":[]}"
+  }
+ ]
+}

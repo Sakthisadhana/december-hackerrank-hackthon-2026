@@ -1,0 +1,175 @@
+{
+ "case_id": "case_375",
+ "model": "gemini-3.1-flash-lite",
+ "model_calls": [
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 4398,
+   "output": 19,
+   "cache_read": 4070,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 2423,
+   "output": 19,
+   "cache_read": 6098,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 2483,
+   "output": 1050,
+   "cache_read": 6091,
+   "cache_write": 0
+  }
+ ],
+ "validation_rounds": [
+  {
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "plan": {
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_113",
+    "scope": {
+     "scope_id": "scope_1415"
+    },
+    "allocation_usd": 82.0
+   },
+   {
+    "ad_variant_id": "ad_114",
+    "scope": {
+     "scope_id": "scope_1416"
+    },
+    "allocation_usd": 48.0
+   }
+  ],
+  "unallocated_budget_usd": 15.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_113",
+    "scope": {
+     "scope_id": "scope_1415"
+    },
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.51,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "post_publish_verification_failure_rate",
+     "value": 7.69,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_114",
+    "scope": {
+     "scope_id": "scope_1416"
+    },
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 10.06,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "post_publish_verification_failure_rate",
+     "value": 7.45,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": null,
+    "element": "workflow check timing",
+    "proposed_change": "Test placing the workflow check at the beginning versus the end of the ad.",
+    "reference": "ad_113 and ad_114 copy",
+    "reason": "The client wants to determine the optimal placement of the workflow check in the ad to improve outcomes.",
+    "source_id": "case_375"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "workflow check at start",
+     "workflow check at end"
+    ],
+    "varied": [
+     "timing of workflow check"
+    ],
+    "held_fixed": [
+     "audience",
+     "placement",
+     "offer"
+    ],
+    "decision_rule": "Switch to the variant that results in a lower cost per verified first published working project while maintaining a post-publish verification failure rate of <= 10%."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "ad-limit_554",
+    "detail": "Effective ad limit for ad_113 in scope_1415 is $82.0."
+   },
+   {
+    "source_id": "ad-limit_555",
+    "detail": "Effective ad limit for ad_114 in scope_1416 is $63.0."
+   },
+   {
+    "source_id": "case_375",
+    "detail": "Shared cap for ad_113 and ad_114 is $130."
+   }
+  ],
+  "rationale": "Ad_113 is more cost-effective than ad_114 ($6.51 vs $10.06 per outcome). I have allocated the maximum allowed by the ad limit for ad_113 ($82) and the remainder of the shared $130 cap to ad_114 ($48). The remaining $15 of the $145 budget is left unallocated as the shared cap is $130."
+ },
+ "calls": [
+  {
+   "tool": "read_brief",
+   "input": {
+    "campaign_id": "campaign_24"
+   },
+   "output": "[prefetched into first message]"
+  },
+  {
+   "tool": "get_case_evidence",
+   "input": {},
+   "output": "[prefetched into first message: 7194 chars]"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "42/546"
+   },
+   "output": "{\"result\":0.07692307692307693}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "42/564"
+   },
+   "output": "{\"result\":0.07446808510638298}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 1
+   },
+   "output": "{\"ok\":true,\"warnings\":[]}"
+  }
+ ]
+}

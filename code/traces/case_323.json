@@ -1,0 +1,149 @@
+{
+ "case_id": "case_323",
+ "model": "gemini-3.1-flash-lite",
+ "model_calls": [
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 4513,
+   "output": 23,
+   "cache_read": 4070,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 2540,
+   "output": 23,
+   "cache_read": 6098,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 4632,
+   "output": 838,
+   "cache_read": 4061,
+   "cache_write": 0
+  }
+ ],
+ "validation_rounds": [
+  {
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "plan": {
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_01",
+    "scope": {
+     "scope_id": "scope_490"
+    },
+    "allocation_usd": 120
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_01",
+    "scope": {
+     "scope_id": "scope_490"
+    },
+    "spend_usd": 111.83,
+    "qualifying_outcomes": 27,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.14,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "kit_eligibility_rejection_rate",
+     "value": 9.3,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_05",
+    "scope": {
+     "scope_id": "scope_490"
+    },
+    "spend_usd": 111.83,
+    "qualifying_outcomes": 17,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.58,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "kit_eligibility_rejection_rate",
+     "value": 9.62,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "delivery_1061",
+    "detail": "Ad 01 performance in NYC (scope_490) with 27 confirmed outcomes at $4.14 cost per outcome."
+   },
+   {
+    "source_id": "delivery_1062",
+    "detail": "Ad 05 performance in NYC (scope_490) with 17 confirmed outcomes at $6.58 cost per outcome."
+   },
+   {
+    "source_id": "secondary-report_1130",
+    "detail": "Ad 01 secondary metric (rejection rate) is 9.3%, meeting the 12% limit."
+   },
+   {
+    "source_id": "secondary-report_1131",
+    "detail": "Ad 05 secondary metric (rejection rate) is 9.62%, meeting the 12% limit."
+   }
+  ],
+  "rationale": "Ad 01 significantly outperforms Ad 05 in cost per confirmed eligible kit request ($4.14 vs $6.58) while both remain well within the 12% eligibility rejection rate limit. Therefore, the remaining $120 budget is allocated to Ad 01 in New York City (scope_490)."
+ },
+ "calls": [
+  {
+   "tool": "read_brief",
+   "input": {
+    "campaign_id": "campaign_01"
+   },
+   "output": "[prefetched into first message]"
+  },
+  {
+   "tool": "get_case_evidence",
+   "input": {},
+   "output": "[prefetched into first message: 8031 chars]"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "111.83 / 27"
+   },
+   "output": "{\"result\":4.141851851851852}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "111.83 / 17"
+   },
+   "output": "{\"result\":6.578235294117647}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 1
+   },
+   "output": "{\"ok\":true,\"warnings\":[]}"
+  }
+ ]
+}

@@ -1,0 +1,127 @@
+{
+ "case_id": "case_297",
+ "model": "gemini-3.1-flash-lite",
+ "model_calls": [
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 5532,
+   "output": 18,
+   "cache_read": 4073,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 5575,
+   "output": 722,
+   "cache_read": 4068,
+   "cache_write": 0
+  }
+ ],
+ "validation_rounds": [
+  {
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "plan": {
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_127",
+    "scope": {
+     "scope_id": "scope_831"
+    },
+    "allocation_usd": 160
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_127",
+    "scope": {
+     "scope_id": "scope_831"
+    },
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.28,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "featured_bar_substitution_rate",
+     "value": 8.21,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_128",
+    "scope": {
+     "scope_id": "scope_832"
+    },
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.08,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "featured_bar_substitution_rate",
+     "value": 8.33,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "scope_831",
+    "detail": "Scope 831 is eligible for spend."
+   },
+   {
+    "source_id": "delivery_1592",
+    "detail": "Ad 127 in scope 831 has a cost per outcome of 6.28 USD."
+   },
+   {
+    "source_id": "delivery_1595",
+    "detail": "Ad 128 in scope 832 has a cost per outcome of 5.08 USD."
+   }
+  ],
+  "rationale": "Scope 831 is the only eligible scope with remaining budget capacity (max_spend_usd 160). Among eligible ads in this scope, ad_127 is the most efficient (6.28 USD per outcome) and meets the secondary substitution rate limit. While ad_128 is more efficient in scope 832, that scope has a max_spend_usd of 0.0, making it ineligible for further investment."
+ },
+ "calls": [
+  {
+   "tool": "read_brief",
+   "input": {
+    "campaign_id": "campaign_27"
+   },
+   "output": "[prefetched into first message]"
+  },
+  {
+   "tool": "get_case_evidence",
+   "input": {},
+   "output": "[prefetched into first message: 10445 chars]"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "160.0"
+   },
+   "output": "{\"result\":160.0}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 1
+   },
+   "output": "{\"ok\":true,\"warnings\":[]}"
+  }
+ ]
+}

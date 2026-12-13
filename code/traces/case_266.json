@@ -1,0 +1,180 @@
+{
+ "case_id": "case_266",
+ "model": "gemini-3.1-flash-lite",
+ "model_calls": [
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 4387,
+   "output": 23,
+   "cache_read": 4070,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 2414,
+   "output": 23,
+   "cache_read": 6098,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 2477,
+   "output": 22,
+   "cache_read": 6091,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 2526,
+   "output": 961,
+   "cache_read": 6084,
+   "cache_write": 0
+  }
+ ],
+ "validation_rounds": [
+  {
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "plan": {
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_54",
+    "scope": {
+     "scope_id": "scope_810"
+    },
+    "allocation_usd": 65
+   }
+  ],
+  "unallocated_budget_usd": 65,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_54",
+    "scope": {
+     "scope_id": "scope_810"
+    },
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.02,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "qualified_demo_no_show_rate",
+     "value": 17.97,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 20,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_55",
+    "scope": {
+     "scope_id": "scope_810"
+    },
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 13.04,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "qualified_demo_no_show_rate",
+     "value": 15.56,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 20,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_55",
+    "scope": {
+     "scope_id": "scope_811"
+    },
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 24.25,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "qualified_demo_no_show_rate",
+     "value": 17.71,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 20,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "delivery_1560",
+    "detail": "Ad 54 in scope 810 had 52 outcomes at $7.02 cost per outcome."
+   },
+   {
+    "source_id": "secondary-report_1629",
+    "detail": "Ad 54 in scope 810 had a 17.97% no-show rate, meeting the 20% limit."
+   },
+   {
+    "source_id": "delivery_1561",
+    "detail": "Ad 55 in scope 810 had 28 outcomes at $13.04 cost per outcome."
+   },
+   {
+    "source_id": "delivery_1562",
+    "detail": "Ad 55 in scope 811 had 16 outcomes at $24.25 cost per outcome."
+   }
+  ],
+  "rationale": "Ad 54 in the Northeast (scope 810) is the most efficient performer with a cost per outcome of $7.02, well below the other options and meeting the secondary no-show rate limit. I have allocated the full $65 limit for this ad in this scope. Other options are significantly less cost-effective, so the remaining budget is left unallocated."
+ },
+ "calls": [
+  {
+   "tool": "read_brief",
+   "input": {
+    "campaign_id": "campaign_12"
+   },
+   "output": "[prefetched into first message]"
+  },
+  {
+   "tool": "get_case_evidence",
+   "input": {},
+   "output": "[prefetched into first message: 7761 chars]"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "365.16 / 52"
+   },
+   "output": "{\"result\":7.022307692307693}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "365.16 / 28"
+   },
+   "output": "{\"result\":13.041428571428572}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "388.0 / 16"
+   },
+   "output": "{\"result\":24.25}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 1
+   },
+   "output": "{\"ok\":true,\"warnings\":[]}"
+  }
+ ]
+}

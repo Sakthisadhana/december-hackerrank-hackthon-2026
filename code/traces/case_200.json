@@ -1,0 +1,181 @@
+{
+ "case_id": "case_200",
+ "model": "gemini-3.5-flash-lite",
+ "model_calls": [
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 8787,
+   "output": 22,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 2747,
+   "output": 40,
+   "cache_read": 6098,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 2976,
+   "output": 16,
+   "cache_read": 6092,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 3016,
+   "output": 997,
+   "cache_read": 6086,
+   "cache_write": 0
+  }
+ ],
+ "validation_rounds": [
+  {
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "plan": {
+  "allocations_json": [],
+  "unallocated_budget_usd": 160.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_81",
+    "scope": {
+     "scope_id": "scope_200"
+    },
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 10.13,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "substitution_rate",
+     "value": 8.85,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_170",
+    "scope": {
+     "scope_id": "scope_200"
+    },
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.99,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "substitution_rate",
+     "value": null,
+     "unit": "percent",
+     "status": "pending",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": null
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_170",
+    "element": "copy opening",
+    "proposed_change": "Keep the proposed opening line ('Check grocery delivery for your ZIP code before building a basket.') pending secondary settlement.",
+    "reference": "ad_170 ad_copy",
+    "reason": "Improves cost per fulfilled first grocery order from $10.13 to $5.99, but secondary substitution rate is pending until 2026-07-09.",
+    "source_id": "delivery_635"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_200",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "added opening copy line in ad_170 versus control ad_81"
+    ],
+    "held_fixed": [
+     "Atlanta audience",
+     "platform",
+     "placement",
+     "delivery dates",
+     "media asset",
+     "offer",
+     "total arm spend"
+    ],
+    "finding": "Arm B (ad_170) achieved a lower cost per fulfilled first grocery order ($5.99 vs $10.13), but its secondary substitution rate report is pending settlement until 2026-07-09."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "delivery_634",
+    "detail": "Arm A (ad_81) delivered 78 confirmed outcomes at $10.13 CPO with an 8.85% substitution rate in Atlanta scope_200."
+   },
+   {
+    "source_id": "delivery_635",
+    "detail": "Arm B (ad_170) delivered 132 confirmed outcomes at $5.99 CPO in Atlanta scope_200, with secondary substitution rate status pending until 2026-07-09."
+   },
+   {
+    "source_id": "ab-test_200",
+    "detail": "A/B test comparison between control ad_81 and treatment ad_170 in Atlanta."
+   }
+  ],
+  "rationale": "The team cannot apply the proposed creative edit before the next flight because the secondary substitution rate for ad_170 is pending until 2026-07-09, which is past the decision deadline of 2026-07-08 and violates the decision rules against funding ads with pending secondary metrics. Consequently, no rollout allocation is made today, leaving the $160 budget unallocated. Once the secondary metric settles and meets the <=10% limit, ad_170 can be funded."
+ },
+ "calls": [
+  {
+   "tool": "read_brief",
+   "input": {
+    "campaign_id": "campaign_18"
+   },
+   "output": "[prefetched into first message]"
+  },
+  {
+   "tool": "get_case_evidence",
+   "input": {},
+   "output": "[prefetched into first message: 9109 chars]"
+  },
+  {
+   "tool": "sql_query",
+   "input": {
+    "sql": "SELECT * FROM sqlite_master;"
+   },
+   "output": "{\"columns\":[\"type\",\"name\",\"tbl_name\",\"rootpage\",\"sql\"],\"rows\":[],\"truncated\":false}"
+  },
+  {
+   "tool": "compare_rates",
+   "input": {
+    "n_a": 678,
+    "success_b": 53,
+    "success_a": 60,
+    "n_b": 528
+   },
+   "output": "{\"rate_a\":0.08849557522123894,\"rate_b\":0.10037878787878787,\"diff\":-0.011883212657548936,\"ci95\":[-0.045260913861570364,0.02149448854647249],\"p_value\":0.4823233329600449,\"supports_difference\":false,\"note\":\"Small samples rarely support a winner; say so and propose a test instead of over-claiming.\"}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "160"
+   },
+   "output": "{\"result\":160}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 1
+   },
+   "output": "{\"ok\":true,\"warnings\":[]}"
+  }
+ ]
+}

@@ -1,0 +1,131 @@
+{
+ "case_id": "case_214",
+ "model": "gemini-3.5-flash-lite",
+ "model_calls": [
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 12434,
+   "output": 22,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 2306,
+   "output": 818,
+   "cache_read": 10186,
+   "cache_write": 0
+  }
+ ],
+ "validation_rounds": [
+  {
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "plan": {
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_86",
+    "scope": {
+     "scope_id": "scope_778"
+    },
+    "allocation_usd": 120
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_86",
+    "scope": {
+     "scope_id": "scope_778"
+    },
+    "spend_usd": 956.3,
+    "qualifying_outcomes": 230,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.16,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_order_delivery_failure_rate",
+     "value": 7.73,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_85",
+    "scope": {
+     "scope_id": "scope_778"
+    },
+    "spend_usd": 956.3,
+    "qualifying_outcomes": 100,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 9.56,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_order_delivery_failure_rate",
+     "value": 6.9,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "scope_778",
+    "detail": "Eligible scope with max_spend_usd of 120.0."
+   },
+   {
+    "source_id": "delivery_1508",
+    "detail": "Ad ad_86 in scope_778 achieved 230 qualifying outcomes at $4.16 per outcome, meeting the secondary limit of 7.73% <= 10%."
+   },
+   {
+    "source_id": "delivery_1507",
+    "detail": "Ad ad_85 in scope_778 achieved 100 qualifying outcomes at $9.56 per outcome, meeting the secondary limit of 6.9% <= 10%."
+   }
+  ],
+  "rationale": "Only scope_778 is eligible (eligible = 1) among the case scopes. Within scope_778, ad_86 achieves the lowest cost per qualifying outcome ($4.16) while comfortably meeting the secondary limit of 7.73% delivery failure rate (<= 10%). Allocating the full $120 budget to ad_86 in scope_778 maximizes efficient qualified delivery."
+ },
+ "calls": [
+  {
+   "tool": "read_brief",
+   "input": {
+    "campaign_id": "campaign_19"
+   },
+   "output": "[prefetched into first message]"
+  },
+  {
+   "tool": "get_case_evidence",
+   "input": {},
+   "output": "[prefetched into first message: 19578 chars]"
+  },
+  {
+   "tool": "sql_query",
+   "input": {
+    "sql": "SELECT * FROM sqlite_master;"
+   },
+   "output": "{\"columns\":[\"type\",\"name\",\"tbl_name\",\"rootpage\",\"sql\"],\"rows\":[],\"truncated\":false}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 1
+   },
+   "output": "{\"ok\":true,\"warnings\":[]}"
+  }
+ ]
+}

@@ -1,0 +1,154 @@
+{
+ "case_id": "case_270",
+ "model": "gemini-3.1-flash-lite",
+ "model_calls": [
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 6597,
+   "output": 22,
+   "cache_read": 4075,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 2584,
+   "output": 22,
+   "cache_read": 8143,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 2646,
+   "output": 22,
+   "cache_read": 8136,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 2709,
+   "output": 877,
+   "cache_read": 8128,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 3626,
+   "output": 549,
+   "cache_read": 8127,
+   "cache_write": 0
+  }
+ ],
+ "validation_rounds": [
+  {
+   "errors": [
+    "scope_813: allocated 135.0 exceeds scope cap 0.0"
+   ],
+   "warnings": []
+  },
+  {
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "plan": {
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_102",
+    "scope": {
+     "scope_id": "scope_812"
+    },
+    "allocation_usd": 135
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_102",
+    "scope": {
+     "scope_id": "scope_812"
+    },
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 8.92,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "paid_pickup_cancellation_rate",
+     "value": 5.08,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "scope_812",
+    "detail": "Scope 812 (Los Angeles, mobile) is eligible with a max spend of 135 USD."
+   },
+   {
+    "source_id": "delivery_1563",
+    "detail": "Ad 102 in scope 812 achieved a cost per fulfilled order of $8.92."
+   },
+   {
+    "source_id": "secondary-report_1632",
+    "detail": "Ad 102 in scope 812 has a cancellation rate of 5.08%, meeting the 8% limit."
+   }
+  ],
+  "rationale": "Scope 813 has a max spend of 0, making it ineligible for further spend. Scope 812 is the most efficient eligible scope with a remaining capacity of 135 USD. Ad 102 in scope 812 is the most efficient ad in that scope, meeting the secondary cancellation rate limit."
+ },
+ "calls": [
+  {
+   "tool": "read_brief",
+   "input": {
+    "campaign_id": "campaign_22"
+   },
+   "output": "[prefetched into first message]"
+  },
+  {
+   "tool": "get_case_evidence",
+   "input": {},
+   "output": "[prefetched into first message: 13585 chars]"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "135 / 7.04"
+   },
+   "output": "{\"result\":19.176136363636363}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "135 / 8.92"
+   },
+   "output": "{\"result\":15.134529147982063}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "135 / 9.36"
+   },
+   "output": "{\"result\":14.423076923076923}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 1
+   },
+   "output": "{\"validation_errors\":[\"scope_813: allocated 135.0 exceeds scope cap 0.0\"]}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 2
+   },
+   "output": "{\"ok\":true,\"warnings\":[]}"
+  }
+ ]
+}

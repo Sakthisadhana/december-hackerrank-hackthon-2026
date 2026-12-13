@@ -1,0 +1,185 @@
+{
+ "case_id": "case_406",
+ "model": "gemini-3.1-flash-lite",
+ "model_calls": [
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 4464,
+   "output": 25,
+   "cache_read": 4070,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 2494,
+   "output": 25,
+   "cache_read": 6098,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 2558,
+   "output": 25,
+   "cache_read": 6091,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 2622,
+   "output": 1004,
+   "cache_read": 6085,
+   "cache_write": 0
+  }
+ ],
+ "validation_rounds": [
+  {
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "plan": {
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_114",
+    "scope": {
+     "scope_id": "scope_534"
+    },
+    "allocation_usd": 72
+   }
+  ],
+  "unallocated_budget_usd": 73,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_113",
+    "scope": {
+     "scope_id": "scope_534"
+    },
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": null,
+     "unit": "USD",
+     "status": "pending"
+    },
+    "secondary": {
+     "name": "post_publish_verification_failure_rate",
+     "value": 7.41,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_114",
+    "scope": {
+     "scope_id": "scope_534"
+    },
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 8.37,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "post_publish_verification_failure_rate",
+     "value": 7.48,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_113",
+    "element": "copy",
+    "proposed_change": "Test a version with a clear call to action (CTA) like 'Start Building Now' to improve conversion, as the current version lacks a specific CTA.",
+    "reference": "ad_catalog"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "ad_113 (current)",
+     "ad_113 (with CTA)"
+    ],
+    "varied": [
+     "CTA"
+    ],
+    "held_fixed": [
+     "audience",
+     "placement",
+     "offer",
+     "video"
+    ],
+    "decision_rule": "Switch to the new creative if it achieves a lower cost per verified first published project while maintaining a post-publish verification failure rate <= 10%."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "delivery_1127",
+    "detail": "ad_113 in scope_534 has pending outcome status."
+   },
+   {
+    "source_id": "delivery_1128",
+    "detail": "ad_114 in scope_534 has confirmed cost_per_outcome of 8.37 USD."
+   },
+   {
+    "source_id": "secondary-report_1196",
+    "detail": "ad_113 in scope_534 has a confirmed failure rate of 7.41%."
+   },
+   {
+    "source_id": "secondary-report_1197",
+    "detail": "ad_114 in scope_534 has a confirmed failure rate of 7.48%."
+   }
+  ],
+  "rationale": "Ad_114 is currently performing well with a confirmed cost per outcome of $8.37 and meets the secondary limit. Ad_113's outcome is still pending, so we are prioritizing the proven performer (ad_114) within its effective ad limit. A creative test for ad_113 is proposed to address the lack of a clear CTA, which may be contributing to the disappointing launch performance."
+ },
+ "calls": [
+  {
+   "tool": "read_brief",
+   "input": {
+    "campaign_id": "campaign_24"
+   },
+   "output": "[prefetched into first message]"
+  },
+  {
+   "tool": "get_case_evidence",
+   "input": {},
+   "output": "[prefetched into first message: 7722 chars]"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "34 / 459 * 100"
+   },
+   "output": "{\"result\":7.4074074074074066}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "24 / 321 * 100"
+   },
+   "output": "{\"result\":7.476635514018691}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "16 / 220 * 100"
+   },
+   "output": "{\"result\":7.2727272727272725}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 1
+   },
+   "output": "{\"ok\":true,\"warnings\":[]}"
+  }
+ ]
+}

@@ -1,0 +1,145 @@
+{
+ "case_id": "case_362",
+ "model": "gemini-3.1-flash-lite",
+ "model_calls": [
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 5426,
+   "output": 49,
+   "cache_read": 4072,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 3466,
+   "output": 51,
+   "cache_read": 6103,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 3579,
+   "output": 737,
+   "cache_read": 6097,
+   "cache_write": 0
+  }
+ ],
+ "validation_rounds": [
+  {
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "plan": {
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_37",
+    "scope": {
+     "scope_id": "scope_874"
+    },
+    "allocation_usd": 155
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_37",
+    "scope": {
+     "scope_id": "scope_874"
+    },
+    "spend_usd": 684.08,
+    "qualifying_outcomes": 120,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.7,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "invalid_estimate_rate",
+     "value": 5.67,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_38",
+    "scope": {
+     "scope_id": "scope_874"
+    },
+    "spend_usd": 684.08,
+    "qualifying_outcomes": 56,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 12.22,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "invalid_estimate_rate",
+     "value": 5.13,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "scope_874",
+    "detail": "Only scope_874 is eligible for the campaign."
+   },
+   {
+    "source_id": "delivery_1656",
+    "detail": "Ad 37 in scope 874 has a cost per outcome of $5.70."
+   },
+   {
+    "source_id": "delivery_1657",
+    "detail": "Ad 38 in scope 874 has a cost per outcome of $12.22."
+   }
+  ],
+  "rationale": "Only scope_874 is eligible for this campaign. Within this scope, ad_37 is significantly more efficient than ad_38, with a cost per outcome of $5.70 compared to $12.22, while both meet the secondary limit of 8% invalid estimate rate."
+ },
+ "calls": [
+  {
+   "tool": "read_brief",
+   "input": {
+    "campaign_id": "campaign_08"
+   },
+   "output": "[prefetched into first message]"
+  },
+  {
+   "tool": "get_case_evidence",
+   "input": {},
+   "output": "[prefetched into first message: 10465 chars]"
+  },
+  {
+   "tool": "sql_query",
+   "input": {
+    "sql": "SELECT scope_id, eligible FROM scopes WHERE scope_id IN ('scope_874', 'scope_875', 'scope_876')"
+   },
+   "output": "{\"error\":\"no such table: scopes\"}"
+  },
+  {
+   "tool": "sql_query",
+   "input": {
+    "sql": "SELECT scope_id, eligible FROM case_scopes WHERE scope_id IN ('scope_874', 'scope_875', 'scope_876')"
+   },
+   "output": "{\"columns\":[\"scope_id\",\"eligible\"],\"rows\":[[\"scope_874\",1],[\"scope_875\",0],[\"scope_876\",0]],\"truncated\":false}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 1
+   },
+   "output": "{\"ok\":true,\"warnings\":[]}"
+  }
+ ]
+}

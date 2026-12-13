@@ -1,0 +1,189 @@
+{
+ "case_id": "case_388",
+ "model": "gemini-3.1-flash-lite",
+ "model_calls": [
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 8150,
+   "output": 22,
+   "cache_read": 4077,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 3259,
+   "output": 22,
+   "cache_read": 10189,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 2467,
+   "output": 1110,
+   "cache_read": 12222,
+   "cache_write": 0
+  }
+ ],
+ "validation_rounds": [
+  {
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "plan": {
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_216",
+    "scope": {
+     "scope_id": "scope_1273"
+    },
+    "allocation_usd": 120
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_216",
+    "scope": {
+     "scope_id": "scope_1273"
+    },
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.47,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_order_delivery_failure_rate",
+     "value": 7.46,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_217",
+    "scope": {
+     "scope_id": "scope_1273"
+    },
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.38,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_order_delivery_failure_rate",
+     "value": 7.81,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_216",
+    "element": "CTA",
+    "proposed_change": "Test 'See first-order offer' CTA against current 'Shop Now' CTA.",
+    "reference": "ad_87",
+    "reason": "The current CTA is generic; testing a more specific offer-focused CTA may improve conversion.",
+    "source_id": "ad_87"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_388",
+    "arms": [
+     "arm_01 (ad_217)",
+     "arm_02 (ad_216)"
+    ],
+    "varied": [
+     "Language of ad copy (English vs Telugu)"
+    ],
+    "held_fixed": [
+     "Audience",
+     "Placement",
+     "Offer",
+     "Destination",
+     "CTA"
+    ],
+    "finding": "The English copy (ad_216) performed better with a cost per outcome of $5.47 compared to $7.38 for the Telugu copy (ad_217). Both met the secondary limit."
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "Current CTA (Shop Now)",
+     "Proposed CTA (See first-order offer)"
+    ],
+    "varied": [
+     "CTA"
+    ],
+    "held_fixed": [
+     "English copy (ad_216)",
+     "Audience",
+     "Placement",
+     "Offer",
+     "Destination"
+    ],
+    "decision_rule": "Switch if the new CTA lowers the cost per first app order while maintaining a delivery failure rate <= 10%."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "ab-test_388",
+    "detail": "Completed A/B test comparing English and Telugu copy."
+   },
+   {
+    "source_id": "ad_216",
+    "detail": "English ad variant used for rollout."
+   },
+   {
+    "source_id": "ad_87",
+    "detail": "Reference for alternative CTA."
+   }
+  ],
+  "rationale": "Ad_216 (English) outperformed ad_217 (Telugu) in cost per outcome ($5.47 vs $7.38) while both remained within the 10% delivery failure rate limit. I have allocated the full $120 budget to ad_216 in Hyderabad. A follow-up test is proposed to evaluate a more specific CTA."
+ },
+ "calls": [
+  {
+   "tool": "read_brief",
+   "input": {
+    "campaign_id": "campaign_19"
+   },
+   "output": "[prefetched into first message]"
+  },
+  {
+   "tool": "get_case_evidence",
+   "input": {},
+   "output": "[prefetched into first message: 19923 chars]"
+  },
+  {
+   "tool": "inspect_creative",
+   "input": {
+    "ad_id": "ad_216"
+   },
+   "output": "{\"ad_id\":\"ad_216\",\"ad_source\":\"campaign\",\"brand\":\"Flipkart\",\"cta\":\"Shop Now\",\"ad_copy\":\"New to Flipkart? Check the first-order offer in the app and shop styles that can be delivered to your PIN code.\",\"media_path\":\"media/flipkart/apparel-first-order-2747340085716616.jpg\",\"media\":\"image shown\"}"
+  },
+  {
+   "tool": "inspect_creative",
+   "input": {
+    "ad_id": "ad_217"
+   },
+   "output": "{\"ad_id\":\"ad_217\",\"ad_source\":\"campaign\",\"brand\":\"Flipkart\",\"cta\":\"Shop Now\",\"ad_copy\":\"ఫ్లిప్‌కార్ట్‌లో కొత్తవారా? యాప్‌లో మొదటి ఆర్డర్ ఆఫర్ చూసి, మీ పిన్‌కోడ్‌కు డెలివరీ అయ్యే స్టైల్స్‌ను ఎంచుకోండి.\",\"media_path\":\"media/flipkart/apparel-first-order-2747340085716616.jpg\",\"media\":\"image shown\"}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 1
+   },
+   "output": "{\"ok\":true,\"warnings\":[]}"
+  }
+ ]
+}

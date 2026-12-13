@@ -1,0 +1,185 @@
+{
+ "case_id": "case_294",
+ "model": "gemini-3.1-flash-lite",
+ "model_calls": [
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 5019,
+   "output": 23,
+   "cache_read": 4071,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 5064,
+   "output": 23,
+   "cache_read": 4067,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 3078,
+   "output": 23,
+   "cache_read": 6094,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 3126,
+   "output": 1011,
+   "cache_read": 6088,
+   "cache_write": 0
+  }
+ ],
+ "validation_rounds": [
+  {
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "plan": {
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_152",
+    "scope": {
+     "scope_id": "scope_150"
+    },
+    "allocation_usd": 145
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_152",
+    "scope": {
+     "scope_id": "scope_150"
+    },
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.84,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "number_transfer_failure_rate",
+     "value": 8.66,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_28",
+    "scope": {
+     "scope_id": "scope_150"
+    },
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.97,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "number_transfer_failure_rate",
+     "value": 8.57,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_152",
+    "element": "ad copy and CTA",
+    "proposed_change": "Keep the opening line 'Check all four devices before you start switching your household.' and the 'Learn More' CTA, as they significantly improved performance compared to the control.",
+    "reference": "ad_152 copy"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_294",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "opening line in ad copy",
+     "CTA"
+    ],
+    "held_fixed": [
+     "audience",
+     "platform",
+     "placement",
+     "delivery dates",
+     "media asset",
+     "offer",
+     "total arm spend"
+    ],
+    "finding": "The treatment (ad_152) with the added opening line and 'Learn More' CTA achieved a cost per outcome of $3.84, significantly lower than the control (ad_28) at $7.97, while maintaining a transfer failure rate of 8.66% (well within the 10% limit)."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "ab-test_294",
+    "detail": "Completed A/B test comparing ad_28 and ad_152 in Dallas–Fort Worth."
+   },
+   {
+    "source_id": "outcome-report_1174",
+    "detail": "Confirmed outcomes for ad_152."
+   },
+   {
+    "source_id": "secondary-report_649",
+    "detail": "Confirmed secondary metric for ad_152."
+   }
+  ],
+  "rationale": "The A/B test (ab-test_294) demonstrated that the creative edit in ad_152 (adding an opening line and changing the CTA to 'Learn More') reduced the cost per outcome from $7.97 to $3.84 while keeping the transfer failure rate below the 10% limit. Therefore, I am allocating the entire $145 budget to ad_152 in scope_150."
+ },
+ "calls": [
+  {
+   "tool": "read_brief",
+   "input": {
+    "campaign_id": "campaign_06"
+   },
+   "output": "[prefetched into first message]"
+  },
+  {
+   "tool": "get_case_evidence",
+   "input": {},
+   "output": "[prefetched into first message: 9765 chars]"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "3.84 < 7.97"
+   },
+   "output": "{\"error\":\"unsupported expression\"}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "3.84 < 7.97"
+   },
+   "output": "{\"error\":\"unsupported expression\"}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "7.97 - 3.84"
+   },
+   "output": "{\"result\":4.13}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 1
+   },
+   "output": "{\"ok\":true,\"warnings\":[]}"
+  }
+ ]
+}

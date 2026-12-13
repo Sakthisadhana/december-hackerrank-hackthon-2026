@@ -1,0 +1,185 @@
+{
+ "case_id": "case_157",
+ "model": "gemini-3.5-flash-lite",
+ "model_calls": [
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 4060,
+   "output": 22,
+   "cache_read": 4067,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 2091,
+   "output": 16,
+   "cache_read": 6094,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 2132,
+   "output": 1273,
+   "cache_read": 6087,
+   "cache_write": 0
+  }
+ ],
+ "validation_rounds": [
+  {
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "plan": {
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_98",
+    "scope": {
+     "scope_id": "scope_1141"
+    },
+    "allocation_usd": 130.0
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_97",
+    "scope": {
+     "scope_id": "scope_1141"
+    },
+    "spend_usd": 513.18,
+    "qualifying_outcomes": 114,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.5,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "value": 7.41,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_98",
+    "scope": {
+     "scope_id": "scope_1141"
+    },
+    "spend_usd": 513.18,
+    "qualifying_outcomes": 114,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.5,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "value": 7.02,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_99",
+    "scope": {
+     "scope_id": "scope_1142"
+    },
+    "spend_usd": 625.02,
+    "qualifying_outcomes": 150,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.17,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "value": 7.25,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_98",
+    "element": "ad copy and visual",
+    "proposed_change": "Keep visible with first app order browsing wording and visual ('Shopping PUMA on your phone? Open the app to browse what’s available and place your first app order.').",
+    "reference": "ad_98 copy and media/puma/app-exclusive-drops-1080446293931056.jpg",
+    "reason": "Meets placement review requirements and achieves lower uninstall rate (7.02%) than ad_97 (7.41%) at the same cost per outcome ($4.50).",
+    "source_id": "ad_98"
+   }
+  ],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "scope_1141",
+    "detail": "Eligible scope in Colorado, US for mobile iOS users."
+   },
+   {
+    "source_id": "scope_1142",
+    "detail": "Ineligible scope in Texas (eligible=0)."
+   },
+   {
+    "source_id": "delivery_2045",
+    "detail": "Delivery for ad_98 in scope_1141 with confirmed cost per outcome of $4.50 and 7-day uninstall rate of 7.02%."
+   },
+   {
+    "source_id": "delivery_2044",
+    "detail": "Delivery for ad_97 in scope_1141 with confirmed cost per outcome of $4.50 and 7-day uninstall rate of 7.41%."
+   },
+   {
+    "source_id": "ad_98",
+    "detail": "Ad catalog entry for ad_98 featuring first app order browsing wording and visual."
+   }
+  ],
+  "rationale": "We fund ad_98 in the eligible Colorado scope (scope_1141) up to the full budget of $130.00. Ad_98 satisfies the placement review requirements with first app order browsing wording and visual, achieving a confirmed cost per outcome of $4.50 and an uninstall rate of 7.02%, which comfortably meets the 10% limit and outperforms ad_97's 7.41% uninstall rate."
+ },
+ "calls": [
+  {
+   "tool": "read_brief",
+   "input": {
+    "campaign_id": "campaign_21"
+   },
+   "output": "[prefetched into first message]"
+  },
+  {
+   "tool": "get_case_evidence",
+   "input": {},
+   "output": "[prefetched into first message: 6503 chars]"
+  },
+  {
+   "tool": "sql_query",
+   "input": {
+    "sql": "SELECT * FROM sqlite_master;"
+   },
+   "output": "{\"columns\":[\"type\",\"name\",\"tbl_name\",\"rootpage\",\"sql\"],\"rows\":[],\"truncated\":false}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "130"
+   },
+   "output": "{\"result\":130}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 1
+   },
+   "output": "{\"ok\":true,\"warnings\":[]}"
+  }
+ ]
+}

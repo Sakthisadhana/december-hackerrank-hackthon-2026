@@ -1,0 +1,155 @@
+{
+ "case_id": "case_330",
+ "model": "gemini-3.1-flash-lite",
+ "model_calls": [
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 6219,
+   "output": 24,
+   "cache_read": 4074,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 2194,
+   "output": 24,
+   "cache_read": 8141,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 6311,
+   "output": 24,
+   "cache_read": 4066,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 2309,
+   "output": 703,
+   "cache_read": 8126,
+   "cache_write": 0
+  }
+ ],
+ "validation_rounds": [
+  {
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "plan": {
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_21",
+    "scope": {
+     "scope_id": "scope_848"
+    },
+    "allocation_usd": 67
+   }
+  ],
+  "unallocated_budget_usd": 68,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_21",
+    "scope": {
+     "scope_id": "scope_848"
+    },
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.47,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "rejected_eligible_area_claim_rate",
+     "value": 4.08,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_23",
+    "scope": {
+     "scope_id": "scope_848"
+    },
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 11.32,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "rejected_eligible_area_claim_rate",
+     "value": 5.26,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "delivery_1613",
+    "detail": "ad_21 performance in scope_848"
+   },
+   {
+    "source_id": "delivery_1614",
+    "detail": "ad_23 performance in scope_848"
+   },
+   {
+    "source_id": "scope_848",
+    "detail": "scope_848 spend limit"
+   }
+  ],
+  "rationale": "Ad 21 has a significantly lower cost per confirmed gift claim ($6.47) compared to Ad 23 ($11.32) in the Greater London scope, while both meet the secondary limit. I have allocated the full available budget for scope_848 to Ad 21. No budget was allocated to scope_849 as Ad 23 performed poorly there ($19.24 cost per outcome) and no other eligible ads were available for that scope."
+ },
+ "calls": [
+  {
+   "tool": "read_brief",
+   "input": {
+    "campaign_id": "campaign_04"
+   },
+   "output": "[prefetched into first message]"
+  },
+  {
+   "tool": "get_case_evidence",
+   "input": {},
+   "output": "[prefetched into first message: 13315 chars]"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "6.47 < 11.32"
+   },
+   "output": "{\"error\":\"unsupported expression\"}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "6.47 < 11.32"
+   },
+   "output": "{\"error\":\"unsupported expression\"}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "6.47 - 11.32"
+   },
+   "output": "{\"result\":-4.8500000000000005}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 1
+   },
+   "output": "{\"ok\":true,\"warnings\":[]}"
+  }
+ ]
+}

@@ -1,0 +1,193 @@
+{
+ "case_id": "case_379",
+ "model": "gemini-3.1-flash-lite",
+ "model_calls": [
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 5880,
+   "output": 22,
+   "cache_read": 4073,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 7482,
+   "output": 22,
+   "cache_read": 8153,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 6984,
+   "output": 1194,
+   "cache_read": 14274,
+   "cache_write": 0
+  }
+ ],
+ "validation_rounds": [
+  {
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "plan": {
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_207",
+    "scope": {
+     "scope_id": "scope_1268"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_206",
+    "scope": {
+     "scope_id": "scope_1268"
+    },
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 15.26,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_exercise_test_failure_rate",
+     "value": 8.96,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_207",
+    "scope": {
+     "scope_id": "scope_1268"
+    },
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 11.27,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_exercise_test_failure_rate",
+     "value": 8.7,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_207",
+    "element": "video opening",
+    "proposed_change": "Test an opening that shows the presenter at an open laptop immediately at 00:00, as this is the approved work-session framing.",
+    "reference": "00:00"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_379",
+    "arms": [
+     "arm_01 (ad_206)",
+     "arm_02 (ad_207)"
+    ],
+    "varied": [
+     "CTA",
+     "presentation"
+    ],
+    "held_fixed": [
+     "audience",
+     "placement",
+     "offer"
+    ],
+    "finding": "Ad_207 (arm_02) outperformed ad_206 (arm_01) with a lower cost per outcome ($11.27 vs $15.26) and a slightly lower failure rate (8.7% vs 8.96%). Both met the 12% failure rate limit."
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "current ad_207",
+     "ad_207 with laptop-first opening"
+    ],
+    "varied": [
+     "opening scene"
+    ],
+    "held_fixed": [
+     "audience",
+     "placement",
+     "offer",
+     "CTA"
+    ],
+    "decision_rule": "Switch if the laptop-first opening lowers the cost per first verified agent-change review while keeping the failure rate <= 12%."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "delivery_2219",
+    "detail": "Ad_206 performance in scope_1268."
+   },
+   {
+    "source_id": "delivery_2220",
+    "detail": "Ad_207 performance in scope_1268."
+   },
+   {
+    "source_id": "ab-test_379",
+    "detail": "Completed A/B test comparing ad_206 and ad_207."
+   },
+   {
+    "source_id": "ad-limit_861",
+    "detail": "Ad_206 trafficking handoff and clearance."
+   },
+   {
+    "source_id": "ad-limit_862",
+    "detail": "Ad_207 trafficking handoff and clearance."
+   }
+  ],
+  "rationale": "Ad_207 is the clear winner based on the completed A/B test, providing a lower cost per outcome while remaining well within the secondary failure rate limit. I have allocated the full $125 budget to ad_207. A follow-up test is proposed to optimize the opening scene to better align with the approved work-session framing."
+ },
+ "calls": [
+  {
+   "tool": "read_brief",
+   "input": {
+    "campaign_id": "campaign_29"
+   },
+   "output": "[prefetched into first message]"
+  },
+  {
+   "tool": "get_case_evidence",
+   "input": {},
+   "output": "[prefetched into first message: 12587 chars]"
+  },
+  {
+   "tool": "inspect_creative",
+   "input": {
+    "ad_id": "ad_206"
+   },
+   "output": "{\"ad_id\":\"ad_206\",\"ad_source\":\"campaign\",\"brand\":\"Cursor\",\"cta\":\"Open the starter exercise\",\"ad_copy\":\"Open the assigned starter repository, run the tests, then submit your first review.\",\"media_path\":\"media/cursor/review-agent-work-faster-1594766782215046.mp4\",\"duration_s\":27.9,\"media\":\"video frames shown at seconds [0, 1, 3, 5, 8]\"}"
+  },
+  {
+   "tool": "inspect_creative",
+   "input": {
+    "ad_id": "ad_207"
+   },
+   "output": "{\"ad_id\":\"ad_207\",\"ad_source\":\"campaign\",\"brand\":\"Cursor\",\"cta\":\"Sign Up\",\"ad_copy\":\"Open the assigned starter repository, run the tests, then submit your first review.\",\"media_path\":\"media/cursor/demo-first-review-1533986461599660.mp4\",\"duration_s\":26.4,\"media\":\"video frames shown at seconds [0, 1, 3, 5, 8]\"}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 1
+   },
+   "output": "{\"ok\":true,\"warnings\":[]}"
+  }
+ ]
+}

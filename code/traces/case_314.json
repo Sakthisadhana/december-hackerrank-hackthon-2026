@@ -1,0 +1,155 @@
+{
+ "case_id": "case_314",
+ "model": "gemini-3.1-flash-lite",
+ "model_calls": [
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 4740,
+   "output": 23,
+   "cache_read": 4071,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 2768,
+   "output": 23,
+   "cache_read": 6099,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 4848,
+   "output": 23,
+   "cache_read": 4062,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 2879,
+   "output": 731,
+   "cache_read": 6086,
+   "cache_write": 0
+  }
+ ],
+ "validation_rounds": [
+  {
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "plan": {
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_139",
+    "scope": {
+     "scope_id": "scope_1235"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_139",
+    "scope": {
+     "scope_id": "scope_1235"
+    },
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.53,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "workflow_verification_failure_rate",
+     "value": 10.53,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_140",
+    "scope": {
+     "scope_id": "scope_1235"
+    },
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.04,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "workflow_verification_failure_rate",
+     "value": 9.38,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "delivery_2173",
+    "detail": "Ad 139 in scope 1235 achieved a cost per outcome of $4.53 with a 10.53% failure rate."
+   },
+   {
+    "source_id": "delivery_2174",
+    "detail": "Ad 140 in scope 1235 achieved a cost per outcome of $6.04 with a 9.38% failure rate."
+   },
+   {
+    "source_id": "scope_1235",
+    "detail": "Scope 1235 is the only eligible scope for this campaign."
+   }
+  ],
+  "rationale": "Ad 139 is the most cost-effective option in the only eligible scope (scope_1235) while remaining within the 12% workflow verification failure rate limit. Ad 140 is also eligible and meets the secondary limit but has a higher cost per outcome. Therefore, the entire budget is allocated to ad 139."
+ },
+ "calls": [
+  {
+   "tool": "read_brief",
+   "input": {
+    "campaign_id": "campaign_30"
+   },
+   "output": "[prefetched into first message]"
+  },
+  {
+   "tool": "get_case_evidence",
+   "input": {},
+   "output": "[prefetched into first message: 8823 chars]"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "16/152*100"
+   },
+   "output": "{\"result\":10.526315789473683}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "21/224*100"
+   },
+   "output": "{\"result\":9.375}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "40/436*100"
+   },
+   "output": "{\"result\":9.174311926605505}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 1
+   },
+   "output": "{\"ok\":true,\"warnings\":[]}"
+  }
+ ]
+}

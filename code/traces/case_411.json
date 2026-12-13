@@ -1,0 +1,157 @@
+{
+ "case_id": "case_411",
+ "model": "gemini-3.1-flash-lite",
+ "model_calls": [
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 7709,
+   "output": 40,
+   "cache_read": 4077,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 3829,
+   "output": 974,
+   "cache_read": 8148,
+   "cache_write": 0
+  }
+ ],
+ "validation_rounds": [
+  {
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "plan": {
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_171",
+    "scope": {
+     "scope_id": "scope_202"
+    },
+    "allocation_usd": 120
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_171",
+    "scope": {
+     "scope_id": "scope_202"
+    },
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.81,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_order_delivery_failure_rate",
+     "value": 9.09,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_85",
+    "scope": {
+     "scope_id": "scope_202"
+    },
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.63,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_order_delivery_failure_rate",
+     "value": 9.09,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_171",
+    "element": "ad copy",
+    "proposed_change": "Keep the opening line 'Check delivery for your PIN code before browsing the first-order offer.' as it significantly improved performance over the control.",
+    "reference": "ad_171 copy"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_411",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "opening line in ad copy"
+    ],
+    "held_fixed": [
+     "audience",
+     "placement",
+     "media asset",
+     "offer",
+     "CTA"
+    ],
+    "finding": "Adding the opening line 'Check delivery for your PIN code before browsing the first-order offer.' reduced the cost per first order from $7.63 to $3.81 while maintaining a delivery failure rate of 9.09%, which is within the 10% limit."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "ab-test_411",
+    "detail": "Completed A/B test comparing ad_85 (control) and ad_171 (treatment) in Hyderabad."
+   },
+   {
+    "source_id": "secondary-report_731",
+    "detail": "Delivery failure rate for ad_85."
+   },
+   {
+    "source_id": "secondary-report_732",
+    "detail": "Delivery failure rate for ad_171."
+   }
+  ],
+  "rationale": "The creative edit in ad_171 (adding a PIN-code check opening line) significantly improved the cost per first order compared to ad_85, while keeping the delivery failure rate within the 10% limit. I am allocating the full $120 budget to ad_171 in Hyderabad (scope_202) to maximize outcomes. Pune (scope_203) is not eligible for this campaign."
+ },
+ "calls": [
+  {
+   "tool": "read_brief",
+   "input": {
+    "campaign_id": "campaign_19"
+   },
+   "output": "[prefetched into first message]"
+  },
+  {
+   "tool": "get_case_evidence",
+   "input": {},
+   "output": "[prefetched into first message: 18227 chars]"
+  },
+  {
+   "tool": "compare_rates",
+   "input": {
+    "n_a": 660,
+    "n_b": 726,
+    "success_b": 66,
+    "success_a": 60
+   },
+   "output": "{\"rate_a\":0.09090909090909091,\"rate_b\":0.09090909090909091,\"diff\":0.0,\"ci95\":[-0.030304332554036882,0.030304332554036882],\"p_value\":1.0,\"supports_difference\":false,\"note\":\"Small samples rarely support a winner; say so and propose a test instead of over-claiming.\"}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 1
+   },
+   "output": "{\"ok\":true,\"warnings\":[]}"
+  }
+ ]
+}

@@ -1,0 +1,187 @@
+{
+ "case_id": "case_117",
+ "model": "gemini-3.5-flash-lite",
+ "model_calls": [
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 5683,
+   "output": 26,
+   "cache_read": 5527,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 2115,
+   "output": 16,
+   "cache_read": 9157,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 2081,
+   "output": 1140,
+   "cache_read": 9225,
+   "cache_write": 0
+  }
+ ],
+ "validation_rounds": [
+  {
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "plan": {
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_21",
+    "scope": {
+     "scope_id": "scope_706"
+    },
+    "allocation_usd": 135.0
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_21",
+    "scope": {
+     "scope_id": "scope_706"
+    },
+    "spend_usd": 627.75,
+    "qualifying_outcomes": 153,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.1,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "rejected_eligible_area_claim_rate",
+     "value": 4.92,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_23",
+    "scope": {
+     "scope_id": "scope_706"
+    },
+    "spend_usd": 627.75,
+    "qualifying_outcomes": 81,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.75,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "rejected_eligible_area_claim_rate",
+     "value": 3.45,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_21",
+    "scope": {
+     "scope_id": "scope_707"
+    },
+    "spend_usd": 627.75,
+    "qualifying_outcomes": 72,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 8.72,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "rejected_eligible_area_claim_res",
+     "value": 5.62,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_23",
+    "scope": {
+     "scope_id": "scope_707"
+    },
+    "spend_usd": 627.75,
+    "qualifying_outcomes": 189,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.32,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "rejected_eligible_area_claim_rate",
+     "value": 3.51,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "scope_706",
+    "detail": "Greater London mobile iOS scope is eligible with max spend USD 135."
+   },
+   {
+    "source_id": "delivery_1393",
+    "detail": "Ad 21 in scope 706 achieved a cost per confirmed free-gift claim of $4.10, meeting the secondary rejected claim rate limit of 8% (actual 4.92%)."
+   }
+  ],
+  "rationale": "To minimize the cost per confirmed free-gift claim while respecting scope eligibility and spend caps, the entire budget of USD 135 is allocated to Ad 21 in scope_706 (Greater London, mobile iOS). This combination delivers the most efficient eligible performance with a confirmed cost per outcome of $4.10 and a rejected claim rate of 4.92%, comfortably satisfying the 8% limit."
+ },
+ "calls": [
+  {
+   "tool": "read_brief",
+   "input": {
+    "campaign_id": "campaign_04"
+   },
+   "output": "[prefetched into first message]"
+  },
+  {
+   "tool": "get_case_evidence",
+   "input": {},
+   "output": "[prefetched into first message: 15863 chars]"
+  },
+  {
+   "tool": "sql_query",
+   "input": {
+    "sql": "SELECT * FROM sqlite_master WHERE type='table';"
+   },
+   "output": "{\"columns\":[\"type\",\"name\",\"tbl_name\",\"rootpage\",\"sql\"],\"rows\":[],\"truncated\":false}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "135"
+   },
+   "output": "{\"result\":135}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 1
+   },
+   "output": "{\"ok\":true,\"warnings\":[]}"
+  }
+ ]
+}

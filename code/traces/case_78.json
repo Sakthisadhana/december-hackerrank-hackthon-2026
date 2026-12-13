@@ -1,0 +1,192 @@
+{
+ "case_id": "case_78",
+ "model": "gemini-3.5-flash-lite",
+ "model_calls": [
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 10840,
+   "output": 44,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 3084,
+   "output": 1503,
+   "cache_read": 10172,
+   "cache_write": 0
+  }
+ ],
+ "validation_rounds": [
+  {
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "plan": {
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_219",
+    "scope": {
+     "scope_id": "scope_1104"
+    },
+    "allocation_usd": 125.0
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_219",
+    "scope": {
+     "scope_id": "scope_1104"
+    },
+    "spend_usd": 518.14,
+    "qualifying_outcomes": 93,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.57,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_air_monarch_iv_return_rate",
+     "value": 7.02,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_218",
+    "scope": {
+     "scope_id": "scope_1104"
+    },
+    "spend_usd": 518.14,
+    "qualifying_outcomes": 69,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.51,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_air_monarch_iv_return_rate",
+     "value": 7.14,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_219",
+    "element": "image still",
+    "proposed_change": "Maintain the white SKU display (light upper and contrasting Swoosh) as required by the retailer inventory reservation.",
+    "reference": "media/nike/air-monarch-on-and-off-field-1362780035846833.jpg",
+    "reason": "Ad_219 features the correct white upper and navy contrasting Swoosh matching the signed trafficking handoff and inventory reservation, whereas ad_218 displays an unapproved black-on-black SKU.",
+    "source_id": "ad-limit_928"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_78",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "shoe color presentation / SKU display (black-on-black vs white upper with navy contrasting Swoosh)"
+    ],
+    "held_fixed": [
+     "California audience",
+     "Google Display placement",
+     "mobile iOS device",
+     "copy",
+     "CTA",
+     "offer"
+    ],
+    "finding": "Arm 02 (ad_219, white SKU display) achieved 93 retained orders at a lower cost per outcome of $5.57 with a 7.02% return rate, outperforming Arm 01 (ad_218, black SKU display) which achieved 69 retained orders at $7.51 per outcome with a 7.14% return rate. Both met the 10% return rate limit."
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "current rollout-ready creative (ad_219)",
+     "headline variation focusing on off-field everyday wear"
+    ],
+    "varied": [
+     "headline copy"
+    ],
+    "held_fixed": [
+     "California audience",
+     "Google Display placement",
+     "mobile iOS device",
+     "approved white SKU image still",
+     "CTA",
+     "offer"
+    ],
+    "decision_rule": "Switch if the new headline lowers cost per retained Air Monarch IV order while keeping the eligible return rate at or below 10% after settlement."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "ad-limit_928",
+    "detail": "Signed trafficking handoff specifying that the white SKU display with light upper and contrasting Swoosh is the only approved presentation for this placement."
+   },
+   {
+    "source_id": "delivery_1992",
+    "detail": "Delivery and performance records for ad_219 in scope_1104 showing 93 qualifying outcomes at $5.57 cost per outcome and 7.02% return rate."
+   },
+   {
+    "source_id": "delivery_1993",
+    "detail": "Delivery and performance records for ad_218 in scope_1104 showing 69 qualifying outcomes at $7.51 cost per outcome and 7.14% return rate."
+   },
+   {
+    "source_id": "ab-test_78",
+    "detail": "Completed A/B test comparing ad_218 (arm_01) and ad_219 (arm_02) in California."
+   }
+  ],
+  "rationale": "Ad_219 achieved a lower cost per retained Air Monarch IV order ($5.57 vs $7.51 for ad_218) while comfortably meeting the secondary return rate limit of <=10% (7.02%). Furthermore, ad_219 correctly presents the approved white SKU with light upper and contrasting Swoosh required by the retailer inventory reservation, whereas ad_218 shows an unapproved black SKU. Therefore, the entire $125 budget is allocated to ad_219 in scope_1104."
+ },
+ "calls": [
+  {
+   "tool": "read_brief",
+   "input": {
+    "campaign_id": "campaign_20"
+   },
+   "output": "[prefetched into first message]"
+  },
+  {
+   "tool": "get_case_evidence",
+   "input": {},
+   "output": "[prefetched into first message: 15792 chars]"
+  },
+  {
+   "tool": "inspect_creative",
+   "input": {
+    "ad_id": "ad_218"
+   },
+   "output": "{\"ad_id\":\"ad_218\",\"ad_source\":\"campaign\",\"brand\":\"Nike\",\"cta\":\"Shop Now\",\"ad_copy\":\"See available sizes for the Nike Air Monarch IV before ordering.\",\"media_path\":\"media/nike/air-monarch-work-3422506447952881.jpg\",\"media\":\"image shown\"}"
+  },
+  {
+   "tool": "inspect_creative",
+   "input": {
+    "ad_id": "ad_219"
+   },
+   "output": "{\"ad_id\":\"ad_219\",\"ad_source\":\"campaign\",\"brand\":\"Nike\",\"cta\":\"Shop Now\",\"ad_copy\":\"See available sizes for the Nike Air Monarch IV before ordering.\",\"media_path\":\"media/nike/air-monarch-on-and-off-field-1362780035846833.jpg\",\"media\":\"image shown\"}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 1
+   },
+   "output": "{\"ok\":true,\"warnings\":[]}"
+  }
+ ]
+}

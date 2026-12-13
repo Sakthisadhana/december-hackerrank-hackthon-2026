@@ -1,0 +1,131 @@
+{
+ "case_id": "case_367",
+ "model": "gemini-3.1-flash-lite",
+ "model_calls": [
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 5983,
+   "output": 20,
+   "cache_read": 4074,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 3989,
+   "output": 741,
+   "cache_read": 6105,
+   "cache_write": 0
+  }
+ ],
+ "validation_rounds": [
+  {
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "plan": {
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_12",
+    "scope": {
+     "scope_id": "scope_880"
+    },
+    "allocation_usd": 65
+   }
+  ],
+  "unallocated_budget_usd": 65,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_12",
+    "scope": {
+     "scope_id": "scope_880"
+    },
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 8.16,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "value": 6.45,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_13",
+    "scope": {
+     "scope_id": "scope_879"
+    },
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.59,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "value": 7.41,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "ad-limit_303",
+    "detail": "Ad ad_12 in scope_880 has a remaining capacity of 65 USD."
+   },
+   {
+    "source_id": "ad-limit_301",
+    "detail": "Ad ad_13 in scope_879 has 0 remaining capacity."
+   },
+   {
+    "source_id": "outcome-report_3501",
+    "detail": "Confirmed outcomes for ad_12 in scope_880."
+   },
+   {
+    "source_id": "secondary-report_1734",
+    "detail": "Confirmed uninstall rate for ad_12 in scope_880."
+   }
+  ],
+  "rationale": "Ad ad_13 in Seattle (scope_879) has no remaining capacity until June 6th. Ad ad_12 in Boston (scope_880) is eligible and has 65 USD of remaining capacity, which we have allocated. The remaining 65 USD of the budget cannot be spent as no other eligible ads have capacity."
+ },
+ "calls": [
+  {
+   "tool": "read_brief",
+   "input": {
+    "campaign_id": "campaign_03"
+   },
+   "output": "[prefetched into first message]"
+  },
+  {
+   "tool": "get_case_evidence",
+   "input": {},
+   "output": "[prefetched into first message: 12378 chars]"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "130 - 65"
+   },
+   "output": "{\"result\":65}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 1
+   },
+   "output": "{\"ok\":true,\"warnings\":[]}"
+  }
+ ]
+}

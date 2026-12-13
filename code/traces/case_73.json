@@ -1,0 +1,172 @@
+{
+ "case_id": "case_73",
+ "model": "gemini-3.5-flash-lite",
+ "model_calls": [
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 8865,
+   "output": 23,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 2822,
+   "output": 23,
+   "cache_read": 6098,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 2883,
+   "output": 1184,
+   "cache_read": 6092,
+   "cache_write": 0
+  }
+ ],
+ "validation_rounds": [
+  {
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "plan": {
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_135",
+    "scope": {
+     "scope_id": "scope_1100"
+    },
+    "allocation_usd": 125.0
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_135",
+    "scope": {
+     "scope_id": "scope_1100"
+    },
+    "spend_usd": 373.04,
+    "qualifying_outcomes": 76,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.91,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_exercise_test_failure_rate",
+     "value": 10.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_136",
+    "scope": {
+     "scope_id": "scope_1100"
+    },
+    "spend_usd": 373.04,
+    "qualifying_outcomes": 60,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.22,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_exercise_test_failure_rate",
+     "value": 9.8,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_135",
+    "scope": {
+     "scope_id": "scope_1099"
+    },
+    "spend_usd": 352.28,
+    "qualifying_outcomes": null,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": null,
+     "unit": "USD",
+     "status": "unavailable"
+    },
+    "secondary": {
+     "name": "first_exercise_test_failure_rate",
+     "value": null,
+     "unit": "percent",
+     "status": "unavailable",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": null
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "delivery_1988",
+    "detail": "Reference extract delivery_1988 in scope_1099 has incomplete outcome data (null outcome and secondary reports) and scope_1099 is not eligible (eligible=0), so past campaign report delivery_1988 does not provide a usable benchmark for this client scope."
+   },
+   {
+    "source_id": "scope_1100",
+    "detail": "scope_1100 is the only eligible scope in case_73 with max_spend_usd 125.0."
+   },
+   {
+    "source_id": "delivery_1985",
+    "detail": "Ad ad_135 in scope_1100 achieved confirmed 76 qualifying outcomes at $373.04 spend (cost per outcome $4.91) and a 10.0% secondary failure rate, meeting the 12% limit."
+   },
+   {
+    "source_id": "delivery_1986",
+    "detail": "Ad ad_136 in scope_1100 achieved confirmed 60 qualifying outcomes at $373.04 spend (cost per outcome $6.22) and a 9.8% secondary failure rate, meeting the 12% limit."
+   }
+  ],
+  "rationale": "The past campaign extract delivery_1988 in scope_1099 has incomplete outcome data and belongs to a non-eligible scope, so it is not a usable performance benchmark. Within the eligible scope_1100, ad_135 achieved a lower cost per qualifying outcome ($4.91 vs $6.22 for ad_136) while successfully meeting the secondary test failure rate limit of 12% (at 10.0%). Therefore, the entire $125 budget is allocated to ad_135 in scope_1100."
+ },
+ "calls": [
+  {
+   "tool": "read_brief",
+   "input": {
+    "campaign_id": "campaign_29"
+   },
+   "output": "[prefetched into first message]"
+  },
+  {
+   "tool": "get_case_evidence",
+   "input": {},
+   "output": "[prefetched into first message: 8875 chars]"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "373.04 / 76"
+   },
+   "output": "{\"result\":4.908421052631579}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "373.04 / 60"
+   },
+   "output": "{\"result\":6.217333333333333}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 1
+   },
+   "output": "{\"ok\":true,\"warnings\":[]}"
+  }
+ ]
+}

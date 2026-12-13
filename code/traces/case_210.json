@@ -1,0 +1,154 @@
+{
+ "case_id": "case_210",
+ "model": "gemini-3.5-flash-lite",
+ "model_calls": [
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 8607,
+   "output": 20,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 8644,
+   "output": 1005,
+   "cache_read": 0,
+   "cache_write": 0
+  }
+ ],
+ "validation_rounds": [
+  {
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "plan": {
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_136",
+    "scope": {
+     "scope_id": "scope_427"
+    },
+    "allocation_usd": 62.0
+   }
+  ],
+  "unallocated_budget_usd": 63.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_136",
+    "scope": {
+     "scope_id": "scope_427"
+    },
+    "spend_usd": 698.05,
+    "qualifying_outcomes": 55,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 12.69,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_exercise_test_failure_rate",
+     "value": 10.47,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_135",
+    "scope": {
+     "scope_id": "scope_427"
+    },
+    "spend_usd": 587.85,
+    "qualifying_outcomes": null,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": null,
+     "unit": "USD",
+     "status": "pending"
+    },
+    "secondary": {
+     "name": "first_exercise_test_failure_rate",
+     "value": 10.16,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "ad_135 current copy",
+     "ad_135 revised copy/brief"
+    ],
+    "varied": [
+     "creative copy and opening hook"
+    ],
+    "held_fixed": [
+     "audience",
+     "placement",
+     "starter repo",
+     "offer"
+    ],
+    "decision_rule": "Switch if the revised creative lowers cost per confirmed first review while keeping the first exercise test failure rate at or below 12% after settling."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "scope_427",
+    "detail": "Scope 427 is the only eligible scope for case_210."
+   },
+   {
+    "source_id": "delivery_965",
+    "detail": "Ad 136 in scope 427 has 55 confirmed qualifying outcomes and a confirmed secondary failure rate of 10.47% (meeting the <=12% limit)."
+   },
+   {
+    "source_id": "ad-limit_90",
+    "detail": "Ad 136 has an effective ad limit of $62.00 in scope 427."
+   },
+   {
+    "source_id": "delivery_964",
+    "detail": "Ad 135 in scope 427 has a pending outcome count (settles on 2026-10-10) with a settled count of zero currently confirmed for its outcome report cohort."
+   }
+  ],
+  "rationale": "We fund ad_136 in eligible scope_427 up to its effective ad limit of $62.0, as it has confirmed outcomes and meets the secondary limit. Ad_135's current cohort outcome count is pending with a settled count of zero, triggering the account note condition to recommend a follow-up creative test for ad_135. The remaining $63.0 of the budget is left unallocated because no other eligible passing options remain within caps."
+ },
+ "calls": [
+  {
+   "tool": "read_brief",
+   "input": {
+    "campaign_id": "campaign_29"
+   },
+   "output": "[prefetched into first message]"
+  },
+  {
+   "tool": "get_case_evidence",
+   "input": {},
+   "output": "[prefetched into first message: 8135 chars]"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "125 - 62"
+   },
+   "output": "{\"result\":63}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 1
+   },
+   "output": "{\"ok\":true,\"warnings\":[]}"
+  }
+ ]
+}

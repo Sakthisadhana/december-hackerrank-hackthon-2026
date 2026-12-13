@@ -1,0 +1,198 @@
+{
+ "case_id": "case_81",
+ "model": "gemini-3.5-flash-lite",
+ "model_calls": [
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 7730,
+   "output": 28,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 3718,
+   "output": 28,
+   "cache_read": 4061,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 3772,
+   "output": 23,
+   "cache_read": 4056,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 3832,
+   "output": 23,
+   "cache_read": 4051,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 3891,
+   "output": 23,
+   "cache_read": 4047,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 3939,
+   "output": 928,
+   "cache_read": 4042,
+   "cache_write": 0
+  }
+ ],
+ "validation_rounds": [
+  {
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "plan": {
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_124",
+    "scope": {
+     "scope_id": "scope_355"
+    },
+    "allocation_usd": 77.0
+   },
+   {
+    "ad_variant_id": "ad_123",
+    "scope": {
+     "scope_id": "scope_355"
+    },
+    "allocation_usd": 78.0
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_123",
+    "scope": {
+     "scope_id": "scope_355"
+    },
+    "spend_usd": 96.14,
+    "qualifying_outcomes": 21,
+    "primary": {
+     "name": "net_value",
+     "value": 785.86,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "coastal_collection_return_rate",
+     "value": 5.56,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_124",
+    "scope": {
+     "scope_id": "scope_355"
+    },
+    "spend_usd": 96.14,
+    "qualifying_outcomes": 12,
+    "primary": {
+     "name": "net_value",
+     "value": 407.86,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "coastal_collection_return_rate",
+     "value": 5.83,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "scope_355",
+    "detail": "New York Instagram mobile iOS feed scope is eligible with a max spend of $155."
+   },
+   {
+    "source_id": "ad-limit_75",
+    "detail": "Ad ad_124 has an effective ad limit/max spend of $77.0 in scope_355."
+   },
+   {
+    "source_id": "delivery_853",
+    "detail": "Ad ad_123 in scope_355 achieved 21 confirmed qualifying outcomes with a 5.56% return rate, meeting the secondary limit of <=8%."
+   },
+   {
+    "source_id": "delivery_854",
+    "detail": "Ad ad_124 in scope_355 achieved 12 confirmed qualifying outcomes with a 5.83% return rate, meeting the secondary limit of <=8%."
+   }
+  ],
+  "rationale": "The plan allocates the remaining $155 budget across eligible and passing ads in scope_355. Ad ad_124 is funded up to its effective ad limit of $77.0, and the remaining $78.0 is allocated to ad_123. Both ads satisfy the secondary return rate limit of <=8% and have generated more than 10 confirmed qualifying outcomes, maximizing total net value for the campaign within budget and cap constraints."
+ },
+ "calls": [
+  {
+   "tool": "read_brief",
+   "input": {
+    "campaign_id": "campaign_26"
+   },
+   "output": "[prefetched into first message]"
+  },
+  {
+   "tool": "get_case_evidence",
+   "input": {},
+   "output": "[prefetched into first message: 5500 chars]"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "21 * 42.0 - 96.14"
+   },
+   "output": "{\"result\":785.86}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "12 * 42.0 - 96.14"
+   },
+   "output": "{\"result\":407.86}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "785.86 / 21"
+   },
+   "output": "{\"result\":37.42190476190476}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "407.86 / 12"
+   },
+   "output": "{\"result\":33.98833333333334}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "77.0 + 78.0"
+   },
+   "output": "{\"result\":155.0}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 1
+   },
+   "output": "{\"ok\":true,\"warnings\":[]}"
+  }
+ ]
+}

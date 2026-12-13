@@ -1,0 +1,142 @@
+{
+ "case_id": "case_306",
+ "model": "gemini-3.1-flash-lite",
+ "model_calls": [
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 4581,
+   "output": 48,
+   "cache_read": 4070,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 4700,
+   "output": 840,
+   "cache_read": 4062,
+   "cache_write": 0
+  }
+ ],
+ "validation_rounds": [
+  {
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "plan": {
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_63",
+    "scope": {
+     "scope_id": "scope_1232"
+    },
+    "allocation_usd": 140
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_63",
+    "scope": {
+     "scope_id": "scope_1232"
+    },
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.86,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "install_eligibility_rejection_rate",
+     "value": 2.56,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 5,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_64",
+    "scope": {
+     "scope_id": "scope_1232"
+    },
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.15,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "install_eligibility_rejection_rate",
+     "value": 2.08,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 5,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "scope_1232",
+    "detail": "Scope 1232 is the only eligible scope for this campaign."
+   },
+   {
+    "source_id": "delivery_2169",
+    "detail": "Ad 63 in scope 1232 has a cost per outcome of $4.86."
+   },
+   {
+    "source_id": "delivery_2170",
+    "detail": "Ad 64 in scope 1232 has a cost per outcome of $6.15."
+   },
+   {
+    "source_id": "secondary-report_2209",
+    "detail": "Ad 63 in scope 1232 has an install eligibility rejection rate of 2.56%, which is below the 5% limit."
+   },
+   {
+    "source_id": "secondary-report_2210",
+    "detail": "Ad 64 in scope 1232 has an install eligibility rejection rate of 2.08%, which is below the 5% limit."
+   }
+  ],
+  "rationale": "Ad 63 is the most cost-effective option in the only eligible scope (scope_1232), with a cost per outcome of $4.86 compared to $6.15 for ad 64. Both ads meet the secondary metric limit of 5%. Therefore, the entire budget of $140 is allocated to ad 63 in scope 1232."
+ },
+ "calls": [
+  {
+   "tool": "read_brief",
+   "input": {
+    "campaign_id": "campaign_14"
+   },
+   "output": "[prefetched into first message]"
+  },
+  {
+   "tool": "get_case_evidence",
+   "input": {},
+   "output": "[prefetched into first message: 8247 chars]"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "1292.2 / 266"
+   },
+   "output": "{\"result\":4.8578947368421055}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "1292.2 / 210"
+   },
+   "output": "{\"result\":6.153333333333333}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 1
+   },
+   "output": "{\"ok\":true,\"warnings\":[]}"
+  }
+ ]
+}

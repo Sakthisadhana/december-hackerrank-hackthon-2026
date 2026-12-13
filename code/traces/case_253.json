@@ -1,0 +1,149 @@
+{
+ "case_id": "case_253",
+ "model": "gemini-3.1-flash-lite",
+ "model_calls": [
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 3648,
+   "output": 23,
+   "cache_read": 4067,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 7770,
+   "output": 23,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 7825,
+   "output": 816,
+   "cache_read": 0,
+   "cache_write": 0
+  }
+ ],
+ "validation_rounds": [
+  {
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "plan": {
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_67",
+    "scope": {
+     "scope_id": "scope_453"
+    },
+    "allocation_usd": 145
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_67",
+    "scope": {
+     "scope_id": "scope_453"
+    },
+    "spend_usd": 104.45,
+    "qualifying_outcomes": 22,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.75,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "stock_related_cancellation_rate",
+     "value": 6.25,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_68",
+    "scope": {
+     "scope_id": "scope_453"
+    },
+    "spend_usd": 104.45,
+    "qualifying_outcomes": 13,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 8.03,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "stock_related_cancellation_rate",
+     "value": 5.41,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "delivery_1003",
+    "detail": "Ad 67 performance in scope 453: 22 outcomes, $104.45 spend."
+   },
+   {
+    "source_id": "secondary-report_1072",
+    "detail": "Ad 67 secondary metric: 6.25% cancellation rate."
+   },
+   {
+    "source_id": "delivery_1004",
+    "detail": "Ad 68 performance in scope 453: 13 outcomes, $104.45 spend."
+   },
+   {
+    "source_id": "secondary-report_1073",
+    "detail": "Ad 68 secondary metric: 5.41% cancellation rate."
+   }
+  ],
+  "rationale": "Ad 67 significantly outperforms Ad 68 in cost per outcome ($4.75 vs $8.03) while remaining well within the 8% cancellation rate limit. Ad 67 has already achieved 22 confirmed outcomes, exceeding the requirement of 11 for proven options. The full $145 is allocated to Ad 67 to maximize outcomes."
+ },
+ "calls": [
+  {
+   "tool": "read_brief",
+   "input": {
+    "campaign_id": "campaign_15"
+   },
+   "output": "[prefetched into first message]"
+  },
+  {
+   "tool": "get_case_evidence",
+   "input": {},
+   "output": "[prefetched into first message: 5457 chars]"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "104.45 / 22"
+   },
+   "output": "{\"result\":4.747727272727273}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "104.45 / 13"
+   },
+   "output": "{\"result\":8.034615384615385}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 1
+   },
+   "output": "{\"ok\":true,\"warnings\":[]}"
+  }
+ ]
+}

@@ -1,0 +1,135 @@
+{
+ "case_id": "case_142",
+ "model": "gemini-3.5-flash-lite",
+ "model_calls": [
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 8838,
+   "output": 16,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 2774,
+   "output": 953,
+   "cache_read": 6098,
+   "cache_write": 0
+  }
+ ],
+ "validation_rounds": [
+  {
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "plan": {
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_127",
+    "scope": {
+     "scope_id": "scope_1136"
+    },
+    "allocation_usd": 160.0
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_127",
+    "scope": {
+     "scope_id": "scope_1136"
+    },
+    "spend_usd": 1563.3,
+    "qualifying_outcomes": 330,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.74,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "featured_bar_substitution_rate",
+     "value": 8.11,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_128",
+    "scope": {
+     "scope_id": "scope_1136"
+    },
+    "spend_usd": 1563.3,
+    "qualifying_outcomes": 270,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.79,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "featured_bar_substitution_rate",
+     "value": 7.81,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit: number": 10,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "delivery_2039",
+    "detail": "Past campaign report reference extract (scope_1135, ineligible scope / different audience/region/device environment, outcomes and secondary metrics unavailable at as_of)."
+   },
+   {
+    "source_id": "scope_1136",
+    "detail": "Eligible scope in the US Northeast with max_spend_usd 160.0."
+   },
+   {
+    "source_id": "delivery_2036",
+    "detail": "ad_127 in scope_1136 achieved confirmed cost_per_outcome of $4.74 and featured_bar_substitution_rate of 8.11% (meeting the <=10% limit)."
+   },
+   {
+    "source_id": "delivery_2037",
+    "detail": "ad_128 in scope_1136 achieved confirmed cost_per_outcome of $5.79 and substitution rate of 7.81% (meeting the <=10% limit)."
+   }
+  ],
+  "rationale": "delivery_2039 (referenced in case_142) is from an ineligible scope (scope_1135) with a different audience, region, and device environment, and its outcomes are unavailable; hence it does not provide a usable benchmark for active spending decisions. Within the single eligible scope scope_1136, ad_127 delivers a lower cost per retained order containing a featured Creme Bar ($4.74) than ad_128 ($5.79), while both satisfy the secondary substitution rate limit of <=10%. Therefore, the entire $160 budget is allocated to ad_127 in scope_1136."
+ },
+ "calls": [
+  {
+   "tool": "read_brief",
+   "input": {
+    "campaign_id": "campaign_27"
+   },
+   "output": "[prefetched into first message]"
+  },
+  {
+   "tool": "get_case_evidence",
+   "input": {},
+   "output": "[prefetched into first message: 8363 chars]"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "160"
+   },
+   "output": "{\"result\":160}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 1
+   },
+   "output": "{\"ok\":true,\"warnings\":[]}"
+  }
+ ]
+}

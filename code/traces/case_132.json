@@ -1,0 +1,204 @@
+{
+ "case_id": "case_132",
+ "model": "gemini-3.5-flash-lite",
+ "model_calls": [
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 9854,
+   "output": 20,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 3806,
+   "output": 21,
+   "cache_read": 6103,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 3023,
+   "output": 21,
+   "cache_read": 8126,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 2242,
+   "output": 21,
+   "cache_read": 10149,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 3474,
+   "output": 22,
+   "cache_read": 10141,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 2709,
+   "output": 1070,
+   "cache_read": 12161,
+   "cache_write": 0
+  }
+ ],
+ "validation_rounds": [
+  {
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "plan": {
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_09",
+    "scope": {
+     "scope_id": "scope_1127"
+    },
+    "allocation_usd": 125.0
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_09",
+    "scope": {
+     "scope_id": "scope_1127"
+    },
+    "spend_usd": 790.8,
+    "qualifying_outcomes": 170,
+    "primary": {
+     "name": "max_confirmed_outcomes",
+     "value": 170,
+     "unit": "count",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_fulfillment_rate",
+     "value": 4.17,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 6.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_11",
+    "scope": {
+     "scope_id": "scope_1127"
+    },
+    "spend_usd": 790.8,
+    "qualifying_outcomes": 170,
+    "primary": {
+     "name": "max_confirmed_outcomes",
+     "value": 170,
+     "unit": "count",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_fulfillment_rate",
+     "value": 2.94,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 6.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_09",
+    "element": "copy",
+    "proposed_change": "Prepend holiday pickup availability and lead with holiday pickup information as requested by the placement review.",
+    "reference": "ad_09 copy: Apple Watch Series 12. Buy now & save 5% with Target Circle Card.",
+    "reason": "Placement approval requires the shipped creative to use Apple Watch close-up (present in ad_09) and address holiday pickup availability.",
+    "source_id": "ad_09"
+   }
+  ],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "scope_1127",
+    "detail": "Twin Cities scope is eligible with a max spend of USD 125."
+   },
+   {
+    "source_id": "scope_1128",
+    "detail": "Chicago scope is ineligible (eligible = 0)."
+   },
+   {
+    "source_id": "delivery_2025",
+    "detail": "Ad ad_09 in scope_1127 achieved 170 confirmed outcomes and a confirmed late gift fulfillment rate of 4.17% (20/480), meeting the <= 6% limit."
+   },
+   {
+    "source_id": "delivery_2026",
+    "detail": "Ad ad_11 in scope_1127 achieved 170 confirmed outcomes and a confirmed late gift fulfillment rate of 2.94% (9/306), meeting the <= 6% limit."
+   },
+   {
+    "source_id": "ad_09",
+    "detail": "Ad ad_09 uses an Apple Watch close-up image matching the placement review requirement."
+   }
+  ],
+  "rationale": "We allocate the full USD 125 budget to ad_09 in the eligible Twin Cities scope (scope_1127), which features the required Apple Watch close-up and meets the secondary late gift fulfillment rate limit of 4.17% (below the 6% limit). Ad_11 features AirPods Max rather than an Apple Watch, and scope_1128 in Chicago is ineligible. We recommend updating ad_09's copy to explicitly lead with holiday pickup availability to satisfy the placement review."
+ },
+ "calls": [
+  {
+   "tool": "read_brief",
+   "input": {
+    "campaign_id": "campaign_02"
+   },
+   "output": "[prefetched into first message]"
+  },
+  {
+   "tool": "get_case_evidence",
+   "input": {},
+   "output": "[prefetched into first message: 12189 chars]"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "20 / 480"
+   },
+   "output": "{\"result\":0.041666666666666664}"
+  },
+  {
+   "tool": "inspect_creative",
+   "input": {
+    "ad_id": "ad_09"
+   },
+   "output": "{\"ad_id\":\"ad_09\",\"ad_source\":\"campaign\",\"brand\":\"Target\",\"cta\":\"Shop Now\",\"ad_copy\":\"Apple Watch Series 12. Buy now & save 5% with Target Circle Card. Restrictions apply. See Target.com/CircleCard for details. Available at Target\",\"media_path\":\"media/target/apple-watch-series-12-1413050974101019.jpg\",\"media\":\"image shown\"}"
+  },
+  {
+   "tool": "inspect_creative",
+   "input": {
+    "ad_id": "ad_11"
+   },
+   "output": "{\"ad_id\":\"ad_11\",\"ad_source\":\"campaign\",\"brand\":\"Target\",\"cta\":\"Shop Now\",\"ad_copy\":\"Listening. Remastered. Shop AirPods Max 2 and save 5% with Target Circle Card. Restrictions apply. See Target.com/CircleCard for details. Available at Target\",\"media_path\":\"media/target/airpods-max-sound-waves-3648227128660176.jpg\",\"media\":\"image shown\"}"
+  },
+  {
+   "tool": "inspect_creative",
+   "input": {
+    "ad_id": "ad_06"
+   },
+   "output": "{\"ad_id\":\"ad_06\",\"ad_source\":\"campaign\",\"brand\":\"Target\",\"cta\":\"Shop Now\",\"ad_copy\":\"Shopping for Apple gifts? Check which featured products can reach your ZIP code in time for the holidays.\",\"media_path\":\"media/target/apple-holiday-assortment-1332346628909092.jpg\",\"media\":\"image shown\"}"
+  },
+  {
+   "tool": "inspect_creative",
+   "input": {
+    "ad_id": "ad_145"
+   },
+   "output": "{\"ad_id\":\"ad_145\",\"ad_source\":\"campaign\",\"brand\":\"Target\",\"cta\":\"Shop Now\",\"ad_copy\":\"Check holiday pickup availability for this Apple Watch before you order.\\nApple Watch Series 12. Buy now & save 5% with Target Circle Card. Restrictions apply. See Target.com/CircleCard for details. Available at Target\",\"media_path\":\"media/target/apple-watch-series-12-1413050974101019.jpg\",\"media\":\"image shown\"}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 1
+   },
+   "output": "{\"ok\":true,\"warnings\":[]}"
+  }
+ ]
+}

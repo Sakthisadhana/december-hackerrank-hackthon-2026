@@ -1,0 +1,167 @@
+{
+ "case_id": "case_361",
+ "model": "gemini-3.1-flash-lite",
+ "model_calls": [
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 3082,
+   "output": 24,
+   "cache_read": 8152,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 7219,
+   "output": 24,
+   "cache_read": 4072,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 11347,
+   "output": 939,
+   "cache_read": 0,
+   "cache_write": 0
+  }
+ ],
+ "validation_rounds": [
+  {
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "plan": {
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_85",
+    "scope": {
+     "scope_id": "scope_513"
+    },
+    "allocation_usd": 120
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_85",
+    "scope": {
+     "scope_id": "scope_513"
+    },
+    "spend_usd": 708.62,
+    "qualifying_outcomes": 187,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.79,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_order_delivery_failure_rate",
+     "value": 10.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_86",
+    "scope": {
+     "scope_id": "scope_513"
+    },
+    "spend_usd": 708.62,
+    "qualifying_outcomes": 132,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.37,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_order_delivery_failure_rate",
+     "value": 8.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "ad_85",
+     "ad_86"
+    ],
+    "varied": [
+     "creative visual"
+    ],
+    "held_fixed": [
+     "scope_513",
+     "audience",
+     "offer"
+    ],
+    "decision_rule": "Test to see if ad_86's lower failure rate (8% vs 10%) can be maintained while improving its cost per outcome, which is currently higher than ad_85 ($5.37 vs $3.79)."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "delivery_1095",
+    "detail": "Performance data for ad_85 in scope_513."
+   },
+   {
+    "source_id": "delivery_1096",
+    "detail": "Performance data for ad_86 in scope_513."
+   },
+   {
+    "source_id": "secondary-report_1164",
+    "detail": "Secondary metric for ad_85."
+   },
+   {
+    "source_id": "secondary-report_1165",
+    "detail": "Secondary metric for ad_86."
+   }
+  ],
+  "rationale": "Ad_85 is the most cost-effective creative in scope_513 ($3.79 per outcome) and meets the 10% delivery failure rate limit. While ad_86 has a lower failure rate (8%), its cost per outcome is significantly higher ($5.37). Therefore, the full $120 budget is allocated to ad_85."
+ },
+ "calls": [
+  {
+   "tool": "read_brief",
+   "input": {
+    "campaign_id": "campaign_19"
+   },
+   "output": "[prefetched into first message]"
+  },
+  {
+   "tool": "get_case_evidence",
+   "input": {},
+   "output": "[prefetched into first message: 16179 chars]"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "708.62 / 187"
+   },
+   "output": "{\"result\":3.7894117647058825}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "708.62 / 132"
+   },
+   "output": "{\"result\":5.368333333333333}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 1
+   },
+   "output": "{\"ok\":true,\"warnings\":[]}"
+  }
+ ]
+}

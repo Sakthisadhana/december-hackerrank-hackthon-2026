@@ -1,0 +1,173 @@
+{
+ "case_id": "case_394",
+ "model": "gemini-3.1-flash-lite",
+ "model_calls": [
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 8846,
+   "output": 22,
+   "cache_read": 4078,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 6363,
+   "output": 1116,
+   "cache_read": 12238,
+   "cache_write": 0
+  }
+ ],
+ "validation_rounds": [
+  {
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "plan": {
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_193",
+    "scope": {
+     "scope_id": "scope_896"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_193",
+    "scope": {
+     "scope_id": "scope_896"
+    },
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 15.62,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "value": 6.54,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_192",
+    "scope": {
+     "scope_id": "scope_896"
+    },
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 21.19,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "value": 5.13,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_193",
+    "element": "CTA",
+    "proposed_change": "Test 'Install Now' vs 'Learn More' to see if it improves conversion, as 'Install Now' is currently performing better.",
+    "reference": "ad_193 uses 'Install Now', ad_192 uses 'Learn More'"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_394",
+    "arms": [
+     "ad_193",
+     "ad_192"
+    ],
+    "varied": [
+     "CTA"
+    ],
+    "held_fixed": [
+     "audience",
+     "placement",
+     "offer",
+     "destination",
+     "video content"
+    ],
+    "finding": "ad_193 (Install Now) achieved a lower cost per outcome ($15.62) compared to ad_192 (Learn More, $21.19), while both remained well within the 10% uninstall rate limit."
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "current opening",
+     "product demo opening"
+    ],
+    "varied": [
+     "opening scene"
+    ],
+    "held_fixed": [
+     "Seattle audience",
+     "copy",
+     "CTA",
+     "offer",
+     "placement"
+    ],
+    "decision_rule": "Switch if the edit lowers cost per fulfilled first order and seven-day uninstalls stay at or below 10% after both arms settle."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "ab-test_394",
+    "detail": "Completed comparison between ad_193 and ad_192."
+   },
+   {
+    "source_id": "delivery_1690",
+    "detail": "Performance for ad_193."
+   },
+   {
+    "source_id": "delivery_1689",
+    "detail": "Performance for ad_192."
+   }
+  ],
+  "rationale": "Ad_193 (CTA: 'Install Now') outperformed ad_192 (CTA: 'Learn More') in the Seattle Instagram placement, delivering a lower cost per outcome ($15.62 vs $21.19) while maintaining a safe uninstall rate (6.54% vs 5.13%). Given the $130 budget, I am allocating the full amount to ad_193 to maximize outcomes. A follow-up test on the video opening is proposed to further optimize performance."
+ },
+ "calls": [
+  {
+   "tool": "read_brief",
+   "input": {
+    "campaign_id": "campaign_03"
+   },
+   "output": "[prefetched into first message]"
+  },
+  {
+   "tool": "get_case_evidence",
+   "input": {},
+   "output": "[prefetched into first message: 21126 chars]"
+  },
+  {
+   "tool": "inspect_creative",
+   "input": {
+    "ad_id": "ad_192"
+   },
+   "output": "{\"ad_id\":\"ad_192\",\"ad_source\":\"campaign\",\"brand\":\"Starbucks\",\"cta\":\"Learn More\",\"ad_copy\":\"Order in the Starbucks app and choose a pickup time at a participating store.\",\"media_path\":\"media/starbucks/scheduled-pickup-1094349916323568.mp4\",\"duration_s\":10.0,\"media\":\"video frames shown at seconds [0, 1, 3, 5, 8]\"}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 1
+   },
+   "output": "{\"ok\":true,\"warnings\":[]}"
+  }
+ ]
+}

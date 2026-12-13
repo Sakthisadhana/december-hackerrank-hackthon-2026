@@ -1,0 +1,163 @@
+{
+ "case_id": "case_68",
+ "model": "gemini-3.5-flash-lite",
+ "model_calls": [
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 9962,
+   "output": 21,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 3054,
+   "output": 1237,
+   "cache_read": 8134,
+   "cache_write": 0
+  }
+ ],
+ "validation_rounds": [
+  {
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "plan": {
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_92",
+    "scope": {
+     "scope_id": "scope_1092"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_92",
+    "scope": {
+     "scope_id": "scope_1092"
+    },
+    "spend_usd": 885.82,
+    "qualifying_outcomes": 195,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.54,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_air_monarch_iv_return_rate",
+     "value": 6.25,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_93",
+    "scope": {
+     "scope_id": "scope_1092"
+    },
+    "spend_usd": 885.82,
+    "qualifying_outcomes": 143,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.19,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_air_monarch_iv_return_rate",
+     "value": 7.35,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": null,
+    "element": "promotional banner offer and holiday gift bags",
+    "proposed_change": "Incorporate a clear discount/promotional offer banner (such as 'Up to % off select styles') and gift bag imagery inspired by the New Balance peer creative to drive higher engagement and conversion.",
+    "reference": "New Balance peer ad ad_95 image showing shopping bags and text 'Up to 40% off select styles'",
+    "reason": "Peer delivery_1977 achieved 1,269 interactions with strong engagement, demonstrating that prominent discount framing and clean product/packaging visuals effectively capture user attention.",
+    "source_id": "delivery_1977"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "current ad_92 copy/image",
+     "New Balance inspired discount callout and visual layout"
+    ],
+    "varied": [
+     "promotional discount message and shopping bag/gift visual element"
+    ],
+    "held_fixed": [
+     "audience (California Air Monarch IV shoppers)",
+     "platform (Facebook)",
+     "placement (facebook_feed)",
+     "spend per arm"
+    ],
+    "decision_rule": "Switch to the new creative variant if it lowers the cost per retained Air Monarch IV order while keeping the eligible return rate at or below the 10% limit."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "delivery_1974",
+    "detail": "ad_92 in scope_1092 achieved 195 qualifying outcomes at $4.54 per outcome with a confirmed 6.25% return rate."
+   },
+   {
+    "source_id": "delivery_1975",
+    "detail": "ad_93 in scope_1092 achieved 143 qualifying outcomes at $6.19 per outcome with a confirmed 7.35% return rate."
+   },
+   {
+    "source_id": "delivery_1977",
+    "detail": "Peer ad ad_95 reference extract demonstrating high engagement (1,269 interactions) and promotional discount callouts."
+   },
+   {
+    "source_id": "scope_1092",
+    "detail": "Eligible scope in California with a max spend USD cap of 125."
+   }
+  ],
+  "rationale": "Ad_92 in scope_1092 delivers the lowest cost per retained Air Monarch IV order ($4.54) while easily meeting the 10% return rate limit at 6.25%. The full $125 budget is allocated to ad_92 within the eligible California scope (scope_1092). New York scope_1093 is ineligible (eligible = 0) and therefore receives zero budget. Finally, peer ad_95 inspires a proposed creative test incorporating clear discount offers and gift bag visuals."
+ },
+ "calls": [
+  {
+   "tool": "read_brief",
+   "input": {
+    "campaign_id": "campaign_20"
+   },
+   "output": "[prefetched into first message]"
+  },
+  {
+   "tool": "get_case_evidence",
+   "input": {},
+   "output": "[prefetched into first message: 12341 chars]"
+  },
+  {
+   "tool": "inspect_creative",
+   "input": {
+    "ad_id": "ad_95"
+   },
+   "output": "{\"ad_id\":\"ad_95\",\"ad_source\":\"peer\",\"brand\":\"New Balance\",\"cta\":\"Get Directions\",\"ad_copy\":\"Take up to 40% off select styles. Valid in participating stores now through December 28, 2026.\",\"media_path\":\"media/new-balance/holiday-footwear-in-store-29554070647538336.jpg\",\"media\":\"image shown\"}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 1
+   },
+   "output": "{\"ok\":true,\"warnings\":[]}"
+  }
+ ]
+}

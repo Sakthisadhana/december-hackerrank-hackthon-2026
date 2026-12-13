@@ -1,0 +1,141 @@
+{
+ "case_id": "case_317",
+ "model": "gemini-3.1-flash-lite",
+ "model_calls": [
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 4999,
+   "output": 984,
+   "cache_read": 4071,
+   "cache_write": 0
+  }
+ ],
+ "validation_rounds": [
+  {
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "plan": {
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_151",
+    "scope": {
+     "scope_id": "scope_148"
+    },
+    "allocation_usd": 145
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_151",
+    "scope": {
+     "scope_id": "scope_148"
+    },
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.4,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "number_transfer_failure_rate",
+     "value": 8.73,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_28",
+    "scope": {
+     "scope_id": "scope_148"
+    },
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 9.15,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "number_transfer_failure_rate",
+     "value": 8.57,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_151",
+    "element": "ad copy",
+    "proposed_change": "Keep the opening line: 'Check all four devices before you start switching your household.'",
+    "reference": "ad_151 copy",
+    "reason": "This edit significantly improved the cost per outcome from $9.15 to $4.40 in the Dallas–Fort Worth market.",
+    "source_id": "ab-test_317"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_317",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "opening line in ad copy"
+    ],
+    "held_fixed": [
+     "audience",
+     "platform",
+     "placement",
+     "media asset",
+     "offer",
+     "body copy",
+     "CTA",
+     "spend"
+    ],
+    "finding": "Adding the opening line 'Check all four devices before you start switching your household.' reduced the cost per outcome from $9.15 to $4.40 while maintaining a transfer failure rate below the 10% limit."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "ab-test_317",
+    "detail": "Completed A/B test in Dallas–Fort Worth comparing ad_28 and ad_151."
+   },
+   {
+    "source_id": "scope_148",
+    "detail": "Eligible scope for Dallas–Fort Worth."
+   }
+  ],
+  "rationale": "The A/B test (ab-test_317) confirms that adding the opening line 'Check all four devices before you start switching your household.' to the ad copy significantly improves performance, reducing the cost per outcome from $9.15 to $4.40. Ad_151 is the most efficient eligible ad and meets the secondary transfer failure rate limit of 10%. Therefore, the entire $145 budget is allocated to ad_151 in scope_148."
+ },
+ "calls": [
+  {
+   "tool": "read_brief",
+   "input": {
+    "campaign_id": "campaign_06"
+   },
+   "output": "[prefetched into first message]"
+  },
+  {
+   "tool": "get_case_evidence",
+   "input": {},
+   "output": "[prefetched into first message: 9687 chars]"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 1
+   },
+   "output": "{\"ok\":true,\"warnings\":[]}"
+  }
+ ]
+}

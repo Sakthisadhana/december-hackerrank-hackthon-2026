@@ -1,0 +1,143 @@
+{
+ "case_id": "case_378",
+ "model": "gemini-3.1-flash-lite",
+ "model_calls": [
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 5970,
+   "output": 1073,
+   "cache_read": 4074,
+   "cache_write": 0
+  }
+ ],
+ "validation_rounds": [
+  {
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "plan": {
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_175",
+    "scope": {
+     "scope_id": "scope_215"
+    },
+    "allocation_usd": 135
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_175",
+    "scope": {
+     "scope_id": "scope_215"
+    },
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.93,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "paid_pickup_cancellation_rate",
+     "value": 7.41,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_102",
+    "scope": {
+     "scope_id": "scope_215"
+    },
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 8.17,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "paid_pickup_cancellation_rate",
+     "value": 6.6,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_175",
+    "element": "ad copy",
+    "proposed_change": "Keep the added opening line: 'Picking up one tiramisu tea? Check which drinks your shop has available.'",
+    "reference": "ad_175 ad_copy",
+    "reason": "The A/B test (ab-test_378) showed this edit significantly improved performance (cost per outcome $3.93 vs $8.17) while maintaining the cancellation rate below the 8% limit.",
+    "source_id": "ab-test_378"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_378",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "added opening line to ad copy"
+    ],
+    "held_fixed": [
+     "audience",
+     "platform",
+     "placement",
+     "media asset",
+     "offer",
+     "total spend"
+    ],
+    "finding": "The creative edit (arm_02, ad_175) reduced cost per fulfilled order to $3.93 from $8.17 (arm_01, ad_102), while keeping the cancellation rate at 7.41%, well within the 8% limit."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "ab-test_378",
+    "detail": "Completed A/B test comparing ad_102 and ad_175 in Los Angeles."
+   },
+   {
+    "source_id": "delivery_658",
+    "detail": "Performance data for ad_175 in scope_215."
+   },
+   {
+    "source_id": "delivery_657",
+    "detail": "Performance data for ad_102 in scope_215."
+   }
+  ],
+  "rationale": "The A/B test (ab-test_378) confirms that adding the opening line 'Picking up one tiramisu tea? Check which drinks your shop has available.' to the ad copy significantly improves the cost per fulfilled order from $8.17 to $3.93, while keeping the cancellation rate at 7.41% (below the 8% limit). Therefore, I am allocating the full $135 budget to ad_175 in the eligible Los Angeles scope (scope_215)."
+ },
+ "calls": [
+  {
+   "tool": "read_brief",
+   "input": {
+    "campaign_id": "campaign_22"
+   },
+   "output": "[prefetched into first message]"
+  },
+  {
+   "tool": "get_case_evidence",
+   "input": {},
+   "output": "[prefetched into first message: 12248 chars]"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 1
+   },
+   "output": "{\"ok\":true,\"warnings\":[]}"
+  }
+ ]
+}

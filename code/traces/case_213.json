@@ -1,0 +1,131 @@
+{
+ "case_id": "case_213",
+ "model": "gemini-3.5-flash-lite",
+ "model_calls": [
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 9180,
+   "output": 32,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 3345,
+   "output": 885,
+   "cache_read": 6101,
+   "cache_write": 0
+  }
+ ],
+ "validation_rounds": [
+  {
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "plan": {
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_58",
+    "scope": {
+     "scope_id": "scope_774"
+    },
+    "allocation_usd": 135.0
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_58",
+    "scope": {
+     "scope_id": "scope_774"
+    },
+    "spend_usd": 209.01,
+    "qualifying_outcomes": 57,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.67,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "two_channel_publication_failure_rate",
+     "value": 9.71,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_61",
+    "scope": {
+     "scope_id": "scope_774"
+    },
+    "spend_usd": 209.01,
+    "qualifying_outcomes": 33,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.33,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "two_channel_publication_failure_rate",
+     "value": 10.53,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "scope_774",
+    "detail": "Only scope_774 is eligible (eligible=1) with max_spend_usd 135.0."
+   },
+   {
+    "source_id": "delivery_1499",
+    "detail": "Ad ad_58 in scope_774 achieved cost_per_outcome of $3.67 (USD 209.01 spend for 57 outcomes) and a failure rate of 9.71%, meeting the <= 12% limit."
+   },
+   {
+    "source_id": "delivery_1500",
+    "detail": "Ad ad_61 in scope_774 achieved cost_per_outcome of $6.33 (USD 209.01 spend for 33 outcomes) and a failure rate of 10.53%, meeting the <= 12% limit."
+   }
+  ],
+  "rationale": "Only scope_774 is eligible for funding (eligible = 1) with a max spend cap of USD 135.0. Within scope_774, ad_58 achieves a lower cost per confirmed cross-post ($3.67) than ad_61 ($6.33), while both comfortably meet the two-channel publication failure rate limit of <= 12%. Therefore, the full $135.0 budget is allocated to ad_58 in scope_774."
+ },
+ "calls": [
+  {
+   "tool": "read_brief",
+   "input": {
+    "campaign_id": "campaign_13"
+   },
+   "output": "[prefetched into first message]"
+  },
+  {
+   "tool": "get_case_evidence",
+   "input": {},
+   "output": "[prefetched into first message: 9886 chars]"
+  },
+  {
+   "tool": "sql_query",
+   "input": {
+    "sql": "SELECT * FROM case_scopes WHERE case_id='case_213';"
+   },
+   "output": "{\"columns\":[\"scope_id\",\"case_id\",\"country\",\"region\",\"audience\",\"platform\",\"channel\",\"device\",\"os\",\"language\",\"age_band\",\"eligible\",\"max_spend_usd\"],\"rows\":[[\"scope_774\",\"case_213\",\"US\",\"US Eastern\",\"Small teams with a launch post saved in their workspace\",\"Fanout\",\"onboarding_after_channel_connection\",\"desktop\",\"web\",\"en-US\",\"25-44\",1,135.0],[\"scope_775\",\"case_213\",\"US\",\"US Eastern\",\"Small teams with a launch post saved in their workspace\",\"Fanout\",\"dashboard_before_channel_connection\",\"desktop\",\"web\",\"en-US\",\"25-44\",0,null],[\"scope_776\",\"case_213\",\"US\",\"US Pacific\",\"Small teams with a launch post saved in their workspace\",\"Fanout\",\"workspace_prompt\",\"desktop\",\"web\",\"en-US\",\"25-44\",0,null]],\"truncated\":false}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 1
+   },
+   "output": "{\"ok\":true,\"warnings\":[]}"
+  }
+ ]
+}

@@ -1,0 +1,151 @@
+{
+ "case_id": "case_299",
+ "model": "gemini-3.1-flash-lite",
+ "model_calls": [
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 4348,
+   "output": 19,
+   "cache_read": 4069,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 2358,
+   "output": 19,
+   "cache_read": 6097,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 2402,
+   "output": 19,
+   "cache_read": 6090,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 4474,
+   "output": 670,
+   "cache_read": 4056,
+   "cache_write": 0
+  }
+ ],
+ "validation_rounds": [
+  {
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "plan": {
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_135",
+    "scope": {
+     "scope_id": "scope_478"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_135",
+    "scope": {
+     "scope_id": "scope_478"
+    },
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.47,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_exercise_test_failure_rate",
+     "value": 12.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_136",
+    "scope": {
+     "scope_id": "scope_478"
+    },
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.78,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_exercise_test_failure_rate",
+     "value": 10.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "delivery_1042",
+    "detail": "Ad 135 in scope 478 had a cost per outcome of 4.47 USD and a failure rate of 12%."
+   },
+   {
+    "source_id": "delivery_1043",
+    "detail": "Ad 136 in scope 478 had a cost per outcome of 5.78 USD and a failure rate of 10%."
+   }
+  ],
+  "rationale": "Ad 135 is the most cost-effective option in the eligible scope (scope 478) while meeting the secondary metric limit of 12%. Ad 136 is more expensive per outcome, so the remaining budget is allocated to ad 135."
+ },
+ "calls": [
+  {
+   "tool": "read_brief",
+   "input": {
+    "campaign_id": "campaign_29"
+   },
+   "output": "[prefetched into first message]"
+  },
+  {
+   "tool": "get_case_evidence",
+   "input": {},
+   "output": "[prefetched into first message: 7522 chars]"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "54/450"
+   },
+   "output": "{\"result\":0.12}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "49/490"
+   },
+   "output": "{\"result\":0.1}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "77/700"
+   },
+   "output": "{\"result\":0.11}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 1
+   },
+   "output": "{\"ok\":true,\"warnings\":[]}"
+  }
+ ]
+}

@@ -1,0 +1,145 @@
+{
+ "case_id": "case_365",
+ "model": "gemini-3.1-flash-lite",
+ "model_calls": [
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 4164,
+   "output": 25,
+   "cache_read": 4069,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 4226,
+   "output": 27,
+   "cache_read": 4064,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 4289,
+   "output": 798,
+   "cache_read": 4060,
+   "cache_write": 0
+  }
+ ],
+ "validation_rounds": [
+  {
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "plan": {
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_127",
+    "scope": {
+     "scope_id": "scope_877"
+    },
+    "allocation_usd": 160
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_127",
+    "scope": {
+     "scope_id": "scope_877"
+    },
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.79,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "featured_bar_substitution_rate",
+     "value": 6.38,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_128",
+    "scope": {
+     "scope_id": "scope_878"
+    },
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.39,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "featured_bar_substitution_rate",
+     "value": 7.59,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "scope_877",
+    "detail": "Scope 877 is eligible and has a max spend of 160 USD."
+   },
+   {
+    "source_id": "ad-limit_297",
+    "detail": "Ad 127 in scope 877 has a max spend limit of 160 USD."
+   },
+   {
+    "source_id": "outcome-report_3495",
+    "detail": "Ad 127 in scope 877 has a confirmed cost per outcome of 4.79 USD."
+   },
+   {
+    "source_id": "secondary-report_1731",
+    "detail": "Ad 127 in scope 877 has a confirmed substitution rate of 6.38%, meeting the 10% limit."
+   }
+  ],
+  "rationale": "Ad 127 in scope 877 is the most efficient option with a cost per outcome of 4.79 USD, well below the cost of ad 128 (6.39 USD). Both ads meet the secondary substitution rate limit of 10%. I have allocated the full 160 USD budget to ad 127 in scope 877, which is within the scope's max spend and the ad's effective limit."
+ },
+ "calls": [
+  {
+   "tool": "read_brief",
+   "input": {
+    "campaign_id": "campaign_27"
+   },
+   "output": "[prefetched into first message]"
+  },
+  {
+   "tool": "get_case_evidence",
+   "input": {},
+   "output": "[prefetched into first message: 6659 chars]"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "42 / 658 * 100"
+   },
+   "output": "{\"result\":6.382978723404255}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "110 / 1450 * 100"
+   },
+   "output": "{\"result\":7.586206896551724}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 1
+   },
+   "output": "{\"ok\":true,\"warnings\":[]}"
+  }
+ ]
+}

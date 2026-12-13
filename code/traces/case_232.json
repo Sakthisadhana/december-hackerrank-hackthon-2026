@@ -1,0 +1,170 @@
+{
+ "case_id": "case_232",
+ "model": "gemini-3.1-flash-lite",
+ "model_calls": [
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 5578,
+   "output": 24,
+   "cache_read": 4073,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 3605,
+   "output": 20,
+   "cache_read": 6103,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 3665,
+   "output": 1025,
+   "cache_read": 6097,
+   "cache_write": 0
+  }
+ ],
+ "validation_rounds": [
+  {
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "plan": {
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_101",
+    "scope": {
+     "scope_id": "scope_440"
+    },
+    "allocation_usd": 67
+   }
+  ],
+  "unallocated_budget_usd": 68,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_101",
+    "scope": {
+     "scope_id": "scope_440"
+    },
+    "spend_usd": 480.52,
+    "qualifying_outcomes": 48,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 10.01,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "paid_pickup_cancellation_rate",
+     "value": 5.94,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_102",
+    "scope": {
+     "scope_id": "scope_440"
+    },
+    "spend_usd": 404.64,
+    "qualifying_outcomes": null,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": null,
+     "unit": "USD",
+     "status": "pending"
+    },
+    "secondary": {
+     "name": "paid_pickup_cancellation_rate",
+     "value": 5.56,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": null,
+    "element": "ad_102 creative",
+    "proposed_change": "Test a new creative variant that emphasizes the specific featured drink names (Da Hong Pao Oolong and Matcha) more prominently in the image, as the current ad_102 has pending outcomes.",
+    "reference": "media/chagee/tiramisu-teas-1-1714832280077078-01.jpg"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "ad_102",
+     "new_creative_variant"
+    ],
+    "varied": [
+     "visual emphasis on drink names"
+    ],
+    "held_fixed": [
+     "audience",
+     "placement",
+     "offer"
+    ],
+    "decision_rule": "Test the new creative if the current ad_102 cohort (delivery_983) settles with zero qualifying outcomes. Switch if the new creative lowers the cost per fulfilled order while keeping the cancellation rate <= 8%."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "delivery_983",
+    "detail": "ad_102 in scope_440 has pending outcomes."
+   },
+   {
+    "source_id": "delivery_984",
+    "detail": "ad_101 in scope_440 has confirmed outcomes at $10.01 cost per outcome."
+   },
+   {
+    "source_id": "ad-limit_93",
+    "detail": "ad_101 has an effective limit of $67 in scope_440."
+   }
+  ],
+  "rationale": "Ad_101 is currently the only ad with confirmed outcomes and a passing secondary metric in the eligible scope. Ad_102 has pending outcomes, so I am recommending a follow-up test for it only if it settles with zero outcomes, as requested. The budget is allocated to the highest-performing confirmed ad up to its limit."
+ },
+ "calls": [
+  {
+   "tool": "read_brief",
+   "input": {
+    "campaign_id": "campaign_22"
+   },
+   "output": "[prefetched into first message]"
+  },
+  {
+   "tool": "get_case_evidence",
+   "input": {},
+   "output": "[prefetched into first message: 10751 chars]"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "404.64 / 198"
+   },
+   "output": "{\"result\":2.0436363636363635}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "11 / 198"
+   },
+   "output": "{\"result\":0.05555555555555555}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 1
+   },
+   "output": "{\"ok\":true,\"warnings\":[]}"
+  }
+ ]
+}

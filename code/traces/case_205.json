@@ -1,0 +1,195 @@
+{
+ "case_id": "case_205",
+ "model": "gemini-3.5-flash-lite",
+ "model_calls": [
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 8534,
+   "output": 20,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 2474,
+   "output": 1437,
+   "cache_read": 6097,
+   "cache_write": 0
+  }
+ ],
+ "validation_rounds": [
+  {
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "plan": {
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_63",
+    "scope": {
+     "scope_id": "scope_1392"
+    },
+    "allocation_usd": 85.0
+   },
+   {
+    "ad_variant_id": "ad_64",
+    "scope": {
+     "scope_id": "scope_1393"
+    },
+    "allocation_usd": 55.0
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_63",
+    "scope": {
+     "scope_id": "scope_1392"
+    },
+    "spend_usd": 860.97,
+    "qualifying_outcomes": 275,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.13,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "install_eligibility_rejection_rate",
+     "value": 2.8,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 5,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_64",
+    "scope": {
+     "scope_id": "scope_1393"
+    },
+    "spend_usd": 860.97,
+    "qualifying_outcomes": 198,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.35,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "install_eligibility_rejection_rate",
+     "value": 2.65,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 5,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_164",
+    "scope": {
+     "scope_id": "scope_1392"
+    },
+    "spend_usd": 860.97,
+    "qualifying_outcomes": 363,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 2.37,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "install_eligibility_rejection_rate",
+     "value": 9.57,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 5,
+     "meets_limit": false
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "current explanatory copy",
+     "plain first session explanation"
+    ],
+    "varied": [
+     "copy clarity regarding the first session"
+    ],
+    "held_fixed": [
+     "audience",
+     "placement",
+     "offer"
+    ],
+    "decision_rule": "Switch rollout ads if the plain explanation lowers the cost per eligible attributed first app open while keeping the install eligibility rejection rate at or below 5%."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "scope_1392",
+    "detail": "Designated area A scope is eligible with a max spend of $140."
+   },
+   {
+    "source_id": "scope_1393",
+    "detail": "Designated area B scope is eligible with an unstated max spend."
+   },
+   {
+    "source_id": "ad-limit_510",
+    "detail": "Effective ad limit for ad_63 in scope_1392 is $85.0."
+   },
+   {
+    "source_id": "ad-limit_511",
+    "detail": "Effective ad limit for ad_64 in scope_1393 is $80.0."
+   },
+   {
+    "source_id": "delivery_2390",
+    "detail": "ad_63 in scope_1392 achieved cost per outcome of $3.13 and secondary rejection rate of 2.8% (meeting the <= 5% limit)."
+   },
+   {
+    "source_id": "delivery_2391",
+    "detail": "ad_64 in scope_1393 achieved cost per outcome of $4.35 and secondary rejection rate of 2.65% (meeting the <= 5% limit)."
+   },
+   {
+    "source_id": "delivery_2392",
+    "detail": "ad_164 in scope_1392 failed the secondary limit with a 9.57% rejection rate."
+   }
+  ],
+  "rationale": "The $140 budget is split across both approved markets by funding ad_63 in scope_1392 up to its effective ad limit of $85.0 (which passes the secondary rejection rate limit at 2.8%) and allocating the remaining $55.0 to ad_64 in scope_1393 (which passes at 2.65%). Ad_164 is excluded because its secondary rejection rate of 9.57% violates the 5% limit. The proposed creative comparison is awaiting approval and does not affect today's spend."
+ },
+ "calls": [
+  {
+   "tool": "read_brief",
+   "input": {
+    "campaign_id": "campaign_14"
+   },
+   "output": "[prefetched into first message]"
+  },
+  {
+   "tool": "get_case_evidence",
+   "input": {},
+   "output": "[prefetched into first message: 7815 chars]"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "140 - 85"
+   },
+   "output": "{\"result\":55}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 1
+   },
+   "output": "{\"ok\":true,\"warnings\":[]}"
+  }
+ ]
+}

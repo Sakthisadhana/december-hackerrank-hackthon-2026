@@ -1,0 +1,182 @@
+{
+ "case_id": "case_46",
+ "model": "gemini-3.5-flash-lite",
+ "model_calls": [
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 8449,
+   "output": 23,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 2408,
+   "output": 23,
+   "cache_read": 6096,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 2470,
+   "output": 40,
+   "cache_read": 6089,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 2697,
+   "output": 1020,
+   "cache_read": 6084,
+   "cache_write": 0
+  }
+ ],
+ "validation_rounds": [
+  {
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "plan": {
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_58",
+    "scope": {
+     "scope_id": "scope_1082"
+    },
+    "allocation_usd": 135
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_58",
+    "scope": {
+     "scope_id": "scope_1082"
+    },
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.14,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "two_channel_publication_failure_rate",
+     "value": 10.42,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_61",
+    "scope": {
+     "scope_id": "scope_1082"
+    },
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.64,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "two_channel_publication_failure_rate",
+     "value": 9.8,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "ad_58",
+     "ad_61"
+    ],
+    "varied": [
+     "ad copy and scheduling checklist details"
+    ],
+    "held_fixed": [
+     "audience",
+     "platform",
+     "placement",
+     "region (US Eastern)",
+     "budget"
+    ],
+    "decision_rule": "Switch if further testing confirms ad_61 or a combined creative achieves a lower cost per outcome while keeping failure rate at or below 12%."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "scope_1082",
+    "detail": "scope_1082 is the only eligible scope for case_46 in US Eastern with max_spend_usd 135."
+   },
+   {
+    "source_id": "delivery_1963",
+    "detail": "delivery_1963 in scope_1081 has outcome and secondary metrics as unavailable (null), showing past campaign report delivery_1963 is not a usable outcome benchmark for this client."
+   },
+   {
+    "source_id": "delivery_1960",
+    "detail": "ad_58 in scope_1082 yielded 75 confirmed outcomes at $4.14 cost per outcome and 10.42% failure rate, meeting the <=12% secondary limit."
+   },
+   {
+    "source_id": "delivery_1961",
+    "detail": "ad_61 in scope_1082 yielded 55 confirmed outcomes at $5.64 cost per outcome and 9.80% failure rate, meeting the <=12% secondary limit."
+   }
+  ],
+  "rationale": "Delivery_1963 (scope_1081) has no confirmed outcome data and thus does not provide a usable benchmark for this client. Within the only eligible scope (scope_1082), ad_58 outperforms ad_61 on cost per qualifying outcome ($4.14 vs $5.64) while both meet the <=12% publication failure rate limit. Therefore, the entire $135 budget is allocated to ad_58 in scope_1082."
+ },
+ "calls": [
+  {
+   "tool": "read_brief",
+   "input": {
+    "campaign_id": "campaign_13"
+   },
+   "output": "[prefetched into first message]"
+  },
+  {
+   "tool": "get_case_evidence",
+   "input": {},
+   "output": "[prefetched into first message: 7828 chars]"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "310.15 / 75"
+   },
+   "output": "{\"result\":4.135333333333333}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "310.15 / 55"
+   },
+   "output": "{\"result\":5.639090909090909}"
+  },
+  {
+   "tool": "compare_rates",
+   "input": {
+    "success_a": 25,
+    "n_b": 255,
+    "n_a": 240,
+    "success_b": 25
+   },
+   "output": "{\"rate_a\":0.10416666666666667,\"rate_b\":0.09803921568627451,\"diff\":0.006127450980392163,\"ci95\":[-0.047031245757044295,0.05928614771782862],\"p_value\":0.8211266464997816,\"supports_difference\":false,\"note\":\"Small samples rarely support a winner; say so and propose a test instead of over-claiming.\"}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 1
+   },
+   "output": "{\"ok\":true,\"warnings\":[]}"
+  }
+ ]
+}

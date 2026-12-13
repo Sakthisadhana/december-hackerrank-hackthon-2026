@@ -1,0 +1,169 @@
+{
+ "case_id": "case_275",
+ "model": "gemini-3.1-flash-lite",
+ "model_calls": [
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 6295,
+   "output": 21,
+   "cache_read": 4074,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 3457,
+   "output": 21,
+   "cache_read": 8145,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 2661,
+   "output": 1112,
+   "cache_read": 10177,
+   "cache_write": 0
+  }
+ ],
+ "validation_rounds": [
+  {
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "plan": {
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_76",
+    "scope": {
+     "scope_id": "scope_257"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated_budget_usd": 25,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_76",
+    "scope": {
+     "scope_id": "scope_257"
+    },
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.32,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "dealer_no_show_rate",
+     "value": 13.64,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 18,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_75",
+    "scope": {
+     "scope_id": "scope_257"
+    },
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 10.0,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "dealer_no_show_rate",
+     "value": 33.33,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 18,
+     "meets_limit": false
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": null,
+    "element": "image and copy",
+    "proposed_change": "Create a new still-image ad showing the Kangoo E-Tech in a real-world, busy urban delivery setting (e.g., loading goods in London) to emphasize utility, similar to Ford Pro's focus on the vehicle's role in the workday. The copy should highlight a specific, tangible benefit like 'Experience the Kangoo E-Tech for a full workday' to mirror the successful '72-hour' offer seen in peer ads.",
+    "reference": "media/ford-pro-uk/ranger-72-hour-test-drive-1346224535237521.jpg",
+    "reason": "Peer ads from Ford Pro UK effectively use specific, benefit-driven offers (e.g., 72-hour test drive) and contextual imagery. Borrowing this 'workday' focus will help differentiate the Kangoo and drive more qualified test-drive bookings.",
+    "source_id": "delivery_730"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "current ad_76",
+     "new workday-focused ad"
+    ],
+    "varied": [
+     "image context",
+     "offer specificity"
+    ],
+    "held_fixed": [
+     "Greater London audience",
+     "placement",
+     "CTA"
+    ],
+    "decision_rule": "Switch if the new creative lowers the cost per attended test drive while keeping the dealer no-show rate at or below 18%."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "delivery_720",
+    "detail": "ad_76 performed well in Greater London with a cost per outcome of $6.32 and a no-show rate of 13.64%."
+   },
+   {
+    "source_id": "delivery_719",
+    "detail": "ad_75 failed the secondary limit with a 33.33% no-show rate."
+   },
+   {
+    "source_id": "delivery_730",
+    "detail": "Ford Pro UK peer ad used a specific '72-hour' offer which is a strong benchmark for test-drive marketing."
+   }
+  ],
+  "rationale": "Ad 76 is the most effective and compliant ad for Greater London, so I have allocated the maximum allowed spend of $130 to it. Ad 75 is excluded due to failing the no-show rate limit. I recommend a new creative that adopts the specific, benefit-driven 'workday' focus observed in peer ads to further improve performance."
+ },
+ "calls": [
+  {
+   "tool": "read_brief",
+   "input": {
+    "campaign_id": "campaign_17"
+   },
+   "output": "[prefetched into first message]"
+  },
+  {
+   "tool": "get_case_evidence",
+   "input": {},
+   "output": "[prefetched into first message: 14104 chars]"
+  },
+  {
+   "tool": "inspect_creative",
+   "input": {
+    "ad_id": "ad_76"
+   },
+   "output": "{\"ad_id\":\"ad_76\",\"ad_source\":\"campaign\",\"brand\":\"Renault\",\"cta\":\"Book Now\",\"ad_copy\":\"Run a small fleet? Book a Kangoo E-Tech electric test drive with a participating Renault dealer and see how it fits your workday.\",\"media_path\":\"media/renault/kangoo-electric-test-drive-958576530566999.jpg\",\"media\":\"image shown\"}"
+  },
+  {
+   "tool": "inspect_creative",
+   "input": {
+    "ad_id": "ad_77"
+   },
+   "output": "{\"ad_id\":\"ad_77\",\"ad_source\":\"peer\",\"brand\":\"Ford Pro UK\",\"cta\":\"Book Now\",\"ad_copy\":\"Take the road less paved. Experience a 72-hour test drive in the Ranger Plug-In Hybrid.\",\"media_path\":\"media/ford-pro-uk/ranger-72-hour-test-drive-1346224535237521.jpg\",\"media\":\"image shown\"}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 1
+   },
+   "output": "{\"ok\":true,\"warnings\":[]}"
+  }
+ ]
+}

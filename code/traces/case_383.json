@@ -1,0 +1,210 @@
+{
+ "case_id": "case_383",
+ "model": "gemini-3.1-flash-lite",
+ "model_calls": [
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 7269,
+   "output": 24,
+   "cache_read": 4076,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 3256,
+   "output": 24,
+   "cache_read": 8146,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 3320,
+   "output": 1032,
+   "cache_read": 8139,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 8475,
+   "output": 1175,
+   "cache_read": 4068,
+   "cache_write": 0
+  }
+ ],
+ "validation_rounds": [
+  {
+   "errors": [
+    "ad_85 in scope_1417: 120 exceeds ad limit 70.0 (ad-limit_558)"
+   ],
+   "warnings": []
+  },
+  {
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "plan": {
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_85",
+    "scope": {
+     "scope_id": "scope_1417"
+    },
+    "allocation_usd": 70
+   },
+   {
+    "ad_variant_id": "ad_86",
+    "scope": {
+     "scope_id": "scope_1418"
+    },
+    "allocation_usd": 50
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_85",
+    "scope": {
+     "scope_id": "scope_1417"
+    },
+    "spend_usd": 456.88,
+    "qualifying_outcomes": 216,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 2.12,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_order_delivery_failure_rate",
+     "value": 7.97,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_86",
+    "scope": {
+     "scope_id": "scope_1418"
+    },
+    "spend_usd": 456.88,
+    "qualifying_outcomes": 168,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 2.72,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_order_delivery_failure_rate",
+     "value": 7.79,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_85",
+    "element": "ad_copy",
+    "proposed_change": "Add explicit mention of PIN-code eligibility to the headline or opening line to reduce mismatched clicks.",
+    "reference": "New to Flipkart? Check the first-order offer in the app and shop styles that can be delivered to your PIN code."
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "current_copy",
+     "PIN_code_explicit_copy"
+    ],
+    "varied": [
+     "ad_copy"
+    ],
+    "held_fixed": [
+     "audience",
+     "placement",
+     "offer",
+     "media"
+    ],
+    "decision_rule": "Switch to the new copy if it reduces cost per first paid delivered eligible app order while maintaining a first_order_delivery_failure_rate <= 10%."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "delivery_2422",
+    "detail": "Performance for ad_85 in scope_1417."
+   },
+   {
+    "source_id": "delivery_2423",
+    "detail": "Performance for ad_86 in scope_1418."
+   },
+   {
+    "source_id": "secondary-report_2433",
+    "detail": "Secondary metric for ad_85."
+   },
+   {
+    "source_id": "secondary-report_2434",
+    "detail": "Secondary metric for ad_86."
+   },
+   {
+    "source_id": "ad-limit_558",
+    "detail": "Effective ad limit for ad_85 in scope_1417."
+   },
+   {
+    "source_id": "ad-limit_559",
+    "detail": "Effective ad limit for ad_86 in scope_1418."
+   }
+  ],
+  "rationale": "Ad_85 is the most efficient performer, but its allocation is capped at $70 by the effective ad limit. Ad_86 is also performing within the secondary limit and has a remaining capacity of $50. I have allocated the remaining $120 budget by maximizing the spend on both ads according to their respective effective ad limits. A test is proposed to evaluate if adding explicit PIN-code eligibility language to the copy reduces mismatched clicks."
+ },
+ "calls": [
+  {
+   "tool": "read_brief",
+   "input": {
+    "campaign_id": "campaign_19"
+   },
+   "output": "[prefetched into first message]"
+  },
+  {
+   "tool": "get_case_evidence",
+   "input": {},
+   "output": "[prefetched into first message: 16244 chars]"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "456.88 / 216"
+   },
+   "output": "{\"result\":2.1151851851851853}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "456.88 / 168"
+   },
+   "output": "{\"result\":2.7195238095238095}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 1
+   },
+   "output": "{\"validation_errors\":[\"ad_85 in scope_1417: 120 exceeds ad limit 70.0 (ad-limit_558)\"]}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 2
+   },
+   "output": "{\"ok\":true,\"warnings\":[]}"
+  }
+ ]
+}

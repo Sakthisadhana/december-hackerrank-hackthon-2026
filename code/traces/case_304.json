@@ -1,0 +1,154 @@
+{
+ "case_id": "case_304",
+ "model": "gemini-3.1-flash-lite",
+ "model_calls": [
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 4063,
+   "output": 22,
+   "cache_read": 4068,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 7571,
+   "output": 925,
+   "cache_read": 6110,
+   "cache_write": 0
+  }
+ ],
+ "validation_rounds": [
+  {
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "plan": {
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_124",
+    "scope": {
+     "scope_id": "scope_1227"
+    },
+    "allocation_usd": 155
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_124",
+    "scope": {
+     "scope_id": "scope_1227"
+    },
+    "primary": {
+     "name": "net_value",
+     "value": 3528,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "coastal_collection_return_rate",
+     "value": 4.84,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_123",
+    "scope": {
+     "scope_id": "scope_1227"
+    },
+    "primary": {
+     "name": "net_value",
+     "value": 3528,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "coastal_collection_return_rate",
+     "value": 5.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_124",
+    "element": "ad_copy",
+    "proposed_change": "Add SKU availability information before the collection message.",
+    "reference": "N/A",
+    "reason": "Testing if SKU availability improves conversion rate for the Coastal Collection."
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "current_ad_124",
+     "ad_124_with_sku_info"
+    ],
+    "varied": [
+     "ad_copy"
+    ],
+    "held_fixed": [
+     "media",
+     "CTA",
+     "audience",
+     "placement"
+    ],
+    "decision_rule": "Switch if the version with SKU availability increases net contribution per dollar while keeping return rate <= 8%."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "delivery_2164",
+    "detail": "Ad 124 performance in scope 1227."
+   },
+   {
+    "source_id": "secondary-report_2204",
+    "detail": "Ad 124 return rate of 4.84%."
+   },
+   {
+    "source_id": "outcome-report_4546",
+    "detail": "Ad 124 outcomes of 84."
+   }
+  ],
+  "rationale": "Ad 124 is the best performer in scope 1227 with a 4.84% return rate, well within the 8% limit, and a cost per outcome of $4.71. I am allocating the full $155 budget to ad 124 in scope 1227. I propose testing a version of ad 124 that includes SKU availability in the copy to see if it improves performance."
+ },
+ "calls": [
+  {
+   "tool": "read_brief",
+   "input": {
+    "campaign_id": "campaign_26"
+   },
+   "output": "[prefetched into first message]"
+  },
+  {
+   "tool": "get_case_evidence",
+   "input": {},
+   "output": "[prefetched into first message: 6688 chars]"
+  },
+  {
+   "tool": "inspect_creative",
+   "input": {
+    "ad_id": "ad_124"
+   },
+   "output": "{\"ad_id\":\"ad_124\",\"ad_source\":\"campaign\",\"brand\":\"Bose\",\"cta\":\"Check availability\",\"ad_copy\":\"QuietComfort Headphones (2nd Gen). Limited-edition Coastal Collection. Limited-edition Coastal Collection\",\"media_path\":\"media/bose/coastal-quietcomfort-headphones-4530401040552792.mp4\",\"duration_s\":13.1,\"media\":\"video frames shown at seconds [0, 1, 3, 5, 8]\"}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 1
+   },
+   "output": "{\"ok\":true,\"warnings\":[]}"
+  }
+ ]
+}

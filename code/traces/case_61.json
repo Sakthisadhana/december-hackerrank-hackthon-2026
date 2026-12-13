@@ -1,0 +1,179 @@
+{
+ "case_id": "case_61",
+ "model": "gemini-3.5-flash-lite",
+ "model_calls": [
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 8203,
+   "output": 23,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 2163,
+   "output": 38,
+   "cache_read": 6095,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 2392,
+   "output": 1151,
+   "cache_read": 6089,
+   "cache_write": 0
+  }
+ ],
+ "validation_rounds": [
+  {
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "plan": {
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_64",
+    "scope": {
+     "scope_id": "scope_1087"
+    },
+    "allocation_usd": 140.0
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_64",
+    "scope": {
+     "scope_id": "scope_1087"
+    },
+    "spend_usd": 635.16,
+    "qualifying_outcomes": 78,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 8.14,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "install_eligibility_rejection_rate",
+     "value": 2.27,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 5.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_63",
+    "scope": {
+     "scope_id": "scope_1087"
+    },
+    "spend_usd": 635.16,
+    "qualifying_outcomes": 78,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 8.14,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "install_eligibility_rejection_rate",
+     "value": 1.67,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 5.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_64",
+    "element": "ad_copy",
+    "proposed_change": "Keep ad_64 visible as it explicitly uses the football-season first-app-session explainer required by placement approval ('New to the DraftKings fantasy app? Eligible adults can download it and see what the first session looks like.').",
+    "reference": "ad_64 copy",
+    "reason": "Placement approval requires the shipped creative to use football-season first-app-session explainer.",
+    "source_id": "ad_64"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "current ad_64 copy",
+     "more plain first-session explainer copy"
+    ],
+    "varied": [
+     "clarity of first session explanation"
+    ],
+    "held_fixed": [
+     "scope_1087 audience",
+     "placement",
+     "offer"
+    ],
+    "decision_rule": "Switch if explaining the first session more plainly lowers cost per eligible first app open and the install eligibility rejection rate remains at or below 5%."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "scope_1087",
+    "detail": "Eligible scope in designated area A with max spend USD 140."
+   },
+   {
+    "source_id": "delivery_1969",
+    "detail": "Ad_64 delivery in scope_1087 meeting secondary limit with 2.27% rejection rate."
+   },
+   {
+    "source_id": "delivery_1968",
+    "detail": "Ad_63 delivery in scope_1087 meeting secondary limit with 1.67% rejection rate."
+   },
+   {
+    "source_id": "ad_64",
+    "detail": "Ad catalog entry for ad_64 containing the required football-season first-app-session explainer."
+   }
+  ],
+  "rationale": "This plan allocates the full USD 140 budget to ad_64 in eligible scope_1087, as ad_64 features the required football-season first-app-session explainer copy and comfortably satisfies the secondary rejection rate limit of 5% (actual 2.27%). Ad_63 is also eligible but ad_64 matches the specific placement requirement for the football-season first-app-session explainer. A test comparing more plain first-session explanation copy is proposed to evaluate whether it further improves verified opens."
+ },
+ "calls": [
+  {
+   "tool": "read_brief",
+   "input": {
+    "campaign_id": "campaign_14"
+   },
+   "output": "[prefetched into first message]"
+  },
+  {
+   "tool": "get_case_evidence",
+   "input": {},
+   "output": "[prefetched into first message: 6950 chars]"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "635.16 / 78"
+   },
+   "output": "{\"result\":8.143076923076922}"
+  },
+  {
+   "tool": "compare_rates",
+   "input": {
+    "success_a": 6,
+    "n_a": 360,
+    "n_b": 264,
+    "success_b": 6
+   },
+   "output": "{\"rate_a\":0.016666666666666666,\"rate_b\":0.022727272727272728,\"diff\":-0.0060606060606060615,\"ci95\":[-0.0283784829595667,0.016257270838354577],\"p_value\":0.5860134778037934,\"supports_difference\":false,\"note\":\"Small samples rarely support a winner; say so and propose a test instead of over-claiming.\"}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 1
+   },
+   "output": "{\"ok\":true,\"warnings\":[]}"
+  }
+ ]
+}

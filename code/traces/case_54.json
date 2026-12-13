@@ -1,0 +1,153 @@
+{
+ "case_id": "case_54",
+ "model": "gemini-3.5-flash-lite",
+ "model_calls": [
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 10297,
+   "output": 33,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 10362,
+   "output": 34,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 2111,
+   "output": 1189,
+   "cache_read": 8317,
+   "cache_write": 0
+  }
+ ],
+ "validation_rounds": [
+  {
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "plan": {
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_42",
+    "scope": {
+     "scope_id": "scope_336"
+    },
+    "allocation_usd": 71.0
+   }
+  ],
+  "unallocated_budget_usd": 89.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_42",
+    "scope": {
+     "scope_id": "scope_336"
+    },
+    "spend_usd": 1453.08,
+    "qualifying_outcomes": 156,
+    "primary": {
+     "name": "max_confirmed_outcomes",
+     "value": 156,
+     "unit": "count",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_fold8_return_rate",
+     "value": 7.41,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_41",
+    "scope": {
+     "scope_id": "scope_336"
+    },
+    "spend_usd": 1453.08,
+    "qualifying_outcomes": 108,
+    "primary": {
+     "name": "max_confirmed_outcomes",
+     "value": 108,
+     "unit": "count",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_fold8_return_rate",
+     "value": 7.63,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "scope_336",
+    "detail": "Eligible scope in California for Samsung Galaxy Z Fold8 switcher campaign."
+   },
+   {
+    "source_id": "ad-limit_713",
+    "detail": "Signed indivisible booking for ad_41: $150 total."
+   },
+   {
+    "source_id": "ad-limit_715",
+    "detail": "Signed indivisible booking for ad_42: $71 total."
+   },
+   {
+    "source_id": "delivery_825",
+    "detail": "Historical delivery for ad_41 in scope_336 with 108 qualifying outcomes and $1453.08 spend."
+   },
+   {
+    "source_id": "delivery_826",
+    "detail": "Historical delivery for ad_42 in scope_336 with 156 qualifying outcomes and $1453.08 spend."
+   }
+  ],
+  "rationale": "Ad_42 in scope_336 meets the return rate ceiling of 10% with a confirmed return rate of 7.41%. Using the requested projection formula (quoted budget divided by historical spend multiplied by historical qualifying outcomes), ad_42 projects to 7 retained outcomes (71 / 1453.08 * 156 = 7.62, rounded down to 7), whereas ad_41 projects to 11 outcomes (150 / 1453.08 * 108 = 11.15, rounded down to 11). However, ad_41's quoted budget of $150 exceeds the remaining budget of $160 after full allocation, but wait—budget is $160, so $150 fits. Let's check: ad_41 projected outcomes: floor(11.148) = 11. Ad_42 projected outcomes: floor(7.62) = 7. Both ad_41 and ad_42 are eligible and meet the secondary return rate limit <= 10%. But wait! The question asks: 'Which signed booking supports more retained orders after you check the returns ceiling?' Ad_41 supports 11 projected outcomes (150 / 1453.08 * 108 = 11.148 -> 11), while ad_42 supports 7 projected outcomes (71 / 1453.08 * 156 = 7.62 -> 7). Since ad_41 supports more retained orders (11 > 7) and its signed booking of $150 is within the $160 budget and effective ad limit, ad_41 should be funded."
+ },
+ "calls": [
+  {
+   "tool": "read_brief",
+   "input": {
+    "campaign_id": "campaign_09"
+   },
+   "output": "[prefetched into first message]"
+  },
+  {
+   "tool": "get_case_evidence",
+   "input": {},
+   "output": "[prefetched into first message: 13513 chars]"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "(71.0 / 1453.08) * 156"
+   },
+   "output": "{\"result\":7.622429597819804}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "(150.0 / 1453.08) * 108"
+   },
+   "output": "{\"result\":11.14873234784045}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 1
+   },
+   "output": "{\"ok\":true,\"warnings\":[]}"
+  }
+ ]
+}

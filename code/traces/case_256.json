@@ -1,0 +1,163 @@
+{
+ "case_id": "case_256",
+ "model": "gemini-3.1-flash-lite",
+ "model_calls": [
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 11525,
+   "output": 23,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 11567,
+   "output": 1024,
+   "cache_read": 0,
+   "cache_write": 0
+  }
+ ],
+ "validation_rounds": [
+  {
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "plan": {
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_86",
+    "scope": {
+     "scope_id": "scope_800"
+    },
+    "allocation_usd": 60
+   },
+   {
+    "ad_variant_id": "ad_86",
+    "scope": {
+     "scope_id": "scope_801"
+    },
+    "allocation_usd": 35
+   }
+  ],
+  "unallocated_budget_usd": 25,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_86",
+    "scope": {
+     "scope_id": "scope_800"
+    },
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.08,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_order_delivery_failure_rate",
+     "value": 7.14,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_86",
+    "scope": {
+     "scope_id": "scope_801"
+    },
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.58,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_order_delivery_failure_rate",
+     "value": 7.41,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_85",
+    "scope": {
+     "scope_id": "scope_800"
+    },
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.71,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_order_delivery_failure_rate",
+     "value": 7.65,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "scope_800",
+    "detail": "Scope 800 eligibility and max spend."
+   },
+   {
+    "source_id": "scope_801",
+    "detail": "Scope 801 eligibility and max spend."
+   },
+   {
+    "source_id": "delivery_1545",
+    "detail": "Ad 86 performance in scope 800."
+   },
+   {
+    "source_id": "delivery_1547",
+    "detail": "Ad 86 performance in scope 801."
+   },
+   {
+    "source_id": "delivery_1546",
+    "detail": "Ad 85 performance in scope 800."
+   }
+  ],
+  "rationale": "Ad 86 is the most cost-effective variant in both Hyderabad (scope 800) and Pune (scope 801), with a cost per outcome of $4.08 and $7.58 respectively, both well within the 10% delivery failure rate limit. I have allocated the full available budget for these scopes ($60 for scope 800 and $35 for scope 801) to ad 86. The remaining $25 of the $120 budget is left unallocated as no other eligible, passing options are available."
+ },
+ "calls": [
+  {
+   "tool": "read_brief",
+   "input": {
+    "campaign_id": "campaign_19"
+   },
+   "output": "[prefetched into first message]"
+  },
+  {
+   "tool": "get_case_evidence",
+   "input": {},
+   "output": "[prefetched into first message: 17017 chars]"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "60.0 + 35.0"
+   },
+   "output": "{\"result\":95.0}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 1
+   },
+   "output": "{\"ok\":true,\"warnings\":[]}"
+  }
+ ]
+}

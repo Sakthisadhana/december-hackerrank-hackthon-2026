@@ -1,0 +1,197 @@
+{
+ "case_id": "case_219",
+ "model": "gemini-3.5-flash-lite",
+ "model_calls": [
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 11385,
+   "output": 41,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 3447,
+   "output": 1362,
+   "cache_read": 8145,
+   "cache_write": 0
+  }
+ ],
+ "validation_rounds": [
+  {
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "plan": {
+  "allocations_json": [],
+  "unallocated_budget_usd": 130,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_13",
+    "scope": {
+     "scope_id": "scope_137"
+    },
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 8.46,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "value": 8.73,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_146",
+    "scope": {
+     "scope_id": "scope_137"
+    },
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 11.0,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "value": 8.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_146",
+    "scope": {
+     "scope_id": "scope_139"
+    },
+    "previous": null,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 2.44,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "value": 10.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_219",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Caption additions (\"Choose a pickup time in the Starbucks app before you leave.\")"
+    ],
+    "held_fixed": [
+     "offer",
+     "CTA",
+     "media",
+     "original body copy",
+     "market",
+     "channel",
+     "delivery dates"
+    ],
+    "finding": "The two delivery blocks behind the reported caption lift (ad_13 delivery_539 vs ad_146 delivery_540 in scope_137) show mixed evidence: ad_13 achieved $8.46 per qualifying outcome with an 8.73% uninstall rate, while ad_146 in scope_137 cost $11.00 per outcome with an 8.0% uninstall rate. Although ad_146 delivery_541 in scope_139 (open prospecting) achieved $2.44 per outcome, automatic audience expansion and mixing with the general install pool mean we cannot cleanly credit the caption edit alone from these delivery blocks. Therefore, we cannot promote the new opening/caption based on these pooled blocks, and the next test needs a cleaner assignment within the eligible Seattle iPhone pickup cohort."
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "ad_13 (control)",
+     "ad_146 (treatment)"
+    ],
+    "varied": [
+     "Caption opening (\"Choose a pickup time in the Starbucks app before you leave.\")"
+    ],
+    "held_fixed": [
+     "Seattle iPhone pickup audience (scope_137)",
+     "offer",
+     "CTA",
+     "media",
+     "placement"
+    ],
+    "decision_rule": "Promote the caption edit if a controlled test in scope_137 strictly lowers cost per first fulfilled attributed app order while keeping seven-day uninstall rate at or below 10%."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "scope_137",
+    "detail": "Eligible Seattle iPhone pickup scope with max spend USD 130."
+   },
+   {
+    "source_id": "scope_139",
+    "detail": "Open prospecting scope outside the assigned eligibility cohort (eligible = 0)."
+   },
+   {
+    "source_id": "delivery_539",
+    "detail": "Control delivery (ad_13) in scope_137 with 104 outcomes at $8.46 CPO and 8.73% uninstall rate."
+   },
+   {
+    "source_id": "delivery_540",
+    "detail": "Treatment delivery (ad_146) in scope_137 with 48 outcomes at $11.00 CPO and 8.0% uninstall rate."
+   },
+   {
+    "source_id": "delivery_541",
+    "detail": "Refill delivery (ad_146) in scope_139 (open prospecting) with 144 outcomes at $2.44 CPO."
+   },
+   {
+    "source_id": "ab-test_219",
+    "detail": "Completed A/B test record detailing automatic audience expansion and mixed delivery blocks."
+   }
+  ],
+  "rationale": "No budget is allocated because the delivery blocks behind the reported caption lift (ad_13 vs ad_146 in scope_137) were contaminated by automatic audience expansion and pooling from open prospecting (scope_139), preventing a clean causal attribution of the new caption opening. Both eligible ads in scope_137 meet the 10% secondary limit, but neither reliably outperforms the other under strict cohort isolation. A new controlled test in scope_137 is required before promotion."
+ },
+ "calls": [
+  {
+   "tool": "read_brief",
+   "input": {
+    "campaign_id": "campaign_03"
+   },
+   "output": "[prefetched into first message]"
+  },
+  {
+   "tool": "get_case_evidence",
+   "input": {},
+   "output": "[prefetched into first message: 17084 chars]"
+  },
+  {
+   "tool": "compare_rates",
+   "input": {
+    "success_a": 88,
+    "n_a": 1008,
+    "n_b": 400,
+    "success_b": 32
+   },
+   "output": "{\"rate_a\":0.0873015873015873,\"rate_b\":0.08,\"diff\":0.007301587301587295,\"ci95\":[-0.024487149857206722,0.03909032446038131],\"p_value\":0.6581148679159561,\"supports_difference\":false,\"note\":\"Small samples rarely support a winner; say so and propose a test instead of over-claiming.\"}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 1
+   },
+   "output": "{\"ok\":true,\"warnings\":[]}"
+  }
+ ]
+}

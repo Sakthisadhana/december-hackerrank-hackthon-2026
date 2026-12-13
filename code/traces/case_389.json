@@ -1,0 +1,163 @@
+{
+ "case_id": "case_389",
+ "model": "gemini-3.1-flash-lite",
+ "model_calls": [
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 4157,
+   "output": 23,
+   "cache_read": 4069,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 2185,
+   "output": 23,
+   "cache_read": 6096,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 2248,
+   "output": 976,
+   "cache_read": 6089,
+   "cache_write": 0
+  }
+ ],
+ "validation_rounds": [
+  {
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "plan": {
+  "allocations_json": [],
+  "unallocated_budget_usd": 130,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_54",
+    "scope": {
+     "scope_id": "scope_527"
+    },
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.17,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "target_company_share_of_booked_demos",
+     "value": 75,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": ">=",
+     "limit": 75,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_55",
+    "scope": {
+     "scope_id": "scope_527"
+    },
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.29,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "target_company_share_of_booked_demos",
+     "value": 72,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": ">=",
+     "limit": 75,
+     "meets_limit": false
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_55",
+    "element": "copy",
+    "proposed_change": "Test copy that emphasizes team-level cost ownership, similar to ad_54, to improve the target company share of booked demos while maintaining the lower cost per outcome.",
+    "reference": "ad_54 copy: 'Need to know which teams own your AI spend? See how Ramp Token Spend Management helps finance trace costs to the people and projects behind them.'"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "ad_55 current",
+     "ad_55 with team-ownership copy"
+    ],
+    "varied": [
+     "copy"
+    ],
+    "held_fixed": [
+     "audience",
+     "placement",
+     "offer",
+     "scope_527"
+    ],
+    "decision_rule": "Switch to the new copy if it maintains a cost per outcome lower than ad_54 and improves the target company share of booked demos to >= 75%."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "secondary-report_2509",
+    "detail": "ad_54 in scope_527 met the 75% target company share limit."
+   },
+   {
+    "source_id": "secondary-report_2510",
+    "detail": "ad_55 in scope_527 failed the 75% target company share limit (72%)."
+   },
+   {
+    "source_id": "outcome-report_2327",
+    "detail": "ad_54 cost per outcome in scope_527 is $4.17."
+   },
+   {
+    "source_id": "outcome-report_2326",
+    "detail": "ad_55 cost per outcome in scope_527 is $3.29."
+   }
+  ],
+  "rationale": "Ad 55 has a lower cost per outcome but fails the secondary metric limit (72% < 75%). Ad 54 meets the secondary limit but is more expensive. Since no eligible ad currently meets both the primary objective and the secondary limit, I have left the budget unallocated and proposed a creative test for ad 55 to improve its target company share."
+ },
+ "calls": [
+  {
+   "tool": "read_brief",
+   "input": {
+    "campaign_id": "campaign_12"
+   },
+   "output": "[prefetched into first message]"
+  },
+  {
+   "tool": "get_case_evidence",
+   "input": {},
+   "output": "[prefetched into first message: 7170 chars]"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "187.77 / 45"
+   },
+   "output": "{\"result\":4.172666666666667}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "187.77 / 57"
+   },
+   "output": "{\"result\":3.2942105263157897}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 1
+   },
+   "output": "{\"ok\":true,\"warnings\":[]}"
+  }
+ ]
+}

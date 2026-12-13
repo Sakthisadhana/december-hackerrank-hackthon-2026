@@ -1,0 +1,165 @@
+{
+ "case_id": "case_119",
+ "model": "gemini-3.5-flash-lite",
+ "model_calls": [
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 8353,
+   "output": 42,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 2632,
+   "output": 1176,
+   "cache_read": 8125,
+   "cache_write": 0
+  }
+ ],
+ "validation_rounds": [
+  {
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "plan": {
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_55",
+    "scope": {
+     "scope_id": "scope_377"
+    },
+    "allocation_usd": 65.0
+   }
+  ],
+  "unallocated_budget_usd": 65.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_54",
+    "scope": {
+     "scope_id": "scope_377"
+    },
+    "spend_usd": 268.44,
+    "qualifying_outcomes": 0,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": null,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "qualified_demo_no_show_rate",
+     "value": 17.65,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 20.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_55",
+    "scope": {
+     "scope_id": "scope_377"
+    },
+    "spend_usd": 318.78,
+    "qualifying_outcomes": 30,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 10.63,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "qualified_demo_no_show_rate",
+     "value": 18.06,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 20.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_54",
+    "element": "creative copy and positioning",
+    "proposed_change": "Test a creative variant that leads with direct visibility into provider token consumption and cost attribution rather than general cost ownership.",
+    "reference": "ad_54 copy: Need to know which teams own your AI spend? See how Ramp Token Spend Management helps finance trace costs to the people and projects behind them.",
+    "reason": "ad_54 has a settled outcome count of zero in scope_377 despite significant spend ($268.44), meeting the account note condition for recommending a follow-up creative test.",
+    "source_id": "delivery_887"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "ad_54 current creative",
+     "ad_54 token visibility opening variant"
+    ],
+    "varied": [
+     "creative headline and visual focus"
+    ],
+    "held_fixed": [
+     "scope_377 audience",
+     "placement",
+     "CTA"
+    ],
+    "decision_rule": "Switch or revise creative if the new variant achieves a confirmed cost per attended qualified demo within target while maintaining a qualified demo no-show rate at or below 20%."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "delivery_887",
+    "detail": "ad_54 in scope_377 has spend_usd 268.44 and outcome count of 0 (confirmed)."
+   },
+   {
+    "source_id": "delivery_888",
+    "detail": "ad_55 in scope_377 has spend_usd 318.78, 30 qualifying outcomes, cost_per_outcome 10.63 USD, and secondary no-show rate of 18.06% (meeting the 20% limit)."
+   },
+   {
+    "source_id": "ad-limit_82",
+    "detail": "Effective ad limit for ad_55 in scope_377 is max_spend_usd 65.0."
+   }
+  ],
+  "rationale": "We allocate the available budget to ad_55 in eligible scope_377 up to its effective ad limit of $65.00, as it delivers confirmed qualifying outcomes at $10.63 per demo while meeting the secondary no-show rate limit of 20%. ad_54 achieved a settled count of zero outcomes in scope_377, satisfying the account note condition to recommend a follow-up creative test. The remaining $65.00 of the $130.00 budget is left unallocated because ad_54 fails to produce qualifying outcomes and scope_378 is ineligible."
+ },
+ "calls": [
+  {
+   "tool": "read_brief",
+   "input": {
+    "campaign_id": "campaign_12"
+   },
+   "output": "[prefetched into first message]"
+  },
+  {
+   "tool": "get_case_evidence",
+   "input": {},
+   "output": "[prefetched into first message: 7497 chars]"
+  },
+  {
+   "tool": "inspect_creative",
+   "input": {
+    "ad_id": "ad_54"
+   },
+   "output": "{\"ad_id\":\"ad_54\",\"ad_source\":\"campaign\",\"brand\":\"Ramp\",\"cta\":\"Learn More\",\"ad_copy\":\"Need to know which teams own your AI spend? See how Ramp Token Spend Management helps finance trace costs to the people and projects behind them.\",\"media_path\":\"media/ramp/ai-cost-ownership-2699190287187759.jpg\",\"media\":\"image shown\"}"
+  },
+  {
+   "tool": "inspect_creative",
+   "input": {
+    "ad_id": "ad_55"
+   },
+   "output": "{\"ad_id\":\"ad_55\",\"ad_source\":\"campaign\",\"brand\":\"Ramp\",\"cta\":\"Request a demo\",\"ad_copy\":\"Give Finance a clearer view of connected AI spend across supported providers with Ramp Token Spend Management. Explore it in a demo.\",\"media_path\":\"media/ramp/ai-spend-visibility-29895819873336825.jpg\",\"media\":\"image shown\"}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 1
+   },
+   "output": "{\"ok\":true,\"warnings\":[]}"
+  }
+ ]
+}

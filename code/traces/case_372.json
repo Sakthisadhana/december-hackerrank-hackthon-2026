@@ -1,0 +1,102 @@
+{
+ "case_id": "case_372",
+ "model": "gemini-3.1-flash-lite",
+ "model_calls": [
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 7897,
+   "output": 22,
+   "cache_read": 4077,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 7955,
+   "output": 469,
+   "cache_read": 4074,
+   "cache_write": 0
+  }
+ ],
+ "validation_rounds": [
+  {
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "plan": {
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_118",
+    "scope": {
+     "scope_id": "scope_886"
+    },
+    "allocation_usd": 150
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_118",
+    "scope": {
+     "scope_id": "scope_886"
+    },
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.69,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_soundgear_clips_return_rate",
+     "value": 6.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "scope_886",
+    "detail": "Scope 886 is the only eligible scope for additional spend."
+   },
+   {
+    "source_id": "delivery_1673",
+    "detail": "Ad 118 in scope 886 has the most efficient cost per retained order at $4.69."
+   }
+  ],
+  "rationale": "Scope 886 is the only eligible scope for additional spend. Within this scope, ad_118 is the most efficient performer with a cost per retained order of $4.69, well within the return rate limit of 10%."
+ },
+ "calls": [
+  {
+   "tool": "read_brief",
+   "input": {
+    "campaign_id": "campaign_25"
+   },
+   "output": "[prefetched into first message]"
+  },
+  {
+   "tool": "get_case_evidence",
+   "input": {},
+   "output": "[prefetched into first message: 18348 chars]"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "150 / 4.69"
+   },
+   "output": "{\"result\":31.982942430703623}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 1
+   },
+   "output": "{\"ok\":true,\"warnings\":[]}"
+  }
+ ]
+}

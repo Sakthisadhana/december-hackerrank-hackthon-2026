@@ -1,0 +1,181 @@
+{
+ "case_id": "case_281",
+ "model": "gemini-3.1-flash-lite",
+ "model_calls": [
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 4532,
+   "output": 25,
+   "cache_read": 4070,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 8650,
+   "output": 25,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 4647,
+   "output": 25,
+   "cache_read": 4061,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 8764,
+   "output": 998,
+   "cache_read": 0,
+   "cache_write": 0
+  }
+ ],
+ "validation_rounds": [
+  {
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "plan": {
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_136",
+    "scope": {
+     "scope_id": "scope_469"
+    },
+    "allocation_usd": 62
+   }
+  ],
+  "unallocated_budget_usd": 63,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_135",
+    "scope": {
+     "scope_id": "scope_469"
+    },
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": null,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_exercise_test_failure_rate",
+     "value": 10.16,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_136",
+    "scope": {
+     "scope_id": "scope_469"
+    },
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 11.88,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_exercise_test_failure_rate",
+     "value": 10.47,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_135",
+    "element": "ad_copy",
+    "proposed_change": "Test a new copy that emphasizes the starter repository tests, similar to ad_136, to improve conversion.",
+    "reference": "ad_136 copy: 'Try Cursor on the starter repository. Check that the assigned change passes the exercise tests before submitting your first review.'",
+    "reason": "ad_135 had zero outcomes in scope_469 despite passing the secondary metric limit.",
+    "source_id": "ad_135"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "ad_135_original",
+     "ad_135_new_copy"
+    ],
+    "varied": [
+     "ad_copy"
+    ],
+    "held_fixed": [
+     "scope_469",
+     "media_path"
+    ],
+    "decision_rule": "Switch if the new copy results in a lower cost per first verified agent-change review while maintaining a first_exercise_test_failure_rate <= 12%."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "delivery_1028",
+    "detail": "ad_135 in scope_469 had 0 outcomes."
+   },
+   {
+    "source_id": "delivery_1029",
+    "detail": "ad_136 in scope_469 had 44 outcomes at $11.88 cost per outcome."
+   },
+   {
+    "source_id": "ad-limit_100",
+    "detail": "ad_136 in scope_469 is capped at $62."
+   }
+  ],
+  "rationale": "ad_136 is the only ad producing outcomes in the eligible scope_469 and meets the secondary metric limit. ad_135 has zero outcomes in this scope, so I am proposing a copy test for it to improve its performance, as requested by the client. The allocation for ad_136 is limited by its effective ad limit."
+ },
+ "calls": [
+  {
+   "tool": "read_brief",
+   "input": {
+    "campaign_id": "campaign_29"
+   },
+   "output": "[prefetched into first message]"
+  },
+  {
+   "tool": "get_case_evidence",
+   "input": {},
+   "output": "[prefetched into first message: 8136 chars]"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "52 / 512 * 100"
+   },
+   "output": "{\"result\":10.15625}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "36 / 344 * 100"
+   },
+   "output": "{\"result\":10.465116279069768}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "20 / 236 * 100"
+   },
+   "output": "{\"result\":8.47457627118644}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 1
+   },
+   "output": "{\"ok\":true,\"warnings\":[]}"
+  }
+ ]
+}

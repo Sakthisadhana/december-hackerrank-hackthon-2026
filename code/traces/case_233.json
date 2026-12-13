@@ -1,0 +1,247 @@
+{
+ "case_id": "case_233",
+ "model": "gemini-3.1-flash-lite",
+ "model_calls": [
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 8651,
+   "output": 24,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 2593,
+   "output": 20,
+   "cache_read": 6099,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 2637,
+   "output": 19,
+   "cache_read": 6092,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 2681,
+   "output": 19,
+   "cache_read": 6085,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 2722,
+   "output": 1205,
+   "cache_read": 6079,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 6030,
+   "output": 1152,
+   "cache_read": 4054,
+   "cache_write": 0
+  }
+ ],
+ "validation_rounds": [
+  {
+   "errors": [
+    "bad allocation record {'ad_variant_id': 'ad_29', 'scope': {'scope_id': 'scope_302'}, 'allocation_usd': 0} (need ad_variant_id, scope.scope_id, allocation_usd>0)"
+   ],
+   "warnings": []
+  },
+  {
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "plan": {
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_28",
+    "scope": {
+     "scope_id": "scope_301"
+    },
+    "allocation_usd": 21
+   }
+  ],
+  "unallocated_budget_usd": 194,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_28",
+    "scope": {
+     "scope_id": "scope_301"
+    },
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.58,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "number_transfer_failure_rate",
+     "value": 7.55,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_29",
+    "scope": {
+     "scope_id": "scope_302"
+    },
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.43,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "number_transfer_failure_rate",
+     "value": 7.84,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_29",
+    "scope": {
+     "scope_id": "scope_301"
+    },
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 2.82,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "number_transfer_failure_rate",
+     "value": 13.11,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": false
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_196",
+    "element": "copy",
+    "proposed_change": "Test copy that explicitly addresses households with fewer than four eligible phones to see if it improves qualification rates.",
+    "reference": "ad_196 copy"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "standard_qualification",
+     "early_qualification_messaging"
+    ],
+    "varied": [
+     "copy"
+    ],
+    "held_fixed": [
+     "Dallas–Fort Worth audience",
+     "placement",
+     "offer"
+    ],
+    "decision_rule": "Switch if the new copy lowers cost per outcome while keeping the number transfer failure rate at or below 10%.",
+    "estimated_cost_usd": 64,
+    "available_for_test_usd": 194,
+    "fits_budget": true,
+    "fits_deadline": true
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "scope_301",
+    "detail": "Dallas–Fort Worth scope eligibility and cap."
+   },
+   {
+    "source_id": "scope_302",
+    "detail": "Houston scope eligibility and cap."
+   },
+   {
+    "source_id": "delivery_771",
+    "detail": "ad_28 performance in scope_301."
+   },
+   {
+    "source_id": "delivery_772",
+    "detail": "ad_29 performance in scope_302."
+   },
+   {
+    "source_id": "delivery_773",
+    "detail": "ad_29 performance in scope_301 (failed secondary)."
+   }
+  ],
+  "rationale": "I allocated the remaining budget in Dallas–Fort Worth to ad_28, which meets the secondary limit. Houston's ad_29 is already at its cap. I proposed a test in Dallas–Fort Worth to address the client's interest in qualifying households with fewer than four phones, which fits the budget and deadline."
+ },
+ "calls": [
+  {
+   "tool": "read_brief",
+   "input": {
+    "campaign_id": "campaign_06"
+   },
+   "output": "[prefetched into first message]"
+  },
+  {
+   "tool": "get_case_evidence",
+   "input": {},
+   "output": "[prefetched into first message: 8046 chars]"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "215 - 93 - 93"
+   },
+   "output": "{\"result\":29}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "114 - 93"
+   },
+   "output": "{\"result\":21}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "75 - 93"
+   },
+   "output": "{\"result\":-18}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "96 - 93"
+   },
+   "output": "{\"result\":3}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 1
+   },
+   "output": "{\"validation_errors\":[\"bad allocation record {'ad_variant_id': 'ad_29', 'scope': {'scope_id': 'scope_302'}, 'allocation_usd': 0} (need ad_variant_id, scope.scope_id, allocation_usd>0)\"]}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 2
+   },
+   "output": "{\"ok\":true,\"warnings\":[]}"
+  }
+ ]
+}

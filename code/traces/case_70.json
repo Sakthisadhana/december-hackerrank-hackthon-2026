@@ -1,0 +1,178 @@
+{
+ "case_id": "case_70",
+ "model": "gemini-3.5-flash-lite",
+ "model_calls": [
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 9456,
+   "output": 80,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 3671,
+   "output": 1154,
+   "cache_read": 6092,
+   "cache_write": 0
+  }
+ ],
+ "validation_rounds": [
+  {
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "plan": {
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_92",
+    "scope": {
+     "scope_id": "scope_351"
+    },
+    "allocation_usd": 125.0
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_92",
+    "scope": {
+     "scope_id": "scope_351"
+    },
+    "spend_usd": 79.45,
+    "qualifying_outcomes": 19,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.18,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_air_monarch_iv_return_rate",
+     "value": 7.89,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_93",
+    "scope": {
+     "scope_id": "scope_351"
+    },
+    "spend_usd": 79.45,
+    "qualifying_outcomes": 10,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.95,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_air_monarch_iv_return_rate",
+     "value": 7.69,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "ad_92",
+     "ad_93"
+    ],
+    "varied": [
+     "ad copy and media image"
+    ],
+    "held_fixed": [
+     "scope_351 audience (Air Monarch IV visitors who opened the size guide)",
+     "platform",
+     "placement",
+     "device",
+     "OS",
+     "language",
+     "age band"
+    ],
+    "decision_rule": "Switch budget to ad_93 if ad_93 achieves a lower cost per retained order while keeping the return rate at or below 10% in a future test with at least 8 confirmed outcomes per arm."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "delivery_846",
+    "detail": "ad_92 spend was $79.45 with 19 confirmed outcomes in scope_351."
+   },
+   {
+    "source_id": "secondary-report_915",
+    "detail": "ad_92 return rate was 7.89% (3 returns out of 38 orders), meeting the 10% limit."
+   },
+   {
+    "source_id": "delivery_847",
+    "detail": "ad_93 spend was $79.45 with 10 confirmed outcomes in scope_351."
+   },
+   {
+    "source_id": "secondary-report_916",
+    "detail": "ad_93 return rate was 7.69% (3 returns out of 39 orders), meeting the 10% limit."
+   },
+   {
+    "source_id": "ad-limit_73",
+    "detail": "Effective ad limit for ad_93 in scope_351 is $62.0, meaning ad_93 cannot absorb the full $125 budget."
+   }
+  ],
+  "rationale": "Ad_92 achieved a lower cost per retained Air Monarch IV order ($4.18) than ad_93 ($7.95) while both met the 10% return rate limit (7.89% and 7.69% respectively). Furthermore, ad_93 is constrained by an effective ad limit of $62.00, whereas ad_92 has no remaining cap constraints and more than 8 confirmed outcomes (19 confirmed outcomes), satisfying the requirement for proven options. Therefore, committing the entire remaining $125 budget to ad_92 maximizes efficient retained orders."
+ },
+ "calls": [
+  {
+   "tool": "read_brief",
+   "input": {
+    "campaign_id": "campaign_20"
+   },
+   "output": "[prefetched into first message]"
+  },
+  {
+   "tool": "get_case_evidence",
+   "input": {},
+   "output": "[prefetched into first message: 10973 chars]"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "79.45 / 19"
+   },
+   "output": "{\"result\":4.181578947368421}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "79.45 / 10"
+   },
+   "output": "{\"result\":7.945}"
+  },
+  {
+   "tool": "compare_rates",
+   "input": {
+    "n_a": 38,
+    "n_b": 39,
+    "success_b": 3,
+    "success_a": 3
+   },
+   "output": "{\"rate_a\":0.07894736842105263,\"rate_b\":0.07692307692307693,\"diff\":0.0020242914979757,\"ci95\":[-0.11774772731890015,0.12179631031485155],\"p_value\":0.9735699289531924,\"supports_difference\":false,\"note\":\"Small samples rarely support a winner; say so and propose a test instead of over-claiming.\"}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 1
+   },
+   "output": "{\"ok\":true,\"warnings\":[]}"
+  }
+ ]
+}

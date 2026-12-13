@@ -1,0 +1,186 @@
+{
+ "case_id": "case_241",
+ "model": "gemini-3.1-flash-lite",
+ "model_calls": [
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 5355,
+   "output": 22,
+   "cache_read": 4072,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 6566,
+   "output": 22,
+   "cache_read": 4069,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 3701,
+   "output": 1040,
+   "cache_read": 8138,
+   "cache_write": 0
+  }
+ ],
+ "validation_rounds": [
+  {
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "plan": {
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_210",
+    "scope": {
+     "scope_id": "scope_1186"
+    },
+    "allocation_usd": 140
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_210",
+    "scope": {
+     "scope_id": "scope_1186"
+    },
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.07,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "value": 5.88,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_211",
+    "scope": {
+     "scope_id": "scope_1186"
+    },
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 8.21,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "value": 5.56,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_210",
+    "element": "thumbnail cover",
+    "proposed_change": "Test a version of the general guide cover that removes the financial services icons (bank building, dollar sign) to ensure it is clearly perceived as the general edition.",
+    "reference": "media/postman/api-platform-finserv-guide-4126846444292440.jpg"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_241",
+    "arms": [
+     "ad_211",
+     "ad_210"
+    ],
+    "varied": [
+     "advertised guide edition"
+    ],
+    "held_fixed": [
+     "audience",
+     "placement",
+     "CTA",
+     "copy"
+    ],
+    "finding": "Ad 210 (FinServ edition cover) performed better with a cost per outcome of $6.07 compared to $8.21 for Ad 211 (General edition cover). Both met the secondary limit of 8%."
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "current ad_210",
+     "ad_210 with revised cover"
+    ],
+    "varied": [
+     "thumbnail cover icons"
+    ],
+    "held_fixed": [
+     "audience",
+     "placement",
+     "CTA",
+     "copy",
+     "destination"
+    ],
+    "decision_rule": "Switch if the revised cover lowers the cost per outcome while maintaining a failed guide delivery rate <= 8%."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "ab-test_241",
+    "detail": "Completed comparison between ad_211 and ad_210."
+   },
+   {
+    "source_id": "delivery_2108",
+    "detail": "Performance data for ad_210."
+   },
+   {
+    "source_id": "delivery_2107",
+    "detail": "Performance data for ad_211."
+   }
+  ],
+  "rationale": "Ad 210 is the most cost-effective option ($6.07 vs $8.21) and meets the secondary metric limit. I have allocated the full $140 budget to ad_210. A follow-up test is proposed to refine the thumbnail cover, as the current version uses icons that may be misleading."
+ },
+ "calls": [
+  {
+   "tool": "read_brief",
+   "input": {
+    "campaign_id": "campaign_05"
+   },
+   "output": "[prefetched into first message]"
+  },
+  {
+   "tool": "get_case_evidence",
+   "input": {},
+   "output": "[prefetched into first message: 11385 chars]"
+  },
+  {
+   "tool": "inspect_creative",
+   "input": {
+    "ad_id": "ad_210"
+   },
+   "output": "{\"ad_id\":\"ad_210\",\"ad_source\":\"campaign\",\"brand\":\"Postman\",\"cta\":\"Download\",\"ad_copy\":\"Download the assigned Postman guide to managing API sprawl.\",\"media_path\":\"media/postman/api-platform-finserv-guide-4126846444292440.jpg\",\"media\":\"image shown\"}"
+  },
+  {
+   "tool": "inspect_creative",
+   "input": {
+    "ad_id": "ad_211"
+   },
+   "output": "{\"ad_id\":\"ad_211\",\"ad_source\":\"campaign\",\"brand\":\"Postman\",\"cta\":\"Download\",\"ad_copy\":\"Download the assigned Postman guide to managing API sprawl.\",\"media_path\":\"media/postman/api-platform-guide-908447204974668.jpg\",\"media\":\"image shown\"}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 1
+   },
+   "output": "{\"ok\":true,\"warnings\":[]}"
+  }
+ ]
+}

@@ -1,0 +1,141 @@
+{
+ "case_id": "case_87",
+ "model": "gemini-3.5-flash-lite",
+ "model_calls": [
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 9754,
+   "output": 932,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 2575,
+   "output": 932,
+   "cache_read": 8141,
+   "cache_write": 0
+  }
+ ],
+ "validation_rounds": [
+  {
+   "errors": [
+    "evidence source_id None was not in the retrieved evidence"
+   ],
+   "warnings": []
+  },
+  {
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "plan": {
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_12",
+    "scope": {
+     "scope_id": "scope_360"
+    },
+    "allocation_usd": 65.0
+   }
+  ],
+  "unallocated_budget_usd": 65.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_12",
+    "scope": {
+     "scope_id": "scope_360"
+    },
+    "spend_usd": 77.87,
+    "qualifying_outcomes": 13,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.99,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "value": 7.84,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_13",
+    "scope": {
+     "scope_id": "scope_360"
+    },
+    "spend_usd": 77.87,
+    "qualifying_outcomes": null,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": null,
+     "unit": "USD",
+     "status": "pending"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "value": 7.38,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "delivery_862",
+    "detail": "Ad ad_12 in scope_360 achieved 13 confirmed qualifying outcomes with confirmed secondary uninstall rate of 7.84% (8/102), meeting the <=10% limit."
+   },
+   {
+    "source_id": "ad-limit_77",
+    "detail": "Ad ad_12 in scope_360 has an effective ad limit maximum spend of USD 65.0."
+   },
+   {
+    "source_id": "delivery_861",
+    "detail": "Ad ad_13 outcome report is pending (settles on 2026-06-05) and has not reached the required 11 confirmed outcomes as of 2026-06-02."
+   },
+   {
+    "source_id": "scope_360",
+    "detail": "Scope scope_360 max spend is USD 130.0 and eligible is 1."
+   }
+  ],
+  "rationale": "We allocate USD 65.0 to ad_12 in scope_360, which has 13 confirmed qualifying outcomes (passing the 11-confirmed-outcome requirement) and a confirmed 7.84% seven-day uninstall rate meeting the <=10% limit, fully respecting its effective ad limit of USD 65.0. Ad_13 is excluded from additional funding today because its outcome report is pending (settles 2026-06-05) and lacks confirmed outcomes. The remaining USD 65.0 of the $130 request budget is left unallocated as no other eligible, confirmed passing option is available."
+ },
+ "calls": [
+  {
+   "tool": "read_brief",
+   "input": {
+    "campaign_id": "campaign_03"
+   },
+   "output": "[prefetched into first message]"
+  },
+  {
+   "tool": "get_case_evidence",
+   "input": {},
+   "output": "[prefetched into first message: 11529 chars]"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 1
+   },
+   "output": "{\"validation_errors\":[\"evidence source_id None was not in the retrieved evidence\"]}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 2
+   },
+   "output": "{\"ok\":true,\"warnings\":[]}"
+  }
+ ]
+}

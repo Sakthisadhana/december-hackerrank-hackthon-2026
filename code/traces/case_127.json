@@ -1,0 +1,217 @@
+{
+ "case_id": "case_127",
+ "model": "gemini-3.5-flash-lite",
+ "model_calls": [
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 10089,
+   "output": 22,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 15715,
+   "output": 1635,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 3735,
+   "output": 1586,
+   "cache_read": 13675,
+   "cache_write": 0
+  }
+ ],
+ "validation_rounds": [
+  {
+   "errors": [
+    "evidence source_id media/att/bring-your-phone-video-1001434886017838.mp4 was not in the retrieved evidence"
+   ],
+   "warnings": []
+  },
+  {
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "plan": {
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_197",
+    "scope": {
+     "scope_id": "scope_1122"
+    },
+    "allocation_usd": 145.0
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_196",
+    "scope": {
+     "scope_id": "scope_1122"
+    },
+    "spend_usd": 599.76,
+    "qualifying_outcomes": 19,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 31.57,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "number_transfer_failure_rate",
+     "value": 7.35,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_197",
+    "scope": {
+     "scope_id": "scope_1122"
+    },
+    "spend_usd": 599.76,
+    "qualifying_outcomes": 26,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 23.07,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "number_transfer_failure_rate",
+     "value": 6.45,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_197",
+    "element": "video opening scene / product demo",
+    "proposed_change": "Test opening the video immediately with the four phones shot (visible at 00:05) rather than the globe animation logo at 00:01.",
+    "reference": "00:05",
+    "reason": "Segment engagement metrics show higher CTA interaction rates in later video segments (e.g., segment 535 at 08:607-10:323 had 66 CTA clicks compared to earlier segments), suggesting early visual focus on the phones drives stronger engagement.",
+    "source_id": "video-segment_535"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_127",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "CTA button ('Learn More' vs 'Shop Now')"
+    ],
+    "held_fixed": [
+     "Audience",
+     "Placement",
+     "Delivery dates",
+     "Qualifying cohort",
+     "Offer",
+     "Destination"
+    ],
+    "finding": "Arm 02 (ad_197 with 'Shop Now' CTA) achieved 26 qualifying outcomes at $23.07 per outcome with a 6.45% transfer failure rate, outperforming Arm 01 (ad_196 with 'Learn More' CTA), which yielded 19 qualifying outcomes at $31.57 per outcome with a 7.35% transfer failure rate. Both met the 10% secondary limit."
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "current opening (globe animation)",
+     "four-phones-first opening"
+    ],
+    "varied": [
+     "video opening scene"
+    ],
+    "held_fixed": [
+     "Dallas-Fort Worth audience",
+     "placement",
+     "copy",
+     "offer",
+     "destination",
+     "Shop Now CTA"
+    ],
+    "decision_rule": "Switch if the edit lowers the cost per qualifying household outcome and keeps the seven-day number transfer failure rate at or below 10% after both arms settle."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "scope_1122",
+    "detail": "Eligible scope in Dallas-Fort Worth with max spend USD 145.0."
+   },
+   {
+    "source_id": "ad-limit_796",
+    "detail": "Effective ad limit of USD 145.0 for ad_197 in scope_1122."
+   },
+   {
+    "source_id": "delivery_2018",
+    "detail": "Delivery record for ad_196 (Arm 01) with 19 outcomes and 7.35% secondary failure rate."
+   },
+   {
+    "source_id": "delivery_2019",
+    "detail": "Delivery record for ad_197 (Arm 02) with 26 outcomes and 6.45% secondary failure rate."
+   },
+   {
+    "source_id": "ab-test_127",
+    "detail": "Completed A/B test comparing ad_196 and ad_197 across the Dallas-Fort Worth placement."
+   },
+   {
+    "source_id": "video-segment_535",
+    "detail": "Video segment metrics showing high CTA interaction during the phone showcase frames."
+   },
+   {
+    "source_id": "ad_197",
+    "detail": "Ad catalog entry for ad_197 featuring the bring-your-phone video and Shop Now CTA."
+   }
+  ],
+  "rationale": "Ad_197 delivered superior performance in the Dallas-Fort Worth pilot (USD 23.07 per outcome vs. USD 31.57 for ad_196) while comfortably meeting the 10% transfer failure rate limit (6.45%). The full budget of USD 145.0 is allocated to ad_197 in scope_1122 in accordance with ad limits and scope caps. A follow-up test is proposed to evaluate opening the video directly with the four-phones shot."
+ },
+ "calls": [
+  {
+   "tool": "read_brief",
+   "input": {
+    "campaign_id": "campaign_06"
+   },
+   "output": "[prefetched into first message]"
+  },
+  {
+   "tool": "get_case_evidence",
+   "input": {},
+   "output": "[prefetched into first message: 12629 chars]"
+  },
+  {
+   "tool": "inspect_creative",
+   "input": {
+    "ad_id": "ad_196"
+   },
+   "output": "{\"ad_id\":\"ad_196\",\"ad_source\":\"campaign\",\"brand\":\"AT&T\",\"cta\":\"Learn More\",\"ad_copy\":\"Check which of your household’s unlocked phones qualify before transferring four lines.\",\"media_path\":\"media/att/bring-your-phone-video-1001434886017838.mp4\",\"duration_s\":12.0,\"media\":\"video frames shown at seconds [0, 1, 3, 5, 8]\"}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 1
+   },
+   "output": "{\"validation_errors\":[\"evidence source_id media/att/bring-your-phone-video-1001434886017838.mp4 was not in the retrieved evidence\"]}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 2
+   },
+   "output": "{\"ok\":true,\"warnings\":[]}"
+  }
+ ]
+}

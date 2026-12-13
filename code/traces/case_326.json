@@ -1,0 +1,148 @@
+{
+ "case_id": "case_326",
+ "model": "gemini-3.1-flash-lite",
+ "model_calls": [
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 3954,
+   "output": 19,
+   "cache_read": 4068,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 4012,
+   "output": 19,
+   "cache_read": 4063,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 2039,
+   "output": 792,
+   "cache_read": 6088,
+   "cache_write": 0
+  }
+ ],
+ "validation_rounds": [
+  {
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "plan": {
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_61",
+    "scope": {
+     "scope_id": "scope_1240"
+    },
+    "allocation_usd": 135
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_61",
+    "scope": {
+     "scope_id": "scope_1240"
+    },
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.81,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "two_channel_publication_failure_rate",
+     "value": 8.2,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_58",
+    "scope": {
+     "scope_id": "scope_1240"
+    },
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.81,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "two_channel_publication_failure_rate",
+     "value": 9.68,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_61",
+    "element": "ad_copy",
+    "proposed_change": "Keep as is. It already includes the 'scheduled post preview' and 'scheduling checklist' required by the placement approval criteria.",
+    "reference": "ad_61"
+   }
+  ],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "ad_61",
+    "detail": "Ad 61 copy includes 'scheduled post preview' and 'scheduling checklist'."
+   },
+   {
+    "source_id": "secondary-report_2219",
+    "detail": "Ad 61 has a 8.2% failure rate, meeting the 12% limit."
+   },
+   {
+    "source_id": "scope_1240",
+    "detail": "Scope 1240 is the only eligible scope for this campaign."
+   }
+  ],
+  "rationale": "Ad 61 is the best-performing eligible ad that meets the placement approval criteria, which require the creative to mention the 'scheduled post preview' and include a 'scheduling checklist'. It has a confirmed cost per outcome of $4.81 and a failure rate of 8.2%, well within the 12% limit. Ad 58 is also eligible but has a higher failure rate (9.68%)."
+ },
+ "calls": [
+  {
+   "tool": "read_brief",
+   "input": {
+    "campaign_id": "campaign_13"
+   },
+   "output": "[prefetched into first message]"
+  },
+  {
+   "tool": "get_case_evidence",
+   "input": {},
+   "output": "[prefetched into first message: 6574 chars]"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "15/183"
+   },
+   "output": "{\"result\":0.08196721311475409}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "18/186"
+   },
+   "output": "{\"result\":0.0967741935483871}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 1
+   },
+   "output": "{\"ok\":true,\"warnings\":[]}"
+  }
+ ]
+}

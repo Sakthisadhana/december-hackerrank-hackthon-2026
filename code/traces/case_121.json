@@ -1,0 +1,219 @@
+{
+ "case_id": "case_121",
+ "model": "gemini-3.5-flash-lite",
+ "model_calls": [
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 10016,
+   "output": 24,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 3954,
+   "output": 18,
+   "cache_read": 6103,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 3994,
+   "output": 1532,
+   "cache_read": 6098,
+   "cache_write": 0
+  }
+ ],
+ "validation_rounds": [
+  {
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "plan": {
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_92",
+    "scope": {
+     "scope_id": "scope_319"
+    },
+    "allocation_usd": 52.0
+   },
+   {
+    "ad_variant_id": "ad_93",
+    "scope": {
+     "scope_id": "scope_320"
+    },
+    "allocation_usd": 70.0
+   }
+  ],
+  "unallocated_budget_usd": 62.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_92",
+    "scope": {
+     "scope_id": "scope_319"
+    },
+    "spend_usd": 92.0,
+    "qualifying_outcomes": 26,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.54,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_air_monarch_iv_return_rate",
+     "value": 7.55,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_93",
+    "scope": {
+     "scope_id": "scope_319"
+    },
+    "spend_usd": 92.0,
+    "qualifying_outcomes": 33,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 2.79,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_air_monarch_iv_return_rate",
+     "value": 13.11,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": false
+    }
+   },
+   {
+    "ad_variant_id": "ad_93",
+    "scope": {
+     "scope_id": "scope_320"
+    },
+    "spend_usd": 92.0,
+    "qualifying_outcomes": 19,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.84,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_air_monarch_iv_return_rate",
+     "value": 8.16,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_92",
+    "element": "copy",
+    "proposed_change": "Include size availability cue earlier in copy to reduce return rate.",
+    "reference": "A trainer for days on and off the field. See available sizes for the Nike Air Monarch IV.",
+    "reason": "Ad_92 in California met the return rate limit (7.55% vs 10%) whereas ad_93 failed (13.11%), indicating early size cues improve retention.",
+    "source_id": "secondary-report_867"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "standard copy",
+     "early size cue copy"
+    ],
+    "varied": [
+     "copy featuring early size cue"
+    ],
+    "held_fixed": [
+     "California audience",
+     "placement",
+     "offer",
+     "spend"
+    ],
+    "decision_rule": "Switch if the early size cue copy lowers cost per retained order while keeping the eligible return rate at or below 10%.",
+    "estimated_cost_usd": 60.0,
+    "available_for_test_usd": 62.0,
+    "fits_budget": true,
+    "fits_deadline": true
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "scope_319",
+    "detail": "California scope eligibility and cap of $91.0."
+   },
+   {
+    "source_id": "scope_320",
+    "detail": "New York scope eligibility and cap of $70.0."
+   },
+   {
+    "source_id": "ad-limit_58",
+    "detail": "Ad_92 effective ad limit in California scope_319 capped at $52.0."
+   },
+   {
+    "source_id": "secondary-report_867",
+    "detail": "Ad_92 in scope_319 confirmed return rate of 7.55% (4/53), meeting the <=10% limit."
+   },
+   {
+    "source_id": "secondary-report_868",
+    "detail": "Ad_93 in scope_320 confirmed return rate of 8.16% (4/49), meeting the <=10% limit."
+   },
+   {
+    "source_id": "secondary-report_869",
+    "detail": "Ad_93 in scope_319 failed return rate at 13.11% (8/61)."
+   }
+  ],
+  "rationale": "Rollout allocations fund approved passing placements in California (ad_92 up to $52 ad limit) and New York (ad_93 up to $70 scope cap), respecting all effective caps and secondary return rate limits. The remaining budget of $62 fully supports the proposed test slot in California ($33 required for media and setup), assessing an early size cue to improve buyer retention. Unallocated budget is left where no passing unpooled evidence allows further spending."
+ },
+ "calls": [
+  {
+   "tool": "read_brief",
+   "input": {
+    "campaign_id": "campaign_20"
+   },
+   "output": "[prefetched into first message]"
+  },
+  {
+   "tool": "get_case_evidence",
+   "input": {},
+   "output": "[prefetched into first message: 12544 chars]"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "184 - 52 - 70"
+   },
+   "output": "{\"result\":62}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "27 + 6"
+   },
+   "output": "{\"result\":33}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 1
+   },
+   "output": "{\"ok\":true,\"warnings\":[]}"
+  }
+ ]
+}

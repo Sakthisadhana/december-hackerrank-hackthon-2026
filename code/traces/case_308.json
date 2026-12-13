@@ -1,0 +1,157 @@
+{
+ "case_id": "case_308",
+ "model": "gemini-3.1-flash-lite",
+ "model_calls": [
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 4388,
+   "output": 30,
+   "cache_read": 4070,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 2423,
+   "output": 29,
+   "cache_read": 6098,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 2490,
+   "output": 872,
+   "cache_read": 6091,
+   "cache_write": 0
+  }
+ ],
+ "validation_rounds": [
+  {
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "plan": {
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_131",
+    "scope": {
+     "scope_id": "scope_482"
+    },
+    "allocation_usd": 112
+   }
+  ],
+  "unallocated_budget_usd": 8,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_131",
+    "scope": {
+     "scope_id": "scope_482"
+    },
+    "spend_usd": 112,
+    "qualifying_outcomes": 12,
+    "primary": {
+     "name": "max_confirmed_outcomes",
+     "value": 12,
+     "unit": "count",
+     "status": "projected"
+    },
+    "secondary": {
+     "name": "first_sandbox_publish_failure_rate",
+     "value": 7.92,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_132",
+    "scope": {
+     "scope_id": "scope_482"
+    },
+    "spend_usd": 55,
+    "qualifying_outcomes": 8,
+    "primary": {
+     "name": "max_confirmed_outcomes",
+     "value": 8,
+     "unit": "count",
+     "status": "projected"
+    },
+    "secondary": {
+     "name": "first_sandbox_publish_failure_rate",
+     "value": 7.04,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "ad-limit_734",
+    "detail": "Ad 131 has a signed indivisible booking of $112."
+   },
+   {
+    "source_id": "ad-limit_736",
+    "detail": "Ad 132 has a signed indivisible booking of $55."
+   },
+   {
+    "source_id": "delivery_1048",
+    "detail": "Ad 131 historical performance: $617.33 spend, 70 outcomes."
+   },
+   {
+    "source_id": "delivery_1049",
+    "detail": "Ad 132 historical performance: $617.33 spend, 98 outcomes."
+   },
+   {
+    "source_id": "secondary-report_1117",
+    "detail": "Ad 131 failure rate 7.92%."
+   },
+   {
+    "source_id": "secondary-report_1118",
+    "detail": "Ad 132 failure rate 7.04%."
+   }
+  ],
+  "rationale": "Ad 131 is projected to deliver 12 verified first publications, while Ad 132 is projected to deliver 8. Both ads meet the 10% failure rate limit. Ad 131 is chosen to maximize total outcomes within the $120 budget."
+ },
+ "calls": [
+  {
+   "tool": "read_brief",
+   "input": {
+    "campaign_id": "campaign_28"
+   },
+   "output": "[prefetched into first message]"
+  },
+  {
+   "tool": "get_case_evidence",
+   "input": {},
+   "output": "[prefetched into first message: 7786 chars]"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "(112 / 617.33) * 70"
+   },
+   "output": "{\"result\":12.699852590996711}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "(55 / 617.33) * 98"
+   },
+   "output": "{\"result\":8.73114865631024}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 1
+   },
+   "output": "{\"ok\":true,\"warnings\":[]}"
+  }
+ ]
+}

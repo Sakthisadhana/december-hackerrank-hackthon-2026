@@ -1,0 +1,262 @@
+{
+ "case_id": "case_264",
+ "model": "gemini-3.1-flash-lite",
+ "model_calls": [
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 4438,
+   "output": 21,
+   "cache_read": 4070,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 2449,
+   "output": 50,
+   "cache_read": 6098,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 2524,
+   "output": 23,
+   "cache_read": 6091,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 2574,
+   "output": 23,
+   "cache_read": 6084,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 2635,
+   "output": 25,
+   "cache_read": 6078,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 2699,
+   "output": 25,
+   "cache_read": 6071,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 2762,
+   "output": 969,
+   "cache_read": 6065,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 3805,
+   "output": 1110,
+   "cache_read": 6067,
+   "cache_write": 0
+  }
+ ],
+ "validation_rounds": [
+  {
+   "errors": [
+    "ad_24 in scope_1400: 140 exceeds ad limit 80.0 (ad-limit_526)",
+    "scope_1400: allocated 140.0 exceeds scope cap 115.0"
+   ],
+   "warnings": []
+  },
+  {
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "plan": {
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_24",
+    "scope": {
+     "scope_id": "scope_1400"
+    },
+    "allocation_usd": 80
+   },
+   {
+    "ad_variant_id": "ad_25",
+    "scope": {
+     "scope_id": "scope_1401"
+    },
+    "allocation_usd": 60
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_24",
+    "scope": {
+     "scope_id": "scope_1400"
+    },
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.6,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "value": 4.6,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_25",
+    "scope": {
+     "scope_id": "scope_1401"
+    },
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 8.0,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "value": 5.68,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": null,
+    "element": "copy",
+    "proposed_change": "Incorporate finance-specific examples into the general platform engineering guide ad (ad_24) to test if it improves recognition and conversion.",
+    "reference": "Draft creative question: ‘could finance-specific examples make the right guide easier to recognize?’"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "ad_24 (general)",
+     "ad_24_finance_variant"
+    ],
+    "varied": [
+     "copy (finance-specific examples)"
+    ],
+    "held_fixed": [
+     "audience (US API owners)",
+     "placement (LinkedIn feed)",
+     "offer (platform engineering guide)"
+    ],
+    "decision_rule": "Switch to the finance-specific variant if it achieves a lower cost per unique confirmed guide download while maintaining a failed_guide_delivery_rate <= 8%."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "delivery_2400",
+    "detail": "Performance data for ad_24 in scope_1400."
+   },
+   {
+    "source_id": "delivery_2401",
+    "detail": "Performance data for ad_25 in scope_1401."
+   },
+   {
+    "source_id": "secondary-report_2411",
+    "detail": "Secondary metric for ad_24."
+   },
+   {
+    "source_id": "secondary-report_2412",
+    "detail": "Secondary metric for ad_25."
+   },
+   {
+    "source_id": "ad-limit_526",
+    "detail": "Spend limit for ad_24 in scope_1400."
+   },
+   {
+    "source_id": "ad-limit_527",
+    "detail": "Spend limit for ad_25 in scope_1401."
+   }
+  ],
+  "rationale": "Ad_24 is more efficient ($5.60/outcome) than ad_25 ($8.00/outcome). I have allocated the maximum allowed budget to each ad within their respective scope caps and ad limits to support downloads while adhering to the $140 total budget. I propose testing a finance-specific version of the general guide ad to address the client's creative question."
+ },
+ "calls": [
+  {
+   "tool": "read_brief",
+   "input": {
+    "campaign_id": "campaign_05"
+   },
+   "output": "[prefetched into first message]"
+  },
+  {
+   "tool": "get_case_evidence",
+   "input": {},
+   "output": "[prefetched into first message: 7546 chars]"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "5.6 < 8.0"
+   },
+   "output": "{\"error\":\"unsupported expression\"}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "5.6020000000000005 < 8.002857142857143"
+   },
+   "output": "{\"error\":\"unsupported expression\"}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "336.12 / 60"
+   },
+   "output": "{\"result\":5.602}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "336.12 / 42"
+   },
+   "output": "{\"result\":8.002857142857144}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "12 / 261 * 100"
+   },
+   "output": "{\"result\":4.597701149425287}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "15 / 264 * 100"
+   },
+   "output": "{\"result\":5.681818181818182}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 1
+   },
+   "output": "{\"validation_errors\":[\"ad_24 in scope_1400: 140 exceeds ad limit 80.0 (ad-limit_526)\",\"scope_1400: allocated 140.0 exceeds scope cap 115.0\"]}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 2
+   },
+   "output": "{\"ok\":true,\"warnings\":[]}"
+  }
+ ]
+}

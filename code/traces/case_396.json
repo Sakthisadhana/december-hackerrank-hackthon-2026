@@ -1,0 +1,188 @@
+{
+ "case_id": "case_396",
+ "model": "gemini-3.1-flash-lite",
+ "model_calls": [
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 4376,
+   "output": 24,
+   "cache_read": 4069,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 2403,
+   "output": 23,
+   "cache_read": 6098,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 2465,
+   "output": 23,
+   "cache_read": 6091,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 2515,
+   "output": 806,
+   "cache_read": 6084,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 3395,
+   "output": 868,
+   "cache_read": 6083,
+   "cache_write": 0
+  }
+ ],
+ "validation_rounds": [
+  {
+   "errors": [
+    "ad_46 in scope_898: 120 exceeds ad limit 60.0 (ad-limit_318)",
+    "scope_898: allocated 120.0 exceeds scope cap 60.0"
+   ],
+   "warnings": []
+  },
+  {
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "plan": {
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_46",
+    "scope": {
+     "scope_id": "scope_898"
+    },
+    "allocation_usd": 60
+   }
+  ],
+  "unallocated_budget_usd": 60,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_46",
+    "scope": {
+     "scope_id": "scope_898"
+    },
+    "spend_usd": 478.38,
+    "qualifying_outcomes": 133,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.6,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "value": 6.06,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_47",
+    "scope": {
+     "scope_id": "scope_898"
+    },
+    "spend_usd": 478.38,
+    "qualifying_outcomes": 91,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.26,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "value": 5.84,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "delivery_1693",
+    "detail": "Ad 46 in scope 898 had 133 confirmed outcomes at a cost of $3.60 per outcome."
+   },
+   {
+    "source_id": "delivery_1694",
+    "detail": "Ad 47 in scope 898 had 91 confirmed outcomes at a cost of $5.26 per outcome."
+   },
+   {
+    "source_id": "secondary-report_1762",
+    "detail": "Ad 46 in scope 898 had a 6.06% failed guide delivery rate, meeting the 8% limit."
+   },
+   {
+    "source_id": "ad-limit_318",
+    "detail": "Ad 46 in scope 898 has a max spend limit of $60."
+   },
+   {
+    "source_id": "scope_898",
+    "detail": "Scope 898 has a max spend limit of $60."
+   }
+  ],
+  "rationale": "Ad 46 is the most cost-effective variant for the primary objective in scope 898. Due to the $60 spend cap on both the ad and the scope, the allocation is limited to $60. The remaining $60 is left unallocated as no other eligible, passing options are available to absorb the budget."
+ },
+ "calls": [
+  {
+   "tool": "read_brief",
+   "input": {
+    "campaign_id": "campaign_10"
+   },
+   "output": "[prefetched into first message]"
+  },
+  {
+   "tool": "get_case_evidence",
+   "input": {},
+   "output": "[prefetched into first message: 7734 chars]"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "478.38 / 133"
+   },
+   "output": "{\"result\":3.596842105263158}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "478.38 / 91"
+   },
+   "output": "{\"result\":5.256923076923077}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "508.27 / 70"
+   },
+   "output": "{\"result\":7.261}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 1
+   },
+   "output": "{\"validation_errors\":[\"ad_46 in scope_898: 120 exceeds ad limit 60.0 (ad-limit_318)\",\"scope_898: allocated 120.0 exceeds scope cap 60.0\"]}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 2
+   },
+   "output": "{\"ok\":true,\"warnings\":[]}"
+  }
+ ]
+}

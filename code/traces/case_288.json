@@ -1,0 +1,141 @@
+{
+ "case_id": "case_288",
+ "model": "gemini-3.1-flash-lite",
+ "model_calls": [
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 4925,
+   "output": 23,
+   "cache_read": 4071,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 4984,
+   "output": 22,
+   "cache_read": 4067,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 3012,
+   "output": 682,
+   "cache_read": 6094,
+   "cache_write": 0
+  }
+ ],
+ "validation_rounds": [
+  {
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "plan": {
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_28",
+    "scope": {
+     "scope_id": "scope_1220"
+    },
+    "allocation_usd": 145
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_28",
+    "scope": {
+     "scope_id": "scope_1220"
+    },
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.4,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "number_transfer_failure_rate",
+     "value": 6.67,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_29",
+    "scope": {
+     "scope_id": "scope_1220"
+    },
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.66,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "number_transfer_failure_rate",
+     "value": 6.67,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "delivery_2152",
+    "detail": "Ad 28 performance in scope 1220."
+   },
+   {
+    "source_id": "delivery_2153",
+    "detail": "Ad 29 performance in scope 1220."
+   },
+   {
+    "source_id": "scope_1220",
+    "detail": "Eligible scope for Dallas-Fort Worth."
+   }
+  ],
+  "rationale": "Ad 28 is the most cost-effective option in the only eligible scope (scope_1220) with a cost per outcome of $5.40 compared to $6.66 for Ad 29. Both ads meet the secondary transfer failure rate limit of 10%. Delivery 2155 is not a usable benchmark as it lacks outcome data."
+ },
+ "calls": [
+  {
+   "tool": "read_brief",
+   "input": {
+    "campaign_id": "campaign_06"
+   },
+   "output": "[prefetched into first message]"
+  },
+  {
+   "tool": "get_case_evidence",
+   "input": {},
+   "output": "[prefetched into first message: 9118 chars]"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "566.5 / 105"
+   },
+   "output": "{\"result\":5.395238095238096}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "566.5 / 85"
+   },
+   "output": "{\"result\":6.6647058823529415}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 1
+   },
+   "output": "{\"ok\":true,\"warnings\":[]}"
+  }
+ ]
+}

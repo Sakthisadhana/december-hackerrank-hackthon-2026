@@ -1,0 +1,183 @@
+{
+ "case_id": "case_353",
+ "model": "gemini-3.1-flash-lite",
+ "model_calls": [
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 7043,
+   "output": 20,
+   "cache_read": 4076,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 3013,
+   "output": 20,
+   "cache_read": 8145,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 3059,
+   "output": 1118,
+   "cache_read": 8138,
+   "cache_write": 0
+  }
+ ],
+ "validation_rounds": [
+  {
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "plan": {
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_107",
+    "scope": {
+     "scope_id": "scope_867"
+    },
+    "allocation_usd": 70.0
+   },
+   {
+    "ad_variant_id": "ad_108",
+    "scope": {
+     "scope_id": "scope_868"
+    },
+    "allocation_usd": 35.0
+   }
+  ],
+  "unallocated_budget_usd": 35.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_107",
+    "scope": {
+     "scope_id": "scope_867"
+    },
+    "spend_usd": 305.07,
+    "qualifying_outcomes": 48,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.36,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "live_mode_misrouting_rate",
+     "value": 0.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 2,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_108",
+    "scope": {
+     "scope_id": "scope_867"
+    },
+    "spend_usd": 305.07,
+    "qualifying_outcomes": 30,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 10.17,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "live_mode_misrouting_rate",
+     "value": 0.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 2,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_108",
+    "scope": {
+     "scope_id": "scope_868"
+    },
+    "spend_usd": 324.12,
+    "qualifying_outcomes": 21,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 15.43,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "live_mode_misrouting_rate",
+     "value": 0.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 2,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "delivery_1645",
+    "detail": "Ad 107 in US Eastern (scope_867) has a cost per outcome of $6.36."
+   },
+   {
+    "source_id": "delivery_1646",
+    "detail": "Ad 108 in US Eastern (scope_867) has a cost per outcome of $10.17."
+   },
+   {
+    "source_id": "delivery_1647",
+    "detail": "Ad 108 in US Pacific (scope_868) has a cost per outcome of $15.43."
+   },
+   {
+    "source_id": "scope_867",
+    "detail": "Scope 867 max spend is $70."
+   },
+   {
+    "source_id": "scope_868",
+    "detail": "Scope 868 max spend is $35."
+   }
+  ],
+  "rationale": "Ad 107 is the most cost-effective variant in the US Eastern market ($6.36 vs $10.17 for Ad 108). In the US Pacific market, only Ad 108 has delivery history, so it is funded there to utilize the available scope capacity. Both variants meet the secondary metric limit of 2% misrouting rate."
+ },
+ "calls": [
+  {
+   "tool": "read_brief",
+   "input": {
+    "campaign_id": "campaign_23"
+   },
+   "output": "[prefetched into first message]"
+  },
+  {
+   "tool": "get_case_evidence",
+   "input": {},
+   "output": "[prefetched into first message: 16261 chars]"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "70.0 - 0"
+   },
+   "output": "{\"result\":70.0}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "35.0 - 0"
+   },
+   "output": "{\"result\":35.0}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 1
+   },
+   "output": "{\"ok\":true,\"warnings\":[]}"
+  }
+ ]
+}

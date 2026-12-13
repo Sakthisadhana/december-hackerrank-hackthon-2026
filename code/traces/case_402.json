@@ -1,0 +1,209 @@
+{
+ "case_id": "case_402",
+ "model": "gemini-3.1-flash-lite",
+ "model_calls": [
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 4394,
+   "output": 25,
+   "cache_read": 4070,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 2423,
+   "output": 25,
+   "cache_read": 6098,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 2488,
+   "output": 25,
+   "cache_read": 6091,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 2552,
+   "output": 1131,
+   "cache_read": 6084,
+   "cache_write": 0
+  }
+ ],
+ "validation_rounds": [
+  {
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "plan": {
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_67",
+    "scope": {
+     "scope_id": "scope_1425"
+    },
+    "allocation_usd": 52
+   },
+   {
+    "ad_variant_id": "ad_68",
+    "scope": {
+     "scope_id": "scope_1426"
+    },
+    "allocation_usd": 83
+   }
+  ],
+  "unallocated_budget_usd": 10,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_67",
+    "scope": {
+     "scope_id": "scope_1425"
+    },
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.02,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "stock_related_cancellation_rate",
+     "value": 5.33,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_68",
+    "scope": {
+     "scope_id": "scope_1426"
+    },
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 10.54,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "stock_related_cancellation_rate",
+     "value": 4.88,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_70",
+    "scope": {
+     "scope_id": "scope_1425"
+    },
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.09,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "stock_related_cancellation_rate",
+     "value": 13.04,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": false
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "festive montage first",
+     "retailer availability first"
+    ],
+    "varied": [
+     "opening scene"
+    ],
+    "held_fixed": [
+     "audience",
+     "offer",
+     "placement"
+    ],
+    "decision_rule": "Switch to the winning opening if it lowers the cost per fulfilled multipack order while keeping the stock-related cancellation rate at or below 8%."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "delivery_2430",
+    "detail": "Ad 67 performance in scope 1425."
+   },
+   {
+    "source_id": "delivery_2431",
+    "detail": "Ad 68 performance in scope 1426."
+   },
+   {
+    "source_id": "delivery_2432",
+    "detail": "Ad 70 performance in scope 1425."
+   },
+   {
+    "source_id": "ad-limit_574",
+    "detail": "Ad 67 spend limit in scope 1425."
+   },
+   {
+    "source_id": "ad-limit_575",
+    "detail": "Ad 68 spend limit in scope 1426."
+   }
+  ],
+  "rationale": "Ad 67 and Ad 68 are the only eligible ads that meet the 8% cancellation rate limit. Ad 70, while cheaper, fails the secondary limit. I have allocated the maximum allowed spend for Ad 67 and Ad 68 within their respective scopes. The proposed creative test is recommended to optimize future performance but does not affect today's allocation as it is not yet active."
+ },
+ "calls": [
+  {
+   "tool": "read_brief",
+   "input": {
+    "campaign_id": "campaign_15"
+   },
+   "output": "[prefetched into first message]"
+  },
+  {
+   "tool": "get_case_evidence",
+   "input": {},
+   "output": "[prefetched into first message: 7486 chars]"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "1622.61 / 231"
+   },
+   "output": "{\"result\":7.024285714285714}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "1622.61 / 154"
+   },
+   "output": "{\"result\":10.536428571428571}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "1622.61 / 319"
+   },
+   "output": "{\"result\":5.086551724137931}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 1
+   },
+   "output": "{\"ok\":true,\"warnings\":[]}"
+  }
+ ]
+}

@@ -1,0 +1,145 @@
+{
+ "case_id": "case_349",
+ "model": "gemini-3.1-flash-lite",
+ "model_calls": [
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 4376,
+   "output": 24,
+   "cache_read": 4069,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 2403,
+   "output": 23,
+   "cache_read": 6098,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 4497,
+   "output": 761,
+   "cache_read": 4060,
+   "cache_write": 0
+  }
+ ],
+ "validation_rounds": [
+  {
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "plan": {
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_25",
+    "scope": {
+     "scope_id": "scope_507"
+    },
+    "allocation_usd": 140
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_24",
+    "scope": {
+     "scope_id": "scope_507"
+    },
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.01,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "intended_audience_share_of_delivered_guides",
+     "value": 77.5,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": ">=",
+     "limit": 80,
+     "meets_limit": false
+    }
+   },
+   {
+    "ad_variant_id": "ad_25",
+    "scope": {
+     "scope_id": "scope_507"
+    },
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.01,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "intended_audience_share_of_delivered_guides",
+     "value": 80.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": ">=",
+     "limit": 80,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "secondary-report_2501",
+    "detail": "Ad 24 in scope 507 had an audited rate of 77.5%, failing the 80% limit."
+   },
+   {
+    "source_id": "secondary-report_2502",
+    "detail": "Ad 25 in scope 507 had an audited rate of 80.0%, meeting the 80% limit."
+   },
+   {
+    "source_id": "outcome-report_2256",
+    "detail": "Ad 24 cost per outcome was 5.01 USD."
+   },
+   {
+    "source_id": "outcome-report_2258",
+    "detail": "Ad 25 cost per outcome was 7.01 USD."
+   }
+  ],
+  "rationale": "Ad 24 failed the secondary metric audit (77.5% < 80%), while Ad 25 passed (80.0% >= 80%). Therefore, Ad 25 is the only eligible ad to fund in scope 507 to meet the client's requirements."
+ },
+ "calls": [
+  {
+   "tool": "read_brief",
+   "input": {
+    "campaign_id": "campaign_05"
+   },
+   "output": "[prefetched into first message]"
+  },
+  {
+   "tool": "get_case_evidence",
+   "input": {},
+   "output": "[prefetched into first message: 7663 chars]"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "631.08 / 126"
+   },
+   "output": "{\"result\":5.008571428571429}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "631.08 / 90"
+   },
+   "output": "{\"result\":7.0120000000000005}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 1
+   },
+   "output": "{\"ok\":true,\"warnings\":[]}"
+  }
+ ]
+}

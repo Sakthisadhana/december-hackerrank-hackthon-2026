@@ -1,0 +1,173 @@
+{
+ "case_id": "case_44",
+ "model": "gemini-3.5-flash-lite",
+ "model_calls": [
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 7850,
+   "output": 25,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 3832,
+   "output": 25,
+   "cache_read": 4062,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 3881,
+   "output": 20,
+   "cache_read": 4057,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 3925,
+   "output": 20,
+   "cache_read": 4052,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 3969,
+   "output": 887,
+   "cache_read": 4047,
+   "cache_write": 0
+  }
+ ],
+ "validation_rounds": [
+  {
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "plan": {
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_50",
+    "scope": {
+     "scope_id": "scope_1380"
+    },
+    "allocation_usd": 125.0
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_50",
+    "scope": {
+     "scope_id": "scope_1380"
+    },
+    "spend_usd": 775.1,
+    "qualifying_outcomes": 200,
+    "primary": {
+     "name": "net_value",
+     "value": 4275.0,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_delivery_rate",
+     "value": 4.29,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_51",
+    "scope": {
+     "scope_id": "scope_1380"
+    },
+    "spend_usd": 775.1,
+    "qualifying_outcomes": 160,
+    "primary": {
+     "name": "net_value",
+     "value": 3875.0,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_delivery_rate",
+     "value": 4.84,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "delivery_2374",
+    "detail": "ad_50 delivered 200 confirmed qualifying outcomes in scope_1380 with a secondary rate of 4.29% (18/420), meeting the <=8% limit."
+   },
+   {
+    "source_id": "delivery_2375",
+    "detail": "ad_51 delivered 160 confirmed qualifying outcomes in scope_1380 with a secondary rate of 4.84% (24/496), meeting the <=8% limit."
+   },
+   {
+    "source_id": "scope_1380",
+    "detail": "scope_1380 is eligible with max_spend_usd of 125.0."
+   }
+  ],
+  "rationale": "Funding ad_50 maximizes net value, generating $4,400 in contribution ($22 per qualifying unit across 200 confirmed outcomes) minus $125 spend for a net value of $4,275, outperforming ad_51's net value of $3,875 ($4,000 contribution minus $125 spend). Both ads meet the secondary late gift delivery rate limit of <=8% (ad_50 at 4.29%, ad_51 at 4.84%). The $125 budget is fully allocated to ad_50 in scope_1380 within the scope cap."
+ },
+ "calls": [
+  {
+   "tool": "read_brief",
+   "input": {
+    "campaign_id": "campaign_11"
+   },
+   "output": "[prefetched into first message]"
+  },
+  {
+   "tool": "get_case_evidence",
+   "input": {},
+   "output": "[prefetched into first message: 5602 chars]"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "200 * 22 - 125"
+   },
+   "output": "{\"result\":4275}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "160 * 25 - 125"
+   },
+   "output": "{\"result\":3875}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "200 * 22"
+   },
+   "output": "{\"result\":4400}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "160 * 25"
+   },
+   "output": "{\"result\":4000}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 1
+   },
+   "output": "{\"ok\":true,\"warnings\":[]}"
+  }
+ ]
+}

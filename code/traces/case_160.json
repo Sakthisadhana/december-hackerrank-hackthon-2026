@@ -1,0 +1,188 @@
+{
+ "case_id": "case_160",
+ "model": "gemini-3.5-flash-lite",
+ "model_calls": [
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 4030,
+   "output": 22,
+   "cache_read": 6110,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 2059,
+   "output": 21,
+   "cache_read": 8139,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 3278,
+   "output": 24,
+   "cache_read": 8128,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 3342,
+   "output": 24,
+   "cache_read": 8122,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 3408,
+   "output": 1077,
+   "cache_read": 8115,
+   "cache_write": 0
+  }
+ ],
+ "validation_rounds": [
+  {
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "plan": {
+  "allocations_json": [],
+  "unallocated_budget_usd": 135.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_21",
+    "scope": {
+     "scope_id": "scope_1144"
+    },
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 8.11,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "rejected_eligible_area_claim_rate",
+     "value": 4.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_23",
+    "scope": {
+     "scope_id": "scope_1144"
+    },
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 11.35,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "rejected_eligible_area_claim_rate",
+     "value": 5.77,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": null,
+    "element": "visual theme and messaging",
+    "proposed_change": "Adopt a warm, premium holiday gift presentation featuring wrapped gift boxes under a decorated Christmas tree with prominent delivery messaging ('Wrapped, ready and delivered straight to their door'), inspired by Lindt ad_20.",
+    "reference": "media/lindt/christmas-gifts-delivered-1155160400293009.jpg",
+    "reason": "Peer ad_20 (delivery_2050) achieves a strong click-through rate (~2.65%) in Greater London targeting the same Christmas gift shoppers audience using high-end gift-wrapped aesthetics and direct door-delivery reassurance.",
+    "source_id": "delivery_2050"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "current Cadbury ad_21",
+     "Lindt-inspired gift-wrapped visual ad variant"
+    ],
+    "varied": [
+     "creative visual presentation and gift-delivery messaging"
+    ],
+    "held_fixed": [
+     "Greater London Christmas gift shoppers audience",
+     "Facebook mobile iOS placement",
+     "Cadbury Secret Santa offer"
+    ],
+    "decision_rule": "Use Lindt delivery_2050 CTR (~2.65%) as an engagement target benchmark (aiming for CTR >= 2.65% with cost per confirmed free-gift claim <= USD 8.11 and rejected claim rate <= 8%)."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "delivery_2050",
+    "detail": "Reference peer delivery for Lindt ad_20 in Greater London (scope_1143) showing 58,023 impressions and 1,539 clicks (CTR ~2.65%)."
+   },
+   {
+    "source_id": "delivery_2047",
+    "detail": "Cadbury ad_21 in scope_1144 confirmed spend of USD 1135.40, 140 outcomes ($8.11 CPO), and 4.0% rejected claim rate."
+   },
+   {
+    "source_id": "scope_1144",
+    "detail": "Eligible client scope in Greater London with max spend USD 135."
+   }
+  ],
+  "rationale": "In eligible scope_1144 (Greater London), Cadbury ad_21 achieved a confirmed cost per confirmed free-gift claim of $8.11 with a 4.0% rejected claim rate (passing the <= 8% limit), making continued spend of up to the $135 budget sensible for ad_21. Lindt ad_20 (reference delivery_2050) achieved a 2.65% CTR in the identical audience and region, providing a robust engagement target for creative testing. A peer-inspired creative recommendation adopts the premium wrapped gift box aesthetic from Lindt's visual."
+ },
+ "calls": [
+  {
+   "tool": "read_brief",
+   "input": {
+    "campaign_id": "campaign_04"
+   },
+   "output": "[prefetched into first message]"
+  },
+  {
+   "tool": "get_case_evidence",
+   "input": {},
+   "output": "[prefetched into first message: 12771 chars]"
+  },
+  {
+   "tool": "sql_query",
+   "input": {
+    "sql": "SELECT * FROM sqlite_master;"
+   },
+   "output": "{\"columns\":[\"type\",\"name\",\"tbl_name\",\"rootpage\",\"sql\"],\"rows\":[],\"truncated\":false}"
+  },
+  {
+   "tool": "inspect_creative",
+   "input": {
+    "ad_id": "ad_20"
+   },
+   "output": "{\"ad_id\":\"ad_20\",\"ad_source\":\"peer\",\"brand\":\"Lindt\",\"cta\":\"Shop Now\",\"ad_copy\":\"🎁🍫 Find something they'll love this Christmas. Wrapped, ready and delivered straight to their door. Gifts they'll actually love Beautifully wrapped gifts\",\"media_path\":\"media/lindt/christmas-gifts-delivered-1155160400293009.jpg\",\"media\":\"image shown\"}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "1539 / 58023"
+   },
+   "output": "{\"result\":0.02652396463471382}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "1420 / 59260"
+   },
+   "output": "{\"result\":0.023962200472494095}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 1
+   },
+   "output": "{\"ok\":true,\"warnings\":[]}"
+  }
+ ]
+}

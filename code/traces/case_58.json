@@ -1,0 +1,144 @@
+{
+ "case_id": "case_58",
+ "model": "gemini-3.5-flash-lite",
+ "model_calls": [
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 9287,
+   "output": 22,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 2036,
+   "output": 1012,
+   "cache_read": 7309,
+   "cache_write": 0
+  }
+ ],
+ "validation_rounds": [
+  {
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "plan": {
+  "allocations_json": [],
+  "unallocated_budget_usd": 120.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_131",
+    "scope": {
+     "scope_id": "scope_241"
+    },
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 11.2,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_sandbox_publish_failure_rate",
+     "value": 8.89,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_184",
+    "scope": {
+     "scope_id": "scope_241"
+    },
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": null,
+     "unit": "USD",
+     "status": "pending"
+    },
+    "secondary": {
+     "name": "first_sandbox_publish_failure_rate",
+     "value": 8.77,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_58",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "The caption adds “Create a draft in the sandbox, then publish your first test campaign.” before the original first sentence."
+    ],
+    "held_fixed": [
+     "Design controls and observed settings: offer and CTA, same media and original body copy, same market, channel and delivery dates, mutually exclusive assignment roster and matched audit window."
+    ],
+    "finding": "Incumbent ad_131 (arm_01) has a confirmed cost per verified first campaign published of $11.20 and meets the secondary limit at 8.89%. The newer LinkedIn sandbox ad ad_184 (arm_02) has its outcome status pending (settles on 2026-09-01) with migration reconciliation still open as of the 2026-08-28 cutoff."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "scope_241",
+    "detail": "Texas scope is eligible with max spend USD 120."
+   },
+   {
+    "source_id": "delivery_697",
+    "detail": "Incumbent ad_131 outcome confirmed at 55 outcomes and spend $615.90, giving $11.20 cost per outcome."
+   },
+   {
+    "source_id": "delivery_698",
+    "detail": "Treatment delivery 698 for ad_184 has pending outcome status settling on 2026-09-01."
+   },
+   {
+    "source_id": "delivery_699",
+    "detail": "Treatment delivery 699 for ad_184 has pending outcome status settling on 2026-09-01."
+   },
+   {
+    "source_id": "ab-test_58",
+    "comparison_id": "ab-test_58",
+    "detail": "A/B test comparing ad_131 and ad_184 shows treatment primary outcome is pending verification."
+   }
+  ],
+  "rationale": "As of the August 28, 2026 reporting cutoff, the primary outcome results for the newer LinkedIn sandbox ad (ad_184) are pending migration reconciliation and do not settle until September 1, 2026. Therefore, no additional budget can be allocated to fund ad_184 today since confirmed qualifying outcomes are not yet available. The entire USD 120 budget is left unallocated until the outcome report settles."
+ },
+ "calls": [
+  {
+   "tool": "read_brief",
+   "input": {
+    "campaign_id": "campaign_28"
+   },
+   "output": "[prefetched into first message]"
+  },
+  {
+   "tool": "get_case_evidence",
+   "input": {},
+   "output": "[prefetched into first message: 11234 chars]"
+  },
+  {
+   "tool": "sql_query",
+   "input": {
+    "sql": "SELECT * FROM sqlite_master;"
+   },
+   "output": "{\"columns\":[\"type\",\"name\",\"tbl_name\",\"rootpage\",\"sql\"],\"rows\":[],\"truncated\":false}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 1
+   },
+   "output": "{\"ok\":true,\"warnings\":[]}"
+  }
+ ]
+}

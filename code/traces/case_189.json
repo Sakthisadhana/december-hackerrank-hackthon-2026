@@ -1,0 +1,181 @@
+{
+ "case_id": "case_189",
+ "model": "gemini-3.5-flash-lite",
+ "model_calls": [
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 8389,
+   "output": 19,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 2345,
+   "output": 23,
+   "cache_read": 6096,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 2407,
+   "output": 24,
+   "cache_read": 6089,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 2470,
+   "output": 1083,
+   "cache_read": 6082,
+   "cache_write": 0
+  }
+ ],
+ "validation_rounds": [
+  {
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "plan": {
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_139",
+    "scope": {
+     "scope_id": "scope_415"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_139",
+    "scope": {
+     "scope_id": "scope_415"
+    },
+    "spend_usd": 559.38,
+    "qualifying_outcomes": 84,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.66,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "correct_practice_org_share_of_workflow_starts",
+     "value": 83.33,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": ">=",
+     "limit": 82,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_140",
+    "scope": {
+     "scope_id": "scope_415"
+    },
+    "spend_usd": 559.38,
+    "qualifying_outcomes": 108,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.18,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "correct_practice_org_share_of_workflow_starts",
+     "value": null,
+     "unit": "percent",
+     "status": "pending",
+     "operator": ">=",
+     "limit": 82,
+     "meets_limit": null
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "ad_139",
+     "ad_140"
+    ],
+    "varied": [
+     "ad copy and video asset"
+    ],
+    "held_fixed": [
+     "Northeast audience",
+     "platform",
+     "placement"
+    ],
+    "decision_rule": "Switch to ad_140 if its pending audit settles at or above 82% correct practice org share, making it eligible."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "scope_415",
+    "detail": "Northeast scope eligibility is 1 and max spend is 130 USD."
+   },
+   {
+    "source_id": "delivery_946",
+    "detail": "Ad ad_139 in scope_415 achieved 84 qualifying outcomes at a cost per outcome of 6.66 USD and confirmed secondary rate of 83.33% (50/60), which meets the >=82% limit."
+   },
+   {
+    "source_id": "delivery_947",
+    "detail": "Ad ad_140 in scope_415 achieved 108 outcomes at 5.18 USD per outcome, but its secondary audit status is pending (settles_on 2026-11-18)."
+   },
+   {
+    "source_id": "scope_416",
+    "detail": "Warsaw scope_416 is ineligible (eligible = 0)."
+   }
+  ],
+  "rationale": "We fund ad_139 in the eligible Northeast scope (scope_415) up to the 130 USD budget because it has a confirmed secondary audit rate of 83.33% (exceeding the 82% requirement) and a confirmed cost per outcome of $6.66. Ad_140 has a lower cost per outcome ($5.18) but its practice-organization audit report is pending with settlement on 2026-11-18 (after as_of 2026-11-13). Per instructions, we defer ad_140 and select the settled eligible alternative ad_139."
+ },
+ "calls": [
+  {
+   "tool": "read_brief",
+   "input": {
+    "campaign_id": "campaign_30"
+   },
+   "output": "[prefetched into first message]"
+  },
+  {
+   "tool": "get_case_evidence",
+   "input": {},
+   "output": "[prefetched into first message: 7610 chars]"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "50 / 60"
+   },
+   "output": "{\"result\":0.8333333333333334}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "559.38 / 84"
+   },
+   "output": "{\"result\":6.659285714285714}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "559.38 / 108"
+   },
+   "output": "{\"result\":5.179444444444444}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 1
+   },
+   "output": "{\"ok\":true,\"warnings\":[]}"
+  }
+ ]
+}

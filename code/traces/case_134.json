@@ -1,0 +1,208 @@
+{
+ "case_id": "case_134",
+ "model": "gemini-3.5-flash-lite",
+ "model_calls": [
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 10593,
+   "output": 32,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 2640,
+   "output": 40,
+   "cache_read": 8142,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 2870,
+   "output": 23,
+   "cache_read": 8135,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 2931,
+   "output": 24,
+   "cache_read": 8128,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 2983,
+   "output": 1167,
+   "cache_read": 8121,
+   "cache_write": 0
+  }
+ ],
+ "validation_rounds": [
+  {
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "plan": {
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_148",
+    "scope": {
+     "scope_id": "scope_142"
+    },
+    "allocation_usd": 135.0
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_148",
+    "scope": {
+     "scope_id": "scope_142"
+    },
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.37,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "rejected_eligible_area_claim_rate",
+     "value": 6.54,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_21",
+    "scope": {
+     "scope_id": "scope_142"
+    },
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.67,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "rejected_eligible_area_claim_rate",
+     "value": 7.27,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_148",
+    "element": "caption opening and CTA",
+    "proposed_change": "Keep the winning creative edit: caption opening with 'Find a participating Secret Santa poster to start your gift claim.' and CTA 'See Details'. Repeat this variant across eligible Greater London inventory.",
+    "reference": "ad_148 ad_copy and cta",
+    "reason": "Lowered cost per confirmed free-gift claim from $7.67 (ad_21 control) to $3.37 (ad_148 treatment) while keeping the rejected claim rate within the 8% secondary limit (6.54% vs 7.27%).",
+    "source_id": "ab-test_134"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_134",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "caption opening line",
+     "CTA button text"
+    ],
+    "held_fixed": [
+     "audience eligibility",
+     "platform and placement",
+     "delivery dates",
+     "media asset",
+     "offer",
+     "original body copy",
+     "spend"
+    ],
+    "finding": "The creative edit in Arm B (ad_148) achieved a lower cost per confirmed free-gift claim ($3.37 vs $7.67 for control ad_21) and met the 8% rejected claim rate secondary limit (6.54% vs 7.27%)."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_134",
+    "detail": "Case scope eligibility and budget details for case_134."
+   },
+   {
+    "source_id": "ab-test_134",
+    "detail": "Completed A/B test comparing ad_21 (control) and ad_148 (treatment) in Greater London on 2026-11-25."
+   },
+   {
+    "source_id": "delivery_547",
+    "detail": "Delivery and outcome metrics for ad_148 in scope_142."
+   },
+   {
+    "source_id": "delivery_546",
+    "detail": "Delivery and outcome metrics for ad_21 in scope_142."
+   }
+  ],
+  "rationale": "We allocate the entire $135 budget to ad_148 in the eligible Greater London scope (scope_142), as it achieved a superior cost per confirmed free-gift claim ($3.37 vs $7.67 for control ad_21) while comfortably satisfying the secondary limit of <=8% rejected claims (6.54%). The West Midlands scope (scope_143) is ineligible and thus receives zero allocation. The creative edit featuring the explicit poster call-out and 'See Details' CTA successfully drives performance and should be repeated across eligible inventory."
+ },
+ "calls": [
+  {
+   "tool": "read_brief",
+   "input": {
+    "campaign_id": "campaign_04"
+   },
+   "output": "[prefetched into first message]"
+  },
+  {
+   "tool": "get_case_evidence",
+   "input": {},
+   "output": "[prefetched into first message: 14615 chars]"
+  },
+  {
+   "tool": "sql_query",
+   "input": {
+    "sql": "SELECT * FROM case_scopes WHERE case_id='case_134';"
+   },
+   "output": "{\"columns\":[\"scope_id\",\"case_id\",\"country\",\"region\",\"audience\",\"platform\",\"channel\",\"device\",\"os\",\"language\",\"age_band\",\"eligible\",\"max_spend_usd\"],\"rows\":[[\"scope_142\",\"case_134\",\"GB\",\"Greater London\",\"Adults near participating Secret Santa posters\",\"Facebook\",\"facebook_feed\",\"mobile\",\"iOS\",\"en-GB\",\"18+\",1,135.0],[\"scope_143\",\"case_134\",\"GB\",\"West Midlands\",\"Adults near participating Secret Santa posters\",\"Facebook\",\"facebook_feed\",\"mobile\",\"Android\",\"en-GB\",\"18+\",0,null]],\"truncated\":false}"
+  },
+  {
+   "tool": "compare_rates",
+   "input": {
+    "n_b": 642,
+    "success_a": 48,
+    "n_a": 660,
+    "success_b": 42
+   },
+   "output": "{\"rate_a\":0.07272727272727272,\"rate_b\":0.06542056074766354,\"diff\":0.007306711979609179,\"ci95\":[-0.020232059818971526,0.034845483778189884],\"p_value\":0.6033213331602556,\"supports_difference\":false,\"note\":\"Small samples rarely support a winner; say so and propose a test instead of over-claiming.\"}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "506.16 / 66"
+   },
+   "output": "{\"result\":7.66909090909091}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "506.16 / 150"
+   },
+   "output": "{\"result\":3.3744}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 1
+   },
+   "output": "{\"ok\":true,\"warnings\":[]}"
+  }
+ ]
+}

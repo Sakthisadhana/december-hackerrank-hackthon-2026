@@ -1,0 +1,210 @@
+{
+ "case_id": "case_182",
+ "model": "gemini-3.5-flash-lite",
+ "model_calls": [
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 8376,
+   "output": 24,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 2321,
+   "output": 23,
+   "cache_read": 6096,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 2368,
+   "output": 1440,
+   "cache_read": 6089,
+   "cache_write": 0
+  }
+ ],
+ "validation_rounds": [
+  {
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "plan": {
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_54",
+    "scope": {
+     "scope_id": "scope_307"
+    },
+    "allocation_usd": 60.0
+   },
+   {
+    "ad_variant_id": "ad_55",
+    "scope": {
+     "scope_id": "scope_308"
+    },
+    "allocation_usd": 73.0
+   }
+  ],
+  "unallocated_budget_usd": 63.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_54",
+    "scope": {
+     "scope_id": "scope_307"
+    },
+    "spend_usd": 102.0,
+    "qualifying_outcomes": 25,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.08,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "qualified_demo_no_show_rate",
+     "value": 17.31,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 20.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_55",
+    "scope": {
+     "scope_id": "scope_307"
+    },
+    "spend_usd": 102.0,
+    "qualifying_outcomes": 32,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.19,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "qualified_demo_no_show_rate",
+     "value": 23.33,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 20.0,
+     "meets_limit": false
+    }
+   },
+   {
+    "ad_variant_id": "ad_55",
+    "scope": {
+     "scope_id": "scope_308"
+    },
+    "spend_usd": 102.0,
+    "qualifying_outcomes": 20,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.1,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "qualified_demo_no_show_rate",
+     "value": 18.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 20.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "current ad_54 copy",
+     "concrete cost-ownership example copy"
+    ],
+    "varied": [
+     "cost-ownership example specificity in ad copy"
+    ],
+    "held_fixed": [
+     "Northeast audience",
+     "Facebook placement",
+     "CTA",
+     "offer"
+    ],
+    "decision_rule": "Switch if the concrete cost-ownership example lowers cost per attended demo while keeping the qualified demo no-show rate at or below 20%.",
+    "estimated_cost_usd": 60.0,
+    "available_for_test_usd": 63.0,
+    "fits_budget": true,
+    "fits_deadline": true
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "scope_307",
+    "detail": "Northeast scope eligibility and max spend cap of USD 98.0."
+   },
+   {
+    "source_id": "scope_308",
+    "detail": "West Coast scope eligibility and max spend cap of USD 73.0."
+   },
+   {
+    "source_id": "ad-limit_40",
+    "detail": "Effective ad limit for ad_54 in scope_307 capped at USD 60.0."
+   },
+   {
+    "source_id": "delivery_780",
+    "detail": "Ad ad_54 in scope_307 achieved 25 outcomes at cost_per_outcome $4.08 and no-show rate 17.31% (passing <=20%)."
+   },
+   {
+    "source_id": "delivery_781",
+    "detail": "Ad ad_55 in scope_308 achieved 20 outcomes at cost_per_outcome $5.10 and no-show rate 18.00% (passing <=20%)."
+   },
+   {
+    "source_id": "delivery_782",
+    "detail": "Ad ad_55 in scope_307 failed secondary limit with 23.33% no-show rate."
+   }
+  ],
+  "rationale": "Funded approved rollout placements up to applicable caps: ad_54 in Northeast (capped at $60.00 by ad limit) and ad_55 in West Coast ($73.00, within scope cap of $73.00), both meeting secondary limits. Ad_55 in Northeast failed the no-show rate limit and was rejected. The remaining budget ($63.00) fully covers the proposed Northeast test slot ($60.00 estimated cost)."
+ },
+ "calls": [
+  {
+   "tool": "read_brief",
+   "input": {
+    "campaign_id": "campaign_12"
+   },
+   "output": "[prefetched into first message]"
+  },
+  {
+   "tool": "get_case_evidence",
+   "input": {},
+   "output": "[prefetched into first message: 7494 chars]"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "196 - 60 - 73"
+   },
+   "output": "{\"result\":63}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "24 + 24 + 12"
+   },
+   "output": "{\"result\":60}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 1
+   },
+   "output": "{\"ok\":true,\"warnings\":[]}"
+  }
+ ]
+}

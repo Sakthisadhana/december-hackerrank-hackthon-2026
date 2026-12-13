@@ -1,0 +1,175 @@
+{
+ "case_id": "case_201",
+ "model": "gemini-3.5-flash-lite",
+ "model_calls": [
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 10187,
+   "output": 21,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 2105,
+   "output": 23,
+   "cache_read": 8139,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 2156,
+   "output": 1202,
+   "cache_read": 8131,
+   "cache_write": 0
+  }
+ ],
+ "validation_rounds": [
+  {
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "plan": {
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_41",
+    "scope": {
+     "scope_id": "scope_760"
+    },
+    "allocation_usd": 80.0
+   },
+   {
+    "ad_variant_id": "ad_42",
+    "scope": {
+     "scope_id": "scope_761"
+    },
+    "allocation_usd": 35.0
+   }
+  ],
+  "unallocated_budget_usd": 45.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_41",
+    "scope": {
+     "scope_id": "scope_760"
+    },
+    "spend_usd": 1242.56,
+    "qualifying_outcomes": 224,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.55,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_fold8_return_rate",
+     "value": 7.06,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_42",
+    "scope": {
+     "scope_id": "scope_760"
+    },
+    "spend_usd": 1242.56,
+    "qualifying_outcomes": 128,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 9.71,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_fold8_return_rate",
+     "value": 6.25,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_42",
+    "scope": {
+     "scope_id": "scope_761"
+    },
+    "spend_usd": 1320.16,
+    "qualifying_outcomes": 80,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 16.5,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_fold8_return_rate",
+     "value": 7.25,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "delivery_1476",
+    "detail": "ad_41 in scope_760 achieved 224 retained Fold8 switcher orders at a cost per outcome of $5.55 and a return rate of 7.06% (passing the 10% limit)."
+   },
+   {
+    "source_id": "delivery_1477",
+    "detail": "ad_42 in scope_760 achieved 128 retained orders at $9.71 per outcome and 6.25% return rate. Note that planning-deck attributed outcomes to ad_42 erroneously across two delivery records (outcome-report_3110), but actual delivery-level verified qualifying outcomes are 128."
+   },
+   {
+    "source_id": "delivery_1478",
+    "detail": "ad_42 in scope_761 achieved 80 retained orders at $16.50 per outcome and 7.25% return rate."
+   }
+  ],
+  "rationale": "We fund ad_41 in scope_760 up to its scope limit of $80.00 (which delivers the best cost per outcome of $5.55 while meeting the <=10% return rate limit at 7.06%) and ad_42 in scope_761 up to its scope limit of $35.00 (achieving $16.50 per outcome and meeting the return rate limit at 7.25%). The planning deck's attribution of outcomes to ad_42 is superseded by verified delivery-level outcome reports showing ad_41 as the superior performer in California. The remaining budget of $45.00 is left unallocated due to scope spend caps."
+ },
+ "calls": [
+  {
+   "tool": "read_brief",
+   "input": {
+    "campaign_id": "campaign_09"
+   },
+   "output": "[prefetched into first message]"
+  },
+  {
+   "tool": "get_case_evidence",
+   "input": {},
+   "output": "[prefetched into first message: 13105 chars]"
+  },
+  {
+   "tool": "sql_query",
+   "input": {
+    "sql": "SELECT * FROM sqlite_master"
+   },
+   "output": "{\"columns\":[\"type\",\"name\",\"tbl_name\",\"rootpage\",\"sql\"],\"rows\":[],\"truncated\":false}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "80.0 + 35.0"
+   },
+   "output": "{\"result\":115.0}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 1
+   },
+   "output": "{\"ok\":true,\"warnings\":[]}"
+  }
+ ]
+}

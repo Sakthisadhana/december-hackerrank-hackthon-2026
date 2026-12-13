@@ -1,0 +1,277 @@
+{
+ "case_id": "case_91",
+ "model": "gemini-3.5-flash-lite",
+ "model_calls": [
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 8154,
+   "output": 24,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 2104,
+   "output": 25,
+   "cache_read": 6094,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 8241,
+   "output": 36,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 2378,
+   "output": 1870,
+   "cache_read": 6082,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 2266,
+   "output": 30,
+   "cache_read": 8116,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 2322,
+   "output": 1775,
+   "cache_read": 8109,
+   "cache_write": 0
+  }
+ ],
+ "validation_rounds": [
+  {
+   "errors": [
+    "ad_58 in scope_313: 101.0 exceeds ad limit 83.0 (ad-limit_49)"
+   ],
+   "warnings": []
+  },
+  {
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "plan": {
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_58",
+    "scope": {
+     "scope_id": "scope_313"
+    },
+    "allocation_usd": 83.0
+   },
+   {
+    "ad_variant_id": "ad_61",
+    "scope": {
+     "scope_id": "scope_314"
+    },
+    "allocation_usd": 64.0
+   }
+  ],
+  "unallocated_budget_usd": 27.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_58",
+    "scope": {
+     "scope_id": "scope_313"
+    },
+    "spend_usd": 109.0,
+    "qualifying_outcomes": 26,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.19,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "two_channel_publication_failure_rate",
+     "value": 9.43,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_61",
+    "scope": {
+     "scope_id": "scope_313"
+    },
+    "spend_usd": 109.0,
+    "qualifying_outcomes": 33,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.3,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "two_channel_publication_failure_rate",
+     "value": 14.75,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": false
+    }
+   },
+   {
+    "ad_variant_id": "ad_61",
+    "scope": {
+     "scope_id": "scope_314"
+    },
+    "spend_usd": 109.0,
+    "qualifying_outcomes": 20,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.45,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "two_channel_publication_failure_rate",
+     "value": 10.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_58",
+    "element": "workspace prompt",
+    "proposed_change": "Test incorporating the checklist element from ad_61 ('Scheduling checklist') into ad_58 to evaluate whether it improves conversion while keeping failure rate at or below 12%.",
+    "reference": "ad_58 ad_copy and ad_61 ad_copy",
+    "reason": "ad_58 meets the secondary limit (9.43% <= 12%) but ad_61 has a lower cost per outcome ($3.30 vs $4.19) though it fails the secondary limit (14.75%). Testing a prompt variation combines ad_58's safety with ad_61's effectiveness.",
+    "source_id": "ad_58"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "ad_58 (base prompt)",
+     "ad_61_variant (prompt with checklist)"
+    ],
+    "varied": [
+     "workspace prompt text (adding scheduling checklist)"
+    ],
+    "held_fixed": [
+     "US Eastern audience",
+     "desktop web platform",
+     "CTA ('Schedule a test post')"
+    ],
+    "decision_rule": "Switch rollout funding to the checklist variant if it lowers cost per outcome below $4.19 while maintaining a two-channel publication failure rate at or below 12%.",
+    "estimated_cost_usd": 48.0,
+    "available_for_test_usd": 27.0,
+    "fits_budget": false,
+    "fits_deadline": true
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "scope_313",
+    "detail": "US Eastern scope eligibility and max spend cap of USD 101.0."
+   },
+   {
+    "source_id": "scope_314",
+    "detail": "US Pacific scope eligibility and max spend cap of USD 64.0."
+   },
+   {
+    "source_id": "ad-limit_49",
+    "detail": "Ad_58 effective ad limit in scope_313 with max spend USD 83.0."
+   },
+   {
+    "source_id": "delivery_789",
+    "detail": "Ad_58 in scope_313 spend $109, 26 outcomes, 9.43% failure rate (meets limit <= 12%)."
+   },
+   {
+    "source_id": "delivery_790",
+    "detail": "Ad_61 in scope_314 spend $109, 20 outcomes, 10.0% failure rate (meets limit <= 12%)."
+   },
+   {
+    "source_id": "delivery_791",
+    "detail": "Ad_61 in scope_313 spend $109, 33 outcomes, 14.75% failure rate (fails limit <= 12%)."
+   },
+   {
+    "source_id": "ad_58",
+    "detail": "Ad_58 creative copy: 'Schedule a test post\\nOpen on the calendar'."
+   },
+   {
+    "source_id": "ad_61",
+    "detail": "Ad_61 creative copy includes 'Scheduling checklist'."
+   }
+  ],
+  "rationale": "We fund the approved rollout placements respecting the applicable scope caps and ad limits: ad_58 in US Eastern (scope_313) is funded at $83.0 (respecting ad-limit_49 cap of $83.0), and ad_61 in US Pacific (scope_314) is funded at $64.0 (respecting scope cap of $64.0). Total rollout allocation is $147.0, leaving $27.0 unallocated from the $174.0 budget. A separate test slot in US Eastern requires at least $48 ($24 per arm), which exceeds the remaining balance of $27.0, so the test does not fit the budget today."
+ },
+ "calls": [
+  {
+   "tool": "read_brief",
+   "input": {
+    "campaign_id": "campaign_13"
+   },
+   "output": "[prefetched into first message]"
+  },
+  {
+   "tool": "get_case_evidence",
+   "input": {},
+   "output": "[prefetched into first message: 6935 chars]"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "101.0 + 64.0"
+   },
+   "output": "{\"result\":165.0}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "174.0 - 165.0"
+   },
+   "output": "{\"result\":9.0}"
+  },
+  {
+   "tool": "compare_rates",
+   "input": {
+    "success_b": 9,
+    "n_a": 53,
+    "n_b": 61,
+    "success_a": 5
+   },
+   "output": "{\"rate_a\":0.09433962264150944,\"rate_b\":0.14754098360655737,\"diff\":-0.053201360965047934,\"ci95\":[-0.17200251502604247,0.06559979309594659],\"p_value\":0.38802470485351753,\"supports_difference\":false,\"note\":\"Small samples rarely support a winner; say so and propose a test instead of over-claiming.\"}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 1
+   },
+   "output": "{\"validation_errors\":[\"ad_58 in scope_313: 101.0 exceeds ad limit 83.0 (ad-limit_49)\"]}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "174.0 - 83.0 - 64.0"
+   },
+   "output": "{\"result\":27.0}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 2
+   },
+   "output": "{\"ok\":true,\"warnings\":[]}"
+  }
+ ]
+}

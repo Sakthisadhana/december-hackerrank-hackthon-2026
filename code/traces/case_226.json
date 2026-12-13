@@ -1,0 +1,163 @@
+{
+ "case_id": "case_226",
+ "model": "gemini-3.1-flash-lite",
+ "model_calls": [
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 10209,
+   "output": 20,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 6178,
+   "output": 20,
+   "cache_read": 4070,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 2154,
+   "output": 20,
+   "cache_read": 8133,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 2201,
+   "output": 803,
+   "cache_read": 8125,
+   "cache_write": 0
+  }
+ ],
+ "validation_rounds": [
+  {
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "plan": {
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_76",
+    "scope": {
+     "scope_id": "scope_433"
+    },
+    "allocation_usd": 155
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_75",
+    "scope": {
+     "scope_id": "scope_433"
+    },
+    "spend_usd": 485.05,
+    "qualifying_outcomes": 110,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.41,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "dealer_no_show_rate",
+     "value": 19,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 18,
+     "meets_limit": false
+    }
+   },
+   {
+    "ad_variant_id": "ad_76",
+    "scope": {
+     "scope_id": "scope_433"
+    },
+    "spend_usd": 485.05,
+    "qualifying_outcomes": 85,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.71,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "dealer_no_show_rate",
+     "value": 16,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 18,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "secondary-report_1041",
+    "detail": "ad_75 in scope_433 had a 19% no-show rate, failing the 18% limit."
+   },
+   {
+    "source_id": "secondary-report_1042",
+    "detail": "ad_76 in scope_433 had a 16% no-show rate, meeting the 18% limit."
+   },
+   {
+    "source_id": "outcome-report_1992",
+    "detail": "ad_75 in scope_433 had 110 outcomes."
+   },
+   {
+    "source_id": "outcome-report_1994",
+    "detail": "ad_76 in scope_433 had 85 outcomes."
+   }
+  ],
+  "rationale": "Ad_75 is excluded because its 19% no-show rate exceeds the 18% limit. Ad_76 is the only eligible, compliant option in the target scope (scope_433) and is therefore allocated the full $155 budget."
+ },
+ "calls": [
+  {
+   "tool": "read_brief",
+   "input": {
+    "campaign_id": "campaign_17"
+   },
+   "output": "[prefetched into first message]"
+  },
+  {
+   "tool": "get_case_evidence",
+   "input": {},
+   "output": "[prefetched into first message: 13370 chars]"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "95 / 500"
+   },
+   "output": "{\"result\":0.19}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "68 / 425"
+   },
+   "output": "{\"result\":0.16}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "85 / 500"
+   },
+   "output": "{\"result\":0.17}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 1
+   },
+   "output": "{\"ok\":true,\"warnings\":[]}"
+  }
+ ]
+}

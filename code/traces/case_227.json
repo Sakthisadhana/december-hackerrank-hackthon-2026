@@ -1,0 +1,184 @@
+{
+ "case_id": "case_227",
+ "model": "gemini-3.5-flash-lite",
+ "model_calls": [
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 3677,
+   "output": 27,
+   "cache_read": 4066,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 3729,
+   "output": 25,
+   "cache_read": 4061,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 3791,
+   "output": 24,
+   "cache_read": 4056,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 3839,
+   "output": 1055,
+   "cache_read": 4051,
+   "cache_write": 0
+  }
+ ],
+ "validation_rounds": [
+  {
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "plan": {
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_124",
+    "scope": {
+     "scope_id": "scope_435"
+    },
+    "allocation_usd": 77.0
+   }
+  ],
+  "unallocated_budget_usd": 78.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_124",
+    "scope": {
+     "scope_id": "scope_435"
+    },
+    "spend_usd": 94.21,
+    "qualifying_outcomes": 12,
+    "primary": {
+     "name": "net_value",
+     "value": 427.0,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "coastal_collection_return_rate",
+     "value": 5.83,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_123",
+    "scope": {
+     "scope_id": "scope_435"
+    },
+    "spend_usd": 94.21,
+    "qualifying_outcomes": null,
+    "primary": {
+     "name": "net_value",
+     "value": null,
+     "unit": "USD",
+     "status": "pending"
+    },
+    "secondary": {
+     "name": "coastal_collection_return_rate",
+     "value": 5.56,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "ad_124 current",
+     "ad_123 unproven option"
+    ],
+    "varied": [
+     "creative and product offering"
+    ],
+    "held_fixed": [
+     "New York mobile iOS audience",
+     "placement"
+    ],
+    "decision_rule": "Do not fund ad_123 until it reaches at least 10 confirmed outcomes as required by the client rule."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_227",
+    "detail": "Request budget is $155 with objective net_value and secondary limit coastal_collection_return_rate <= 8%."
+   },
+   {
+    "source_id": "scope_435",
+    "detail": "Eligible scope in New York for Bose Coastal Collection with max spend $155."
+   },
+   {
+    "source_id": "ad-limit_92",
+    "detail": "Effective ad limit for ad_124 in scope_435 is max_spend_usd 77.0."
+   },
+   {
+    "source_id": "delivery_976",
+    "detail": "ad_124 has 12 confirmed qualifying outcomes and confirmed return rate of 5.83% (6/103), meeting the secondary limit."
+   },
+   {
+    "source_id": "delivery_975",
+    "detail": "ad_123 has a pending outcome count (null) and cannot be funded per the 10 confirmed outcomes requirement."
+   }
+  ],
+  "rationale": "We allocate $77.00 (the maximum allowed by ad_limit_92) to ad_124 in scope_435, which has 12 confirmed qualifying outcomes and a return rate of 5.83%, successfully meeting the <=8% limit and yielding positive net value. Ad_123 is rejected because its outcome count is pending, failing the requirement of at least 10 confirmed outcomes before funding an unproven option. The remaining $78.00 of the $155 budget is left unallocated."
+ },
+ "calls": [
+  {
+   "tool": "read_brief",
+   "input": {
+    "campaign_id": "campaign_26"
+   },
+   "output": "[prefetched into first message]"
+  },
+  {
+   "tool": "get_case_evidence",
+   "input": {},
+   "output": "[prefetched into first message: 5509 chars]"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "12 * 42.0 - 77.0"
+   },
+   "output": "{\"result\":427.0}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "6/103.0 * 100"
+   },
+   "output": "{\"result\":5.825242718446602}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "155.0 - 77.0"
+   },
+   "output": "{\"result\":78.0}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 1
+   },
+   "output": "{\"ok\":true,\"warnings\":[]}"
+  }
+ ]
+}

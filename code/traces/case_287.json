@@ -1,0 +1,156 @@
+{
+ "case_id": "case_287",
+ "model": "gemini-3.1-flash-lite",
+ "model_calls": [
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 4751,
+   "output": 19,
+   "cache_read": 4071,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 4795,
+   "output": 19,
+   "cache_read": 4066,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 4852,
+   "output": 871,
+   "cache_read": 4062,
+   "cache_write": 0
+  }
+ ],
+ "validation_rounds": [
+  {
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "plan": {
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_72",
+    "scope": {
+     "scope_id": "scope_1216"
+    },
+    "allocation_usd": 75
+   },
+   {
+    "ad_variant_id": "ad_71",
+    "scope": {
+     "scope_id": "scope_1217"
+    },
+    "allocation_usd": 75
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_72",
+    "scope": {
+     "scope_id": "scope_1216"
+    },
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.52,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "invalid_campaign_code_rate",
+     "value": 7.5,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_71",
+    "scope": {
+     "scope_id": "scope_1217"
+    },
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.53,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "invalid_campaign_code_rate",
+     "value": 7.69,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "delivery_2151",
+    "detail": "Reference delivery provided for review; it has no confirmed outcomes as of 2026-05-23."
+   },
+   {
+    "source_id": "outcome-report_4511",
+    "detail": "Confirmed 60 outcomes for ad_72 in scope_1216."
+   },
+   {
+    "source_id": "secondary-report_2191",
+    "detail": "Confirmed 7.5% invalid campaign code rate for ad_72 in scope_1216."
+   },
+   {
+    "source_id": "outcome-report_4513",
+    "detail": "Confirmed 44 outcomes for ad_71 in scope_1217."
+   },
+   {
+    "source_id": "secondary-report_2192",
+    "detail": "Confirmed 7.69% invalid campaign code rate for ad_71 in scope_1217."
+   }
+  ],
+  "rationale": "Both eligible scopes (Parbhani/scope_1216 and Nashik/scope_1217) are currently performing within the secondary metric limit of 10% invalid campaign code rate. I have allocated the $150 budget equally between the two eligible ad-scope combinations to drive verified in-store purchases, as both are confirmed to be effective and compliant."
+ },
+ "calls": [
+  {
+   "tool": "read_brief",
+   "input": {
+    "campaign_id": "campaign_16"
+   },
+   "output": "[prefetched into first message]"
+  },
+  {
+   "tool": "get_case_evidence",
+   "input": {},
+   "output": "[prefetched into first message: 8586 chars]"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "12/160"
+   },
+   "output": "{\"result\":0.075}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "19/247"
+   },
+   "output": "{\"result\":0.07692307692307693}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 1
+   },
+   "output": "{\"ok\":true,\"warnings\":[]}"
+  }
+ ]
+}

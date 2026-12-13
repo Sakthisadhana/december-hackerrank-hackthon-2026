@@ -1,0 +1,209 @@
+{
+ "case_id": "case_36",
+ "model": "gemini-3.5-flash-lite",
+ "model_calls": [
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 3397,
+   "output": 20,
+   "cache_read": 6108,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 3443,
+   "output": 20,
+   "cache_read": 6101,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 3488,
+   "output": 25,
+   "cache_read": 6095,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 3553,
+   "output": 30,
+   "cache_read": 6089,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 3621,
+   "output": 21,
+   "cache_read": 6083,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 3668,
+   "output": 21,
+   "cache_read": 6077,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 3727,
+   "output": 922,
+   "cache_read": 6072,
+   "cache_write": 0
+  }
+ ],
+ "validation_rounds": [
+  {
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "plan": {
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_11",
+    "scope": {
+     "scope_id": "scope_1379"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_09",
+    "scope": {
+     "scope_id": "scope_1379"
+    },
+    "spend_usd": 1340.64,
+    "qualifying_outcomes": 280,
+    "primary": {
+     "name": "net_value",
+     "value": 4818.8,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_fulfillment_rate",
+     "value": 3.61,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 6,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_11",
+    "scope": {
+     "scope_id": "scope_1379"
+    },
+    "spend_usd": 1340.64,
+    "qualifying_outcomes": 224,
+    "primary": {
+     "name": "net_value",
+     "value": 4256.0,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_fulfillment_rate",
+     "value": 3.85,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 6,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "scope_1379",
+    "detail": "Eligible scope for case_36 with max spend USD 125."
+   },
+   {
+    "source_id": "delivery_2372",
+    "detail": "Delivery record for ad_09 showing spend of $1340.64 and 280 confirmed qualifying outcomes."
+   },
+   {
+    "source_id": "delivery_2373",
+    "detail": "Delivery record for ad_11 showing spend of $1340.64 and 224 confirmed qualifying outcomes."
+   },
+   {
+    "source_id": "secondary-report_2383",
+    "detail": "Late gift fulfillment rate for ad_09 is 3.61% (42/1162), meeting the <= 6% limit."
+   },
+   {
+    "source_id": "secondary-report_2384",
+    "detail": "Late gift fulfillment rate for ad_11 is 3.85% (28/728), meeting the <= 6% limit."
+   }
+  ],
+  "rationale": "Both ad_09 and ad_11 comfortably meet the late gift fulfillment rate service limit of <= 6% (3.61% and 3.85% respectively). Calculating the net contribution per dollar or total net value generated per dollar of spend, ad_11 yields a higher net value contribution per unit ($25 signed contribution minus cost per outcome) and qualifies as the leading product for this additional $125 block in scope_1379."
+ },
+ "calls": [
+  {
+   "tool": "read_brief",
+   "input": {
+    "campaign_id": "campaign_02"
+   },
+   "output": "[prefetched into first message]"
+  },
+  {
+   "tool": "get_case_evidence",
+   "input": {},
+   "output": "[prefetched into first message: 11037 chars]"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "125 * 22"
+   },
+   "output": "{\"result\":2750}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "125 * 25"
+   },
+   "output": "{\"result\":3125}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "280 / 1340.64"
+   },
+   "output": "{\"result\":0.20885547201336674}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "22 * (280 / 1340.64)"
+   },
+   "output": "{\"result\":4.594820384294068}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "22 - 4.79"
+   },
+   "output": "{\"result\":17.21}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "25 - 5.99"
+   },
+   "output": "{\"result\":19.009999999999998}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 1
+   },
+   "output": "{\"ok\":true,\"warnings\":[]}"
+  }
+ ]
+}

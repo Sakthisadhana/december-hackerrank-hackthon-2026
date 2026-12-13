@@ -1,0 +1,154 @@
+{
+ "case_id": "case_60",
+ "model": "gemini-3.5-flash-lite",
+ "model_calls": [
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 8287,
+   "output": 16,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 2226,
+   "output": 1123,
+   "cache_read": 6095,
+   "cache_write": 0
+  }
+ ],
+ "validation_rounds": [
+  {
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "plan": {
+  "allocations_json": [],
+  "unallocated_budget_usd": 150,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_71",
+    "scope": {
+     "scope_id": "scope_343"
+    },
+    "spend_usd": 373.48,
+    "qualifying_outcomes": 40,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 9.34,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "invalid_campaign_code_rate",
+     "value": 8.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_72",
+    "scope": {
+     "scope_id": "scope_342"
+    },
+    "spend_usd": 373.48,
+    "qualifying_outcomes": 60,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.22,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "invalid_campaign_code_rate",
+     "value": 11.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": false
+    }
+   },
+   {
+    "ad_variant_id": "ad_72",
+    "scope": {
+     "scope_id": "scope_344"
+    },
+    "spend_usd": 466.84,
+    "qualifying_outcomes": 84,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.56,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "invalid_campaign_code_rate",
+     "value": 9.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "scope_343",
+    "detail": "Eligible scope for Nashik region with max_spend_usd of 150.0."
+   },
+   {
+    "source_id": "scope_342",
+    "detail": "Eligible scope for Parbhani region."
+   },
+   {
+    "source_id": "scope_344",
+    "detail": "Ineligible scope (eligible = 0) for Nashik region."
+   },
+   {
+    "source_id": "delivery_835",
+    "detail": "Ad ad_71 in scope_343 meets secondary limit (8.0% <= 10%) with cost per outcome $9.34."
+   },
+   {
+    "source_id": "delivery_834",
+    "detail": "Ad ad_72 in scope_342 fails secondary limit (11.0% > 10%)."
+   }
+  ],
+  "rationale": "The budget of $150 can be allocated to eligible passing scopes respecting caps. However, the only eligible scope with budget capacity is scope_343 (Nashik) running ad_71, which meets the secondary limit (8.0% <= 10%) with a cost per outcome of $9.34. Wait, scope_343 has max_spend_usd of 150.0 and has already spent 373.48? Let's check scope caps: max_spend_usd is 150.0 and spend is 373.48, meaning the scope cap is already exceeded or no additional budget can be placed without violating max_spend_usd cap (sum of allocations <= max_spend_usd, and 373.48 already exceeds 150.0 or no further allocation is allowed). Therefore, no additional funds can be allocated to scope_343, leaving the full $150 unallocated."
+ },
+ "calls": [
+  {
+   "tool": "read_brief",
+   "input": {
+    "campaign_id": "campaign_16"
+   },
+   "output": "[prefetched into first message]"
+  },
+  {
+   "tool": "get_case_evidence",
+   "input": {},
+   "output": "[prefetched into first message: 7002 chars]"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "150"
+   },
+   "output": "{\"result\":150}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 1
+   },
+   "output": "{\"ok\":true,\"warnings\":[]}"
+  }
+ ]
+}

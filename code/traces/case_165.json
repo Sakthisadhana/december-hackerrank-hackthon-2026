@@ -1,0 +1,207 @@
+{
+ "case_id": "case_165",
+ "model": "gemini-3.5-flash-lite",
+ "model_calls": [
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 8531,
+   "output": 23,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 2477,
+   "output": 20,
+   "cache_read": 6097,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 2538,
+   "output": 20,
+   "cache_read": 6090,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 2599,
+   "output": 1369,
+   "cache_read": 6083,
+   "cache_write": 0
+  }
+ ],
+ "validation_rounds": [
+  {
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "plan": {
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_135",
+    "scope": {
+     "scope_id": "scope_1388"
+    },
+    "allocation_usd": 72.0
+   },
+   {
+    "ad_variant_id": "ad_136",
+    "scope": {
+     "scope_id": "scope_1389"
+    },
+    "allocation_usd": 53.0
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_135",
+    "scope": {
+     "scope_id": "scope_1388"
+    },
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.56,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_exercise_test_failure_rate",
+     "value": 9.09,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": true
+    },
+    "spend_usd": 438.06,
+    "qualifying_outcomes": 96
+   },
+   {
+    "ad_variant_id": "ad_136",
+    "scope": {
+     "scope_id": "scope_1389"
+    },
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.3,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_exercise_test_failure_rate",
+     "value": 10.47,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": true
+    },
+    "spend_usd": 438.06,
+    "qualifying_outcomes": 60
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_136",
+    "element": "demo preview",
+    "proposed_change": "Show a passing test result before the demo preview to test if it improves conversion and test success rates.",
+    "reference": "ad_136 demo-first-review-1533986461599660.mp4",
+    "reason": "Draft creative question asks whether showing a passing test result before the demo preview improves outcomes.",
+    "source_id": "ad_136"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "current ad_136 demo preview",
+     "passing test result before demo preview"
+    ],
+    "varied": [
+     "placement of passing test result relative to demo preview"
+    ],
+    "held_fixed": [
+     "West Coast audience",
+     "copy",
+     "CTA",
+     "offer",
+     "placement"
+    ],
+    "decision_rule": "Switch to the new creative if it lowers cost per first verified agent-change review and keeps the first exercise test failure rate at or below 12% after results settle."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "scope_1388",
+    "detail": "Scope 1388 in Northeast is eligible with max spend $125."
+   },
+   {
+    "source_id": "scope_1389",
+    "detail": "Scope 1389 on West Coast is eligible with max spend $125."
+   },
+   {
+    "source_id": "ad-limit_502",
+    "detail": "Effective ad limit for ad_135 in scope_1388 is $72.0."
+   },
+   {
+    "source_id": "ad-limit_503",
+    "detail": "Effective ad limit for ad_136 in scope_1389 is $53.0."
+   },
+   {
+    "source_id": "delivery_2385",
+    "detail": "ad_135 in scope_1388 achieved 96 outcomes at $4.56 cost per outcome and 9.09% test failure rate (meets 12% limit)."
+   },
+   {
+    "source_id": "delivery_2386",
+    "detail": "ad_136 in scope_1389 achieved 60 outcomes at $7.30 cost per outcome and 10.47% test failure rate (meets 12% limit)."
+   }
+  ],
+  "rationale": "The client's current budget of $125 is fully allocated across the effective ad limits for ad_135 ($72.0 in the Northeast) and ad_136 ($53.0 on the West Coast), matching the $125 shared cap. Both ads meet their secondary limit of a <=12% test failure rate (9.09% and 10.47% respectively) while optimizing cost per first reviewed agent change. A proposed A/B test evaluates whether showing a passing test result before the demo preview on ad_136 improves performance."
+ },
+ "calls": [
+  {
+   "tool": "read_brief",
+   "input": {
+    "campaign_id": "campaign_29"
+   },
+   "output": "[prefetched into first message]"
+  },
+  {
+   "tool": "get_case_evidence",
+   "input": {},
+   "output": "[prefetched into first message: 7591 chars]"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "72.0 + 53.0"
+   },
+   "output": "{\"result\":125.0}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "46 / 506"
+   },
+   "output": "{\"result\":0.09090909090909091}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "27 / 258"
+   },
+   "output": "{\"result\":0.10465116279069768}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 1
+   },
+   "output": "{\"ok\":true,\"warnings\":[]}"
+  }
+ ]
+}

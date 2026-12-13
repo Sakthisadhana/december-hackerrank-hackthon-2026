@@ -1,0 +1,196 @@
+{
+ "case_id": "case_283",
+ "model": "gemini-3.1-flash-lite",
+ "model_calls": [
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 10024,
+   "output": 19,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 6007,
+   "output": 19,
+   "cache_read": 4070,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 6064,
+   "output": 19,
+   "cache_read": 4066,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 2059,
+   "output": 21,
+   "cache_read": 8124,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 7349,
+   "output": 992,
+   "cache_read": 4061,
+   "cache_write": 0
+  }
+ ],
+ "validation_rounds": [
+  {
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "plan": {
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_41",
+    "scope": {
+     "scope_id": "scope_1210"
+    },
+    "allocation_usd": 160
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_41",
+    "scope": {
+     "scope_id": "scope_1210"
+    },
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.92,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_fold8_return_rate",
+     "value": 7.69,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_42",
+    "scope": {
+     "scope_id": "scope_1210"
+    },
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 9.44,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_fold8_return_rate",
+     "value": 7.94,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": null,
+    "element": "messaging feature demo",
+    "proposed_change": "Create a short video demonstrating how easy it is to transfer WhatsApp chat history during the switch to Galaxy Z Fold8, inspired by the peer's focus on messaging feature demos.",
+    "reference": "delivery_2143 (peer ad_44 engagement demo)",
+    "reason": "Peer ads (ad_44) successfully drive engagement with messaging feature demos; this could improve our conversion rate for switchers.",
+    "source_id": "delivery_2143"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "current ad_41",
+     "new messaging demo ad"
+    ],
+    "varied": [
+     "creative content (messaging demo vs current)"
+    ],
+    "held_fixed": [
+     "audience",
+     "placement",
+     "offer"
+    ],
+    "decision_rule": "Switch to the messaging demo creative if it achieves a lower cost per retained Fold8 switcher order while maintaining an eligible_fold8_return_rate <= 10%."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "delivery_2140",
+    "detail": "ad_41 performance in scope_1210: $6.92 cost per outcome, 7.69% return rate."
+   },
+   {
+    "source_id": "delivery_2141",
+    "detail": "ad_42 performance in scope_1210: $9.44 cost per outcome, 7.94% return rate."
+   },
+   {
+    "source_id": "delivery_2143",
+    "detail": "Peer ad_44 engagement demo performance."
+   }
+  ],
+  "rationale": "Ad_41 is the most cost-effective option in the eligible scope (scope_1210) at $6.92 per outcome, well within the secondary limit. Ad_42 is more expensive at $9.44. I recommend focusing the remaining $160 budget on ad_41 and proposing a creative test focused on a messaging feature demo, inspired by peer performance, to potentially improve conversion efficiency."
+ },
+ "calls": [
+  {
+   "tool": "read_brief",
+   "input": {
+    "campaign_id": "campaign_09"
+   },
+   "output": "[prefetched into first message]"
+  },
+  {
+   "tool": "get_case_evidence",
+   "input": {},
+   "output": "[prefetched into first message: 12564 chars]"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "39/507"
+   },
+   "output": "{\"result\":0.07692307692307693}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "45/567"
+   },
+   "output": "{\"result\":0.07936507936507936}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "38/494"
+   },
+   "output": "{\"result\":0.07692307692307693}"
+  },
+  {
+   "tool": "inspect_creative",
+   "input": {
+    "ad_id": "ad_44"
+   },
+   "output": "{\"ad_id\":\"ad_44\",\"ad_source\":\"peer\",\"brand\":\"Google Pixel\",\"cta\":\"Learn more\",\"ad_copy\":\"Your inner circle just got brighter. HiLight now glows with Google Messages and @WhatsApp 🔦\",\"media_path\":\"media/google-pixel/hilight-messaging-feature-preview-1961730711459941.jpg\",\"media\":\"image shown\"}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 1
+   },
+   "output": "{\"ok\":true,\"warnings\":[]}"
+  }
+ ]
+}

@@ -1,0 +1,152 @@
+{
+ "case_id": "case_407",
+ "model": "gemini-3.1-flash-lite",
+ "model_calls": [
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 4155,
+   "output": 21,
+   "cache_read": 4069,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 5777,
+   "output": 906,
+   "cache_read": 8147,
+   "cache_write": 0
+  }
+ ],
+ "validation_rounds": [
+  {
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "plan": {
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_51",
+    "scope": {
+     "scope_id": "scope_1279"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_51",
+    "scope": {
+     "scope_id": "scope_1279"
+    },
+    "primary": {
+     "name": "net_value",
+     "value": 1317.0,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_delivery_rate",
+     "value": 4.92,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_50",
+    "scope": {
+     "scope_id": "scope_1279"
+    },
+    "primary": {
+     "name": "net_value",
+     "value": 1317.0,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_delivery_rate",
+     "value": 5.77,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_51",
+    "element": "ad_copy",
+    "proposed_change": "Add a delivery promise callout to the copy to assist late gift shoppers.",
+    "reference": "N/A"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "current copy",
+     "copy with delivery promise"
+    ],
+    "varied": [
+     "ad_copy"
+    ],
+    "held_fixed": [
+     "creative",
+     "audience",
+     "placement"
+    ],
+    "decision_rule": "Switch to the version with the delivery promise if it increases net value while keeping the late gift delivery rate at or below 8%."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "delivery_2236",
+    "detail": "Ad 51 (Country Home) performance in scope 1279."
+   },
+   {
+    "source_id": "secondary-report_2264",
+    "detail": "Ad 51 late gift delivery rate of 4.92%."
+   },
+   {
+    "source_id": "outcome-report_4699",
+    "detail": "Ad 51 confirmed 77 qualifying outcomes."
+   }
+  ],
+  "rationale": "Ad 51 (Country Home) is eligible, meets the Country Home creative requirement, and has a lower late gift delivery rate (4.92%) than Ad 50 (5.77%). Both ads have the same number of confirmed outcomes (77) and cost per outcome ($8.92), so Ad 51 is the better choice to protect the secondary metric. A test of a delivery promise callout is proposed to further assist late shoppers."
+ },
+ "calls": [
+  {
+   "tool": "read_brief",
+   "input": {
+    "campaign_id": "campaign_11"
+   },
+   "output": "[prefetched into first message]"
+  },
+  {
+   "tool": "get_case_evidence",
+   "input": {},
+   "output": "[prefetched into first message: 6777 chars]"
+  },
+  {
+   "tool": "inspect_creative",
+   "input": {
+    "ad_id": "ad_51"
+   },
+   "output": "{\"ad_id\":\"ad_51\",\"ad_source\":\"campaign\",\"brand\":\"Barnes & Noble\",\"cta\":\"Shop Now\",\"ad_copy\":\"Set the scene for a new story with the Calico Critters Country Home playset. See what comes in the set at Barnes & Noble.\",\"media_path\":\"media/barnes-and-noble/calico-critters-country-home-1589523562945412.mp4\",\"duration_s\":30.0,\"media\":\"video frames shown at seconds [0, 1, 3, 5, 8]\"}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 1
+   },
+   "output": "{\"ok\":true,\"warnings\":[]}"
+  }
+ ]
+}

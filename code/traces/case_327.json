@@ -1,0 +1,178 @@
+{
+ "case_id": "case_327",
+ "model": "gemini-3.1-flash-lite",
+ "model_calls": [
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 6791,
+   "output": 23,
+   "cache_read": 4075,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 2778,
+   "output": 917,
+   "cache_read": 8144,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 3750,
+   "output": 20,
+   "cache_read": 8141,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 3794,
+   "output": 882,
+   "cache_read": 8134,
+   "cache_write": 0
+  }
+ ],
+ "validation_rounds": [
+  {
+   "errors": [
+    "allocations (37.77) + unallocated (0) must equal the request budget (120); unallocated is computed from rollout allocations only"
+   ],
+   "warnings": []
+  },
+  {
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "plan": {
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_86",
+    "scope": {
+     "scope_id": "scope_492"
+    },
+    "allocation_usd": 60
+   }
+  ],
+  "unallocated_budget_usd": 60,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_86",
+    "scope": {
+     "scope_id": "scope_492"
+    },
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.33,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_order_delivery_failure_rate",
+     "value": 8.22,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_85",
+    "scope": {
+     "scope_id": "scope_492"
+    },
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": null,
+     "unit": "USD",
+     "status": "pending"
+    },
+    "secondary": {
+     "name": "first_order_delivery_failure_rate",
+     "value": 7.08,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "ad_86",
+     "ad_85"
+    ],
+    "varied": [
+     "creative imagery"
+    ],
+    "held_fixed": [
+     "scope_492",
+     "offer"
+    ],
+    "decision_rule": "If ad_85 outcomes settle and cost per outcome is lower than ad_86's $6.33 while maintaining a delivery failure rate <= 10%, shift budget to ad_85."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "delivery_1065",
+    "detail": "ad_86 has 13 confirmed outcomes at $82.23 spend, cost per outcome $6.33, delivery failure rate 8.22%."
+   },
+   {
+    "source_id": "delivery_1064",
+    "detail": "ad_85 has pending outcomes, delivery failure rate 7.08%."
+   },
+   {
+    "source_id": "ad-limit_104",
+    "detail": "ad_86 has an effective limit of $60.00 in scope_492."
+   }
+  ],
+  "rationale": "Ad_86 is the only ad with confirmed outcomes (13, exceeding the 11-outcome requirement) and meets the secondary limit. Ad_85 has pending outcomes and cannot be funded until they settle. Ad_86 has an effective limit of $60.00 in this scope, which I have respected. The remaining $60.00 is left unallocated as there are no other eligible, proven options to fund."
+ },
+ "calls": [
+  {
+   "tool": "read_brief",
+   "input": {
+    "campaign_id": "campaign_19"
+   },
+   "output": "[prefetched into first message]"
+  },
+  {
+   "tool": "get_case_evidence",
+   "input": {},
+   "output": "[prefetched into first message: 15111 chars]"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "120 - 82.23"
+   },
+   "output": "{\"result\":37.769999999999996}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 1
+   },
+   "output": "{\"validation_errors\":[\"allocations (37.77) + unallocated (0) must equal the request budget (120); unallocated is computed from rollout allocations only\"]}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "120 - 60"
+   },
+   "output": "{\"result\":60}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 2
+   },
+   "output": "{\"ok\":true,\"warnings\":[]}"
+  }
+ ]
+}

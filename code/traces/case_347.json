@@ -1,0 +1,137 @@
+{
+ "case_id": "case_347",
+ "model": "gemini-3.1-flash-lite",
+ "model_calls": [
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 4812,
+   "output": 881,
+   "cache_read": 4071,
+   "cache_write": 0
+  }
+ ],
+ "validation_rounds": [
+  {
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "plan": {
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_155",
+    "scope": {
+     "scope_id": "scope_158"
+    },
+    "allocation_usd": 155
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_155",
+    "scope": {
+     "scope_id": "scope_158"
+    },
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.17,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "invalid_estimate_rate",
+     "value": 6.8,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_37",
+    "scope": {
+     "scope_id": "scope_158"
+    },
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.21,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "invalid_estimate_rate",
+     "value": 7.02,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_155",
+    "element": "ad copy and CTA",
+    "proposed_change": "Maintain the current copy and CTA as they significantly improved performance.",
+    "reference": "ab-test_347"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_347",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "opening line of copy",
+     "CTA"
+    ],
+    "held_fixed": [
+     "audience",
+     "platform",
+     "placement",
+     "media asset",
+     "offer"
+    ],
+    "finding": "The creative edit (adding 'Check whether your Android model qualifies before starting an estimate.' and changing CTA to 'Learn More') reduced cost per outcome from $7.21 to $3.17 while maintaining an invalid estimate rate below the 8% limit."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "ab-test_347",
+    "detail": "Completed A/B test showing the effectiveness of the creative edit."
+   },
+   {
+    "source_id": "scope_158",
+    "detail": "Eligible scope for California."
+   }
+  ],
+  "rationale": "The A/B test (ab-test_347) confirms that the creative edit in ad_155 significantly improves the cost per outcome compared to the control (ad_37) while staying within the secondary limit. I have allocated the full $155 budget to ad_155 in scope_158, as it is the most efficient performer."
+ },
+ "calls": [
+  {
+   "tool": "read_brief",
+   "input": {
+    "campaign_id": "campaign_08"
+   },
+   "output": "[prefetched into first message]"
+  },
+  {
+   "tool": "get_case_evidence",
+   "input": {},
+   "output": "[prefetched into first message: 9208 chars]"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 1
+   },
+   "output": "{\"ok\":true,\"warnings\":[]}"
+  }
+ ]
+}

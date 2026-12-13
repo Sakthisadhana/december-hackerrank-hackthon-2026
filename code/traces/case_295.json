@@ -1,0 +1,104 @@
+{
+ "case_id": "case_295",
+ "model": "gemini-3.1-flash-lite",
+ "model_calls": [
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 5572,
+   "output": 22,
+   "cache_read": 4073,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 5630,
+   "output": 515,
+   "cache_read": 4069,
+   "cache_write": 0
+  }
+ ],
+ "validation_rounds": [
+  {
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "plan": {
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_01",
+    "scope": {
+     "scope_id": "scope_828"
+    },
+    "allocation_usd": 120
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_01",
+    "scope": {
+     "scope_id": "scope_828"
+    },
+    "spend_usd": 441.21,
+    "qualifying_outcomes": 119,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.71,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "kit_eligibility_rejection_rate",
+     "value": 9.24,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "scope_828",
+    "detail": "Scope 828 is the only eligible scope for this campaign."
+   },
+   {
+    "source_id": "delivery_1586",
+    "detail": "Ad 01 in scope 828 has the lowest cost per outcome ($3.71) among eligible options."
+   }
+  ],
+  "rationale": "Scope 828 is the only eligible scope for this campaign. Within this scope, ad_01 has a cost per outcome of $3.71, which is more efficient than ad_05 ($7.00). Therefore, the entire $120 budget is allocated to ad_01 in scope 828."
+ },
+ "calls": [
+  {
+   "tool": "read_brief",
+   "input": {
+    "campaign_id": "campaign_01"
+   },
+   "output": "[prefetched into first message]"
+  },
+  {
+   "tool": "get_case_evidence",
+   "input": {},
+   "output": "[prefetched into first message: 10895 chars]"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "120 / 3.71"
+   },
+   "output": "{\"result\":32.34501347708895}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 1
+   },
+   "output": "{\"ok\":true,\"warnings\":[]}"
+  }
+ ]
+}

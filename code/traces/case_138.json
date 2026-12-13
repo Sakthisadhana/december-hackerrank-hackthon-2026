@@ -1,0 +1,177 @@
+{
+ "case_id": "case_138",
+ "model": "gemini-3.5-flash-lite",
+ "model_calls": [
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 6117,
+   "output": 1452,
+   "cache_read": 4073,
+   "cache_write": 0
+  }
+ ],
+ "validation_rounds": [
+  {
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "plan": {
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_21",
+    "scope": {
+     "scope_id": "scope_295"
+    },
+    "allocation_usd": 58.0
+   }
+  ],
+  "unallocated_budget_usd": 123.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_21",
+    "scope": {
+     "scope_id": "scope_295"
+    },
+    "spend_usd": 112.0,
+    "qualifying_outcomes": 24,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.67,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "rejected_eligible_area_claim_rate",
+     "value": 5.88,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_23",
+    "scope": {
+     "scope_id": "scope_295"
+    },
+    "spend_usd": 112.0,
+    "qualifying_outcomes": 31,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.61,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "rejected_eligible_area_claim_rate",
+     "value": 10.17,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": false
+    }
+   },
+   {
+    "ad_variant_id": "ad_23",
+    "scope": {
+     "scope_id": "scope_296"
+    },
+    "spend_usd": 112.0,
+    "qualifying_outcomes": 18,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.22,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "rejected_eligible_area_claim_rate",
+     "value": 6.25,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "current rollout (ad_21)",
+     "new overlay prompt experiment"
+    ],
+    "varied": [
+     "London talent clearance for new overlay"
+    ],
+    "held_fixed": [
+     "Greater London audience",
+     "platform",
+     "placement",
+     "device",
+     "OS",
+     "language"
+    ],
+    "decision_rule": "Test the London video experiment if it fits within the testing allowance and can settle by December 13, and switch if it lowers cost per confirmed eligible gift claim while keeping the rejected eligible area claim rate at or below 8%.",
+    "estimated_cost_usd": 46.0,
+    "available_for_test_usd": 123.0,
+    "fits_budget": true,
+    "fits_deadline": true
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "scope_295",
+    "detail": "Greater London scope is eligible with max spend $76."
+   },
+   {
+    "source_id": "scope_296",
+    "detail": "West Midlands scope is eligible with max spend $77."
+   },
+   {
+    "source_id": "ad-limit_22",
+    "detail": "Ad_21 in scope_295 has an effective ad limit of $58.0. Media is $23 per arm with no setup charge. London talent clearance for the new overlay begins 2026-12-10. Both arms can settle by December 13."
+   },
+   {
+    "source_id": "delivery_762",
+    "detail": "Ad_21 in scope_295 achieved 24 qualifying outcomes at a confirmed cost per outcome of $4.67 and a secondary rejection rate of 5.88% (passing the 8% limit)."
+   },
+   {
+    "source_id": "delivery_763",
+    "detail": "Ad_23 in scope_296 achieved 18 qualifying outcomes at a confirmed cost per outcome of $6.22 and a secondary rejection rate of 6.25% (passing the 8% limit)."
+   },
+   {
+    "source_id": "delivery_764",
+    "detail": "Ad_23 in scope_295 failed the secondary limit with a rejection rate of 10.17%."
+   }
+  ],
+  "rationale": "We fund ad_21 in Greater London up to its effective ad limit of $58.00, as it meets the secondary rejection rate limit of 8% with a confirmed rate of 5.88%. Ad_23 in Greater London is rejected because it fails the secondary limit (10.17%), while ad_23 in West Midlands is not funded as the remaining budget ($123) is held for the proposed London video experiment ($46 estimated cost), which fits the budget and can settle by December 13."
+ },
+ "calls": [
+  {
+   "tool": "read_brief",
+   "input": {
+    "campaign_id": "campaign_04"
+   },
+   "output": "[prefetched into first message]"
+  },
+  {
+   "tool": "get_case_evidence",
+   "input": {},
+   "output": "[prefetched into first message: 13174 chars]"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 1
+   },
+   "output": "{\"ok\":true,\"warnings\":[]}"
+  }
+ ]
+}

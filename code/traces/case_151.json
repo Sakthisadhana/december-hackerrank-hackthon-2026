@@ -1,0 +1,173 @@
+{
+ "case_id": "case_151",
+ "model": "gemini-3.5-flash-lite",
+ "model_calls": [
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 4022,
+   "output": 59,
+   "cache_read": 4067,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 2102,
+   "output": 49,
+   "cache_read": 6088,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 2227,
+   "output": 43,
+   "cache_read": 6076,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 2337,
+   "output": 816,
+   "cache_read": 6070,
+   "cache_write": 0
+  }
+ ],
+ "validation_rounds": [
+  {
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "plan": {
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_124",
+    "scope": {
+     "scope_id": "scope_394"
+    },
+    "allocation_usd": 155.0
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_123",
+    "scope": {
+     "scope_id": "scope_394"
+    },
+    "primary": {
+     "name": "net_value",
+     "value": 37.17,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "coastal_collection_return_rate",
+     "value": 9.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": false
+    },
+    "spend_usd": 541.24,
+    "qualifying_outcomes": 112
+   },
+   {
+    "ad_variant_id": "ad_124",
+    "scope": {
+     "scope_id": "scope_394"
+    },
+    "primary": {
+     "name": "net_value",
+     "value": 34.97,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "coastal_collection_return_rate",
+     "value": 6.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    },
+    "spend_usd": 541.24,
+    "qualifying_outcomes": 77
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "scope_394",
+    "detail": "Scope 394 is eligible (eligible=1) with max_spend_usd of 155.0."
+   },
+   {
+    "source_id": "delivery_914",
+    "detail": "Ad 123 in scope 394 achieved 112 qualifying outcomes with a 9.0% return rate, failing the 8.0% return rate limit."
+   },
+   {
+    "source_id": "delivery_915",
+    "detail": "Ad 124 in scope 394 achieved 77 qualifying outcomes with a 6.0% return rate, passing the 8.0% return rate limit."
+   }
+  ],
+  "rationale": "To maximize net contribution while keeping the coastal collection return rate at or below the 8% limit, ad_124 is funded in scope_394 with the full $155 budget. Ad_123 is excluded because its 9.0% return rate fails the secondary limit. Ad_124 successfully meets the return rate limit at 6.0% and delivers positive net value per outcome."
+ },
+ "calls": [
+  {
+   "tool": "read_brief",
+   "input": {
+    "campaign_id": "campaign_26"
+   },
+   "output": "[prefetched into first message]"
+  },
+  {
+   "tool": "get_case_evidence",
+   "input": {},
+   "output": "[prefetched into first message: 6531 chars]"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "42.0 * 112 - 541.24"
+   },
+   "output": "{\"result\":4162.76}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "42.0 * 77 - 541.24"
+   },
+   "output": "{\"result\":2692.76}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "4162.76 / 112"
+   },
+   "output": "{\"result\":37.167500000000004}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "2692.76 / 77"
+   },
+   "output": "{\"result\":34.970909090909096}"
+  },
+  {
+   "tool": "sql_query",
+   "input": {
+    "sql": "SELECT scope_id, eligible, max_spend_usd FROM case_scopes WHERE case_id = 'case_151'"
+   },
+   "output": "{\"columns\":[\"scope_id\",\"eligible\",\"max_spend_usd\"],\"rows\":[[\"scope_394\",1,155.0],[\"scope_395\",0,null]],\"truncated\":false}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 1
+   },
+   "output": "{\"ok\":true,\"warnings\":[]}"
+  }
+ ]
+}

@@ -1,0 +1,189 @@
+{
+ "case_id": "case_75",
+ "model": "gemini-3.5-flash-lite",
+ "model_calls": [
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 8457,
+   "output": 22,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 2403,
+   "output": 40,
+   "cache_read": 6096,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 2628,
+   "output": 21,
+   "cache_read": 6090,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 3840,
+   "output": 21,
+   "cache_read": 6082,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 3020,
+   "output": 1031,
+   "cache_read": 8104,
+   "cache_write": 0
+  }
+ ],
+ "validation_rounds": [
+  {
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "plan": {
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_54",
+    "scope": {
+     "scope_id": "scope_1102"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_54",
+    "scope": {
+     "scope_id": "scope_1102"
+    },
+    "spend_usd": 503.2,
+    "qualifying_outcomes": 40,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 12.58,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "qualified_demo_no_show_rate",
+     "value": 17.74,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 20,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_55",
+    "scope": {
+     "scope_id": "scope_1102"
+    },
+    "spend_usd": 503.2,
+    "qualifying_outcomes": 40,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 12.58,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "qualified_demo_no_show_rate",
+     "value": 16.98,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 20,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_54",
+    "element": "CTA and art reconciliation",
+    "proposed_change": "Put paid unit ad_54 into the reserved placement, retaining the low-commitment Learn More action and ensuring the visual cue showing ownership breakdown survives a refresh.",
+    "reference": "ad-limit_638",
+    "reason": "Placement sign-off requires artwork showing team/project ownership and keeping the Learn More action.",
+    "source_id": "ad-limit_638"
+   }
+  ],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "delivery_1989",
+    "detail": "ad_54 in scope_1102 achieved 40 qualifying outcomes with $503.20 spend and a 17.74% secondary no-show rate."
+   },
+   {
+    "source_id": "delivery_1990",
+    "detail": "ad_55 in scope_1102 achieved 40 qualifying outcomes with $503.20 spend and a 16.98% secondary no-show rate."
+   },
+   {
+    "source_id": "ad-limit_638",
+    "detail": "Placement note for ad_54 specifies keeping the low-commitment Learn More action and artwork showing team/project ownership."
+   },
+   {
+    "source_id": "scope_1102",
+    "detail": "Northeast scope_1102 is eligible with a max spend of $130."
+   }
+  ],
+  "rationale": "Ad_54 is selected for the Northeast placement (scope_1102) because it reconciles with the placement sign-off (ad-limit_638) requiring the low-commitment 'Learn More' action and ownership breakdown art, while fully meeting the secondary no-show rate limit of 20% (achieving 17.74%). The full $130 budget is allocated to ad_54, leaving $0 unallocated. Ad_55 used a 'Request a demo' CTA which conflicts with the placement note."
+ },
+ "calls": [
+  {
+   "tool": "read_brief",
+   "input": {
+    "campaign_id": "campaign_12"
+   },
+   "output": "[prefetched into first message]"
+  },
+  {
+   "tool": "get_case_evidence",
+   "input": {},
+   "output": "[prefetched into first message: 7770 chars]"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "503.2 / 40"
+   },
+   "output": "{\"result\":12.58}"
+  },
+  {
+   "tool": "compare_rates",
+   "input": {
+    "n_b": 159,
+    "success_a": 22,
+    "n_a": 124,
+    "success_b": 27
+   },
+   "output": "{\"rate_a\":0.1774193548387097,\"rate_b\":0.16981132075471697,\"diff\":0.007608034083992715,\"ci95\":[-0.08142834762596228,0.09664441579394771],\"p_value\":0.866717169991132,\"supports_difference\":false,\"note\":\"Small samples rarely support a winner; say so and propose a test instead of over-claiming.\"}"
+  },
+  {
+   "tool": "inspect_creative",
+   "input": {
+    "ad_id": "ad_54"
+   },
+   "output": "{\"ad_id\":\"ad_54\",\"ad_source\":\"campaign\",\"brand\":\"Ramp\",\"cta\":\"Learn More\",\"ad_copy\":\"Need to know which teams own your AI spend? See how Ramp Token Spend Management helps finance trace costs to the people and projects behind them.\",\"media_path\":\"media/ramp/ai-cost-ownership-2699190287187759.jpg\",\"media\":\"image shown\"}"
+  },
+  {
+   "tool": "inspect_creative",
+   "input": {
+    "ad_id": "ad_55"
+   },
+   "output": "{\"ad_id\":\"ad_55\",\"ad_source\":\"campaign\",\"brand\":\"Ramp\",\"cta\":\"Request a demo\",\"ad_copy\":\"Give Finance a clearer view of connected AI spend across supported providers with Ramp Token Spend Management. Explore it in a demo.\",\"media_path\":\"media/ramp/ai-spend-visibility-29895819873336825.jpg\",\"media\":\"image shown\"}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 1
+   },
+   "output": "{\"ok\":true,\"warnings\":[]}"
+  }
+ ]
+}

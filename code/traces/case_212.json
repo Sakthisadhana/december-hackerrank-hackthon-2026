@@ -1,0 +1,168 @@
+{
+ "case_id": "case_212",
+ "model": "gemini-3.5-flash-lite",
+ "model_calls": [
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 4330,
+   "output": 86,
+   "cache_read": 4068,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 2461,
+   "output": 1096,
+   "cache_read": 6085,
+   "cache_write": 0
+  }
+ ],
+ "validation_rounds": [
+  {
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "plan": {
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_123",
+    "scope": {
+     "scope_id": "scope_772"
+    },
+    "allocation_usd": 77.0
+   }
+  ],
+  "unallocated_budget_usd": 78.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_123",
+    "scope": {
+     "scope_id": "scope_772"
+    },
+    "spend_usd": 1233.76,
+    "qualifying_outcomes": 176,
+    "primary": {
+     "name": "net_value",
+     "value": 6158.24,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "coastal_collection_return_rate",
+     "value": 6.25,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_124",
+    "scope": {
+     "scope_id": "scope_772"
+    },
+    "spend_usd": 1233.76,
+    "qualifying_outcomes": 110,
+    "primary": {
+     "name": "net_value",
+     "value": 3386.24,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "coastal_collection_return_rate",
+     "value": 5.56,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_124",
+    "scope": {
+     "scope_id": "scope_773"
+    },
+    "spend_usd": 1310.87,
+    "qualifying_outcomes": 77,
+    "primary": {
+     "name": "net_value",
+     "value": 1923.13,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "coastal_collection_return_rate",
+     "value": 4.55,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "delivery_1497",
+    "detail": "ad_123 in scope_772 achieved 176 qualifying outcomes with a 6.25% return rate, meeting the <= 8% limit and yielding a net value of $6,158.24."
+   },
+   {
+    "source_id": "scope_772",
+    "detail": "scope_772 max_spend_usd is 77.0 USD and ad_123 effective ad limit (ad-limit_217) allows up to 77.0 USD."
+   },
+   {
+    "source_id": "scope_773",
+    "detail": "scope_773 does not have an effective ad limit or delivery record for ad_123, so no budget is allocated there."
+   }
+  ],
+  "rationale": "Ad_123 in New York (scope_772) is the superior creative variant, delivering a net value of $6,158.24 from 176 qualifying outcomes while comfortably maintaining a 6.25% return rate below the 8% limit. We allocate the full available room of $77.0 to ad_123 in scope_772, respecting the scope max spend and ad limit. Massachusetts (scope_773) has no delivery records or ad limit approval for ad_123, leaving $78.0 unallocated from the $155 budget."
+ },
+ "calls": [
+  {
+   "tool": "read_brief",
+   "input": {
+    "campaign_id": "campaign_26"
+   },
+   "output": "[prefetched into first message]"
+  },
+  {
+   "tool": "get_case_evidence",
+   "input": {},
+   "output": "[prefetched into first message: 7409 chars]"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "176 * 42 - 1233.76"
+   },
+   "output": "{\"result\":6158.24}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "110 * 42 - 1233.76"
+   },
+   "output": "{\"result\":3386.24}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "77 * 42 - 1310.87"
+   },
+   "output": "{\"result\":1923.13}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 1
+   },
+   "output": "{\"ok\":true,\"warnings\":[]}"
+  }
+ ]
+}

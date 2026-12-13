@@ -1,0 +1,149 @@
+{
+ "case_id": "case_76",
+ "model": "gemini-3.5-flash-lite",
+ "model_calls": [
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 4502,
+   "output": 20,
+   "cache_read": 5524,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 2105,
+   "output": 21,
+   "cache_read": 7974,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 2102,
+   "output": 875,
+   "cache_read": 8034,
+   "cache_write": 0
+  }
+ ],
+ "validation_rounds": [
+  {
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "plan": {
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_23",
+    "scope": {
+     "scope_id": "scope_353"
+    },
+    "allocation_usd": 135.0
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_23",
+    "scope": {
+     "scope_id": "scope_353"
+    },
+    "spend_usd": 1234.08,
+    "qualifying_outcomes": 192,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.43,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "approved_poster_share_of_qr_entries",
+     "value": 88.18,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": ">=",
+     "limit": 88.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_21",
+    "scope": {
+     "scope_id": "scope_353"
+    },
+    "spend_usd": 1234.08,
+    "qualifying_outcomes": 288,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.29,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "approved_poster_share_of_qr_entries",
+     "value": 83.33,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": ">=",
+     "limit": 88.0,
+     "meets_limit": false
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "secondary-report_2512",
+    "detail": "Ad 23 in scope_353 achieved an approved poster share of QR entries of 88.18% (97/110), meeting the >=88% secondary limit."
+   },
+   {
+    "source_id": "secondary-report_2511",
+    "detail": "Ad 21 in scope_353 achieved 83.33% (90/108), failing the secondary limit."
+   },
+   {
+    "source_id": "outcome-report_1712",
+    "detail": "Ad 23 in scope_353 recorded 192 confirmed gift claims."
+   },
+   {
+    "source_id": "scope_353",
+    "detail": "Greater London scope_353 is eligible and has a max spend limit of USD 135."
+   }
+  ],
+  "rationale": "The entire USD 135 budget for Greater London (scope_353) is allocated to ad_23 because it successfully meets the secondary audit limit of 88% approved poster share of QR entries (88.18%), whereas ad_21 fails at 83.33%. Scope_354 is ineligible and thus excluded. No remaining budget is left unallocated."
+ },
+ "calls": [
+  {
+   "tool": "read_brief",
+   "input": {
+    "campaign_id": "campaign_04"
+   },
+   "output": "[prefetched into first message]"
+  },
+  {
+   "tool": "get_case_evidence",
+   "input": {},
+   "output": "[prefetched into first message: 12533 chars]"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "97 / 110"
+   },
+   "output": "{\"result\":0.8818181818181818}"
+  },
+  {
+   "tool": "sql_query",
+   "input": {
+    "sql": "SELECT * FROM sqlite_master"
+   },
+   "output": "{\"columns\":[\"type\",\"name\",\"tbl_name\",\"rootpage\",\"sql\"],\"rows\":[],\"truncated\":false}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 1
+   },
+   "output": "{\"ok\":true,\"warnings\":[]}"
+  }
+ ]
+}

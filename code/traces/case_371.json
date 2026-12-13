@@ -1,0 +1,182 @@
+{
+ "case_id": "case_371",
+ "model": "gemini-3.1-flash-lite",
+ "model_calls": [
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 6260,
+   "output": 24,
+   "cache_read": 4074,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 2249,
+   "output": 23,
+   "cache_read": 8141,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 2311,
+   "output": 21,
+   "cache_read": 8134,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 3545,
+   "output": 951,
+   "cache_read": 8131,
+   "cache_write": 0
+  }
+ ],
+ "validation_rounds": [
+  {
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "plan": {
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_75",
+    "scope": {
+     "scope_id": "scope_1261"
+    },
+    "allocation_usd": 155
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_75",
+    "scope": {
+     "scope_id": "scope_1261"
+    },
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.01,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "dealer_no_show_rate",
+     "value": 14.29,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 18,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_76",
+    "scope": {
+     "scope_id": "scope_1261"
+    },
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.83,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "dealer_no_show_rate",
+     "value": 14.06,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 18,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": null,
+    "element": "copy",
+    "proposed_change": "Highlight financial incentives like the Plug-in Van Grant to drive engagement, similar to the Ford Pro UK peer ad.",
+    "reference": "The E-Transit Custom is the ultimate electrified workhorse. Eligible for the £5,000 Gov Plug-in Van Grant.",
+    "reason": "Peer creative successfully uses financial incentives to drive interest.",
+    "source_id": "ad_78"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "Current Copy",
+     "Incentive-Focused Copy"
+    ],
+    "varied": [
+     "copy"
+    ],
+    "held_fixed": [
+     "audience",
+     "placement",
+     "offer"
+    ],
+    "decision_rule": "Switch to the incentive-focused copy if it lowers the cost per attended test drive while maintaining a dealer no-show rate <= 18%."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "delivery_2208",
+    "detail": "Ad 75 performance in Greater London."
+   },
+   {
+    "source_id": "delivery_2209",
+    "detail": "Ad 76 performance in Greater London."
+   },
+   {
+    "source_id": "ad_78",
+    "detail": "Peer ad copy highlighting financial incentives."
+   }
+  ],
+  "rationale": "Ad 75 is the most cost-effective option in the eligible Greater London scope (scope_1261) with a cost per attended test drive of $5.01, well below the performance of Ad 76 ($6.83). Both ads meet the secondary limit of 18% no-show rate. Ford Pro UK's peer ad (ad_78) demonstrates that highlighting financial incentives can be an effective engagement strategy, which we propose testing for the next creative iteration."
+ },
+ "calls": [
+  {
+   "tool": "read_brief",
+   "input": {
+    "campaign_id": "campaign_17"
+   },
+   "output": "[prefetched into first message]"
+  },
+  {
+   "tool": "get_case_evidence",
+   "input": {},
+   "output": "[prefetched into first message: 13700 chars]"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "600.88 / 120"
+   },
+   "output": "{\"result\":5.007333333333333}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "600.88 / 88"
+   },
+   "output": "{\"result\":6.828181818181818}"
+  },
+  {
+   "tool": "inspect_creative",
+   "input": {
+    "ad_id": "ad_78"
+   },
+   "output": "{\"ad_id\":\"ad_78\",\"ad_source\":\"peer\",\"brand\":\"Ford Pro UK\",\"cta\":\"Learn More\",\"ad_copy\":\"The E-Transit Custom is the ultimate electrified workhorse. Eligible for the £5,000 Gov Plug-in Van Grant. Find out more today\",\"media_path\":\"media/ford-pro-uk/e-transit-custom-grant-1446723580690528.jpg\",\"media\":\"image shown\"}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 1
+   },
+   "output": "{\"ok\":true,\"warnings\":[]}"
+  }
+ ]
+}

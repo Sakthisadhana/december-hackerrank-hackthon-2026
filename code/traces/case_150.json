@@ -1,0 +1,202 @@
+{
+ "case_id": "case_150",
+ "model": "gemini-3.5-flash-lite",
+ "model_calls": [
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 4413,
+   "output": 201,
+   "cache_read": 4069,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 2761,
+   "output": 1335,
+   "cache_read": 6071,
+   "cache_write": 0
+  }
+ ],
+ "validation_rounds": [
+  {
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "plan": {
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_50",
+    "scope": {
+     "scope_id": "scope_723"
+    },
+    "allocation_usd": 62.0
+   }
+  ],
+  "unallocated_budget_usd": 63.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_50",
+    "scope": {
+     "scope_id": "scope_723"
+    },
+    "spend_usd": 589.2,
+    "qualifying_outcomes": 184,
+    "primary": {
+     "name": "net_value",
+     "value": 4194.8,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_delivery_rate",
+     "value": 5.88,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_51",
+    "scope": {
+     "scope_id": "scope_723"
+    },
+    "spend_usd": 589.2,
+    "qualifying_outcomes": 136,
+    "primary": {
+     "name": "net_value",
+     "value": 2946.8,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_delivery_rate",
+     "value": 5.45,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_51",
+    "scope": {
+     "scope_id": "scope_724"
+    },
+    "spend_usd": 626.0,
+    "qualifying_outcomes": 112,
+    "primary": {
+     "name": "net_value",
+     "value": 2286.0,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_delivery_rate",
+     "value": 5.43,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_50",
+    "element": "creative version",
+    "proposed_change": "Fund ad_50 (Cozy Cottage) over ad_51 (Country Home) as it yields higher net contribution per dollar.",
+    "reference": "delivery_1414, delivery_1415, delivery_1416",
+    "reason": "ad_50 generates a net value of $4,194.80 ($7.12 net value per dollar spent) in scope_723 compared to ad_51's $2,946.80 ($5.00 per dollar).",
+    "source_id": "delivery_1414"
+   }
+  ],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "delivery_1414",
+    "detail": "ad_50 in scope_723 generated 184 outcomes with spend of $589.20 and late gift delivery rate of 5.88%."
+   },
+   {
+    "source_id": "delivery_1415",
+    "detail": "ad_51 in scope_723 generated 136 outcomes with spend of $589.20 and late gift delivery rate of 5.45%."
+   },
+   {
+    "source_id": "delivery_1416",
+    "detail": "ad_51 in scope_724 generated 112 outcomes with spend of $626.00 and late gift delivery rate of 5.43%."
+   },
+   {
+    "source_id": "ad-limit_184",
+    "detail": "Effective ad limit for ad_50 in scope_723 is $62.00 max spend."
+   }
+  ],
+  "rationale": "This plan allocates the available budget of $62.00 to ad_50 in scope_723 (respecting the effective ad limit and scope cap), which delivered a superior net value of $4,194.80 ($7.12 per dollar) while comfortably meeting the 8% late gift delivery rate limit at 5.88%. Ad_51 in scope_724 is ineligible because its effective ad limit is not approved for that scope (scope_724 has no effective ad limit for ad_50, and ad_51 in scope_723 yields lower net value than ad_50). The remaining $63.00 of the total $125.00 budget is left unallocated as no other eligible passing options absorb it."
+ },
+ "calls": [
+  {
+   "tool": "read_brief",
+   "input": {
+    "campaign_id": "campaign_11"
+   },
+   "output": "[prefetched into first message]"
+  },
+  {
+   "tool": "get_case_evidence",
+   "input": {},
+   "output": "[prefetched into first message: 7534 chars]"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "184 * 26.0 - 589.2"
+   },
+   "output": "{\"result\":4194.8}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "136 * 26.0 - 589.2"
+   },
+   "output": "{\"result\":2946.8}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "112 * 26.0 - 626.0"
+   },
+   "output": "{\"result\":2286.0}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "(184 * 26.0 - 589.2) / 589.2"
+   },
+   "output": "{\"result\":7.11948404616429}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "(136 * 26.0 - 589.2) / 589.2"
+   },
+   "output": "{\"result\":5.001357773251867}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "(112 * 26.0 - 626.0) / 626.0"
+   },
+   "output": "{\"result\":3.6517571884984026}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 1
+   },
+   "output": "{\"ok\":true,\"warnings\":[]}"
+  }
+ ]
+}

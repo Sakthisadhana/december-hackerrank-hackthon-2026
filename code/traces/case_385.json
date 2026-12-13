@@ -1,0 +1,145 @@
+{
+ "case_id": "case_385",
+ "model": "gemini-3.1-flash-lite",
+ "model_calls": [
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 3907,
+   "output": 23,
+   "cache_read": 4068,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 3967,
+   "output": 23,
+   "cache_read": 4063,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 4027,
+   "output": 751,
+   "cache_read": 4058,
+   "cache_write": 0
+  }
+ ],
+ "validation_rounds": [
+  {
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "plan": {
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_98",
+    "scope": {
+     "scope_id": "scope_891"
+    },
+    "allocation_usd": 65
+   }
+  ],
+  "unallocated_budget_usd": 65,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_97",
+    "scope": {
+     "scope_id": "scope_890"
+    },
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.7,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "value": 6.12,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_98",
+    "scope": {
+     "scope_id": "scope_891"
+    },
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.98,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "value": 6.45,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "ad-limit_315",
+    "detail": "Ad 97 in scope 890 has 0 remaining capacity."
+   },
+   {
+    "source_id": "ad-limit_317",
+    "detail": "Ad 98 in scope 891 has 65 USD remaining capacity."
+   },
+   {
+    "source_id": "secondary-report_1748",
+    "detail": "Ad 97 uninstall rate is 6.12%."
+   },
+   {
+    "source_id": "secondary-report_1749",
+    "detail": "Ad 98 uninstall rate is 6.45%."
+   }
+  ],
+  "rationale": "Ad 97 in scope 890 is ineligible for further spend due to a 0 USD limit. Ad 98 in scope 891 is eligible and meets the secondary limit (6.45% <= 10%), so I have allocated the remaining 65 USD capacity to it. The remaining 65 USD of the 130 USD budget is unallocated as no other eligible, passing capacity exists."
+ },
+ "calls": [
+  {
+   "tool": "read_brief",
+   "input": {
+    "campaign_id": "campaign_21"
+   },
+   "output": "[prefetched into first message]"
+  },
+  {
+   "tool": "get_case_evidence",
+   "input": {},
+   "output": "[prefetched into first message: 6046 chars]"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "36/588*100"
+   },
+   "output": "{\"result\":6.122448979591836}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "48/744*100"
+   },
+   "output": "{\"result\":6.451612903225806}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 1
+   },
+   "output": "{\"ok\":true,\"warnings\":[]}"
+  }
+ ]
+}

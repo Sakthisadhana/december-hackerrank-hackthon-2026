@@ -1,0 +1,145 @@
+{
+ "case_id": "case_335",
+ "model": "gemini-3.1-flash-lite",
+ "model_calls": [
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 4791,
+   "output": 23,
+   "cache_read": 4071,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 2817,
+   "output": 23,
+   "cache_read": 6100,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 2879,
+   "output": 783,
+   "cache_read": 6093,
+   "cache_write": 0
+  }
+ ],
+ "validation_rounds": [
+  {
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "plan": {
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_34",
+    "scope": {
+     "scope_id": "scope_853"
+    },
+    "allocation_usd": 75
+   }
+  ],
+  "unallocated_budget_usd": 75,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_33",
+    "scope": {
+     "scope_id": "scope_852"
+    },
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.46,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_case_return_rate",
+     "value": 5.71,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_34",
+    "scope": {
+     "scope_id": "scope_853"
+    },
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.89,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_case_return_rate",
+     "value": 7.14,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "ad-limit_283",
+    "detail": "Ad 33 in scope 852 has 0 remaining capacity until 2026-05-17."
+   },
+   {
+    "source_id": "ad-limit_285",
+    "detail": "Ad 34 in scope 853 has 75 USD remaining capacity."
+   },
+   {
+    "source_id": "secondary-report_1688",
+    "detail": "Ad 33 return rate is 5.71%."
+   },
+   {
+    "source_id": "secondary-report_1689",
+    "detail": "Ad 34 return rate is 7.14%."
+   }
+  ],
+  "rationale": "Ad 33 in Mumbai (scope 852) has no remaining capacity until May 17, 2026. Ad 34 in Delhi NCR (scope 853) is eligible and meets the return rate limit of 10% with a 7.14% rate. I have allocated the full remaining capacity of 75 USD to Ad 34. The remaining 75 USD of the 150 USD request budget is left unallocated as no other eligible capacity exists."
+ },
+ "calls": [
+  {
+   "tool": "read_brief",
+   "input": {
+    "campaign_id": "campaign_07"
+   },
+   "output": "[prefetched into first message]"
+  },
+  {
+   "tool": "get_case_evidence",
+   "input": {},
+   "output": "[prefetched into first message: 7986 chars]"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "14/245*100"
+   },
+   "output": "{\"result\":5.714285714285714}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "35/490*100"
+   },
+   "output": "{\"result\":7.142857142857142}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 1
+   },
+   "output": "{\"ok\":true,\"warnings\":[]}"
+  }
+ ]
+}

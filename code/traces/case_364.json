@@ -1,0 +1,157 @@
+{
+ "case_id": "case_364",
+ "model": "gemini-3.1-flash-lite",
+ "model_calls": [
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 8639,
+   "output": 33,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 2596,
+   "output": 33,
+   "cache_read": 6099,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 4689,
+   "output": 935,
+   "cache_read": 4061,
+   "cache_write": 0
+  }
+ ],
+ "validation_rounds": [
+  {
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "plan": {
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_123",
+    "scope": {
+     "scope_id": "scope_1258"
+    },
+    "allocation_usd": 155
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_123",
+    "scope": {
+     "scope_id": "scope_1258"
+    },
+    "spend_usd": 1148.28,
+    "qualifying_outcomes": 266,
+    "primary": {
+     "name": "net_value",
+     "value": 10023.72,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "coastal_collection_return_rate",
+     "value": 4.55,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_124",
+    "scope": {
+     "scope_id": "scope_1258"
+    },
+    "spend_usd": 1148.28,
+    "qualifying_outcomes": 210,
+    "primary": {
+     "name": "net_value",
+     "value": 7671.72,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "coastal_collection_return_rate",
+     "value": 6.35,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "delivery_2204",
+    "detail": "Performance data for ad_123 in scope_1258."
+   },
+   {
+    "source_id": "delivery_2205",
+    "detail": "Performance data for ad_124 in scope_1258."
+   },
+   {
+    "source_id": "outcome-report_4631",
+    "detail": "Confirmed qualifying outcomes for ad_123 in scope_1258."
+   },
+   {
+    "source_id": "outcome-report_4633",
+    "detail": "Confirmed qualifying outcomes for ad_124 in scope_1258."
+   },
+   {
+    "source_id": "secondary-report_2236",
+    "detail": "Confirmed return rate for ad_123 in scope_1258."
+   },
+   {
+    "source_id": "secondary-report_2237",
+    "detail": "Confirmed return rate for ad_124 in scope_1258."
+   }
+  ],
+  "rationale": "Ad_123 in scope_1258 is the most effective choice, yielding a higher net contribution ($10,023.72) compared to ad_124 ($7,671.72) while remaining well within the 8% return rate limit. Delivery_2207 does not provide a usable benchmark as it lacks outcome and secondary metric data. The entire $155 budget is allocated to ad_123 in scope_1258 to maximize net value."
+ },
+ "calls": [
+  {
+   "tool": "read_brief",
+   "input": {
+    "campaign_id": "campaign_26"
+   },
+   "output": "[prefetched into first message]"
+  },
+  {
+   "tool": "get_case_evidence",
+   "input": {},
+   "output": "[prefetched into first message: 8175 chars]"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "(266 * 42.0) - 1148.28"
+   },
+   "output": "{\"result\":10023.72}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "(210 * 42.0) - 1148.28"
+   },
+   "output": "{\"result\":7671.72}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 1
+   },
+   "output": "{\"ok\":true,\"warnings\":[]}"
+  }
+ ]
+}

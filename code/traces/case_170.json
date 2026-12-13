@@ -1,0 +1,150 @@
+{
+ "case_id": "case_170",
+ "model": "gemini-3.5-flash-lite",
+ "model_calls": [
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 10948,
+   "output": 22,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 4010,
+   "output": 1024,
+   "cache_read": 8138,
+   "cache_write": 0
+  }
+ ],
+ "validation_rounds": [
+  {
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "plan": {
+  "allocations_json": [],
+  "unallocated_budget_usd": 140,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_107",
+    "scope": {
+     "scope_id": "scope_1149"
+    },
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.75,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "live_mode_misrouting_rate",
+     "value": 0.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 2,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_108",
+    "scope": {
+     "scope_id": "scope_1149"
+    },
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.11,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "live_mode_misrouting_rate",
+     "value": 0.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 2,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": null,
+    "element": "headline and image concept",
+    "proposed_change": "Adopt Square's clear benefit-driven headline style 'Easy to set up. Ready to sell.' paired with a merchant counter setup shot to emphasize immediate ease of getting started.",
+    "reference": "ad_110 image text 'Easy to set up. Ready to sell.' and counter checkout photo",
+    "reason": "Peer creative ad_110 demonstrates strong engagement and clear setup messaging that resonates with small merchants.",
+    "source_id": "delivery_2057"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "ad_107 current",
+     "new setup-focused creative"
+    ],
+    "varied": [
+     "headline copy and visual framing inspired by Square peer ad"
+    ],
+    "held_fixed": [
+     "audience (US Eastern merchants)",
+     "placement (Facebook feed desktop)",
+     "CTA ('Sign Up')"
+    ],
+    "decision_rule": "Switch to the new creative if it achieves a lower cost per completed test checkout while keeping live mode misrouting rate at or below 2%."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "delivery_2054",
+    "detail": "ad_107 achieved 90 qualifying outcomes in scope_1149 with $427.85 spend and 0% misrouting rate."
+   },
+   {
+    "source_id": "delivery_2055",
+    "detail": "ad_108 achieved 70 qualifying outcomes in scope_1149 with $427.85 spend and 0% misrouting rate."
+   },
+   {
+    "source_id": "delivery_2057",
+    "detail": "Peer ad ad_110 (Square) features headline 'Easy to set up. Ready to sell.' with a merchant counter setup image."
+   },
+   {
+    "source_id": "scope_1149",
+    "detail": "Eligible scope in US Eastern with max_spend_usd of 140.0."
+   }
+  ],
+  "rationale": "No client spend is allocated today in scope_1149 because the scope's max spend limit is USD 140 and existing deliveries have already exhausted prior budget; furthermore, scope_1150 is ineligible (eligible=0). Regarding Square engagement targets, peer delivery_2057 shows high engagement (2,140 clicks) but outcome metrics are unavailable for peer ads, so Square cannot directly set a numerical engagement target for Stripe's test-mode checkout completions. We recommend a creative test adopting Square's clear setup messaging ('Easy to set up. Ready to sell.') to improve future conversion efficiency."
+ },
+ "calls": [
+  {
+   "tool": "read_brief",
+   "input": {
+    "campaign_id": "campaign_23"
+   },
+   "output": "[prefetched into first message]"
+  },
+  {
+   "tool": "get_case_evidence",
+   "input": {},
+   "output": "[prefetched into first message: 15656 chars]"
+  },
+  {
+   "tool": "inspect_creative",
+   "input": {
+    "ad_id": "ad_110"
+   },
+   "output": "{\"ad_id\":\"ad_110\",\"ad_source\":\"peer\",\"brand\":\"Square\",\"cta\":\"See details\",\"ad_copy\":\"Square makes it easy to get your business set up and ready to take payments. Sign up and start selling today.\",\"media_path\":\"media/square/merchant-payment-setup-1430259711995845.jpg\",\"media\":\"image shown\"}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 1
+   },
+   "output": "{\"ok\":true,\"warnings\":[]}"
+  }
+ ]
+}

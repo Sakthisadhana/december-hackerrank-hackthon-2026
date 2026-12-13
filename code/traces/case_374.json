@@ -1,0 +1,211 @@
+{
+ "case_id": "case_374",
+ "model": "gemini-3.1-flash-lite",
+ "model_calls": [
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 5093,
+   "output": 24,
+   "cache_read": 4072,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 3105,
+   "output": 21,
+   "cache_read": 6101,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 3511,
+   "output": 22,
+   "cache_read": 6097,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 3933,
+   "output": 965,
+   "cache_read": 6092,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 2907,
+   "output": 989,
+   "cache_read": 8122,
+   "cache_write": 0
+  }
+ ],
+ "validation_rounds": [
+  {
+   "errors": [
+    "evidence source_id scorecards_by_ad_and_scope was not in the retrieved evidence"
+   ],
+   "warnings": []
+  },
+  {
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "plan": {
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_33",
+    "scope": {
+     "scope_id": "scope_305"
+    },
+    "allocation_usd": 88
+   },
+   {
+    "ad_variant_id": "ad_34",
+    "scope": {
+     "scope_id": "scope_306"
+    },
+    "allocation_usd": 82
+   }
+  ],
+  "unallocated_budget_usd": 37,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_33",
+    "scope": {
+     "scope_id": "scope_305"
+    },
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.0,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_case_return_rate",
+     "value": 6.38,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_34",
+    "scope": {
+     "scope_id": "scope_306"
+    },
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.14,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_case_return_rate",
+     "value": 6.82,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_153",
+    "element": "ad_copy",
+    "proposed_change": "Use this copy to explicitly prompt users to check their iPhone model before selecting a color.",
+    "reference": "Check your iPhone model before choosing a Stack Leatherette color."
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "ad_33",
+     "ad_153"
+    ],
+    "varied": [
+     "explicit compatibility check prompt in copy"
+    ],
+    "held_fixed": [
+     "audience",
+     "placement",
+     "offer",
+     "media"
+    ],
+    "decision_rule": "Switch to ad_153 if it lowers the cost per retained eligible case order while maintaining an eligible_case_return_rate <= 10%.",
+    "estimated_cost_usd": 56,
+    "available_for_test_usd": 37,
+    "fits_budget": false
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "delivery_777",
+    "detail": "Performance metrics for ad_33 in scope_305."
+   },
+   {
+    "source_id": "delivery_778",
+    "detail": "Performance metrics for ad_34 in scope_306."
+   },
+   {
+    "source_id": "ad_153",
+    "detail": "Ad variant with explicit compatibility check copy."
+   }
+  ],
+  "rationale": "Funded the best-performing eligible ads in Mumbai and Delhi NCR within their respective caps. Ad_34 in Mumbai was excluded due to failing the return rate limit. Proposed an A/B test between ad_33 and ad_153 to evaluate the impact of the compatibility prompt, though the remaining budget of $37 is insufficient for the required $56 test cost."
+ },
+ "calls": [
+  {
+   "tool": "read_brief",
+   "input": {
+    "campaign_id": "campaign_07"
+   },
+   "output": "[prefetched into first message]"
+  },
+  {
+   "tool": "get_case_evidence",
+   "input": {},
+   "output": "[prefetched into first message: 8842 chars]"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "207 - 88 - 82"
+   },
+   "output": "{\"result\":37}"
+  },
+  {
+   "tool": "inspect_creative",
+   "input": {
+    "ad_id": "ad_33"
+   },
+   "output": "{\"ad_id\":\"ad_33\",\"ad_source\":\"campaign\",\"brand\":\"DailyObjects\",\"cta\":null,\"ad_copy\":\"Find the Stack Leatherette case for your phone model and pick the colour that suits you.\",\"media_path\":\"media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-01.jpg\\nmedia/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-02.jpg\\nmedia/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-03.jpg\\nmedia/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-04.jpg\\nmedia/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-05.jpg\\nmedia/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-06.jpg\\nmedia/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-07.jpg\\nmedia/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-08.jpg\",\"media\":\"file missing\"}"
+  },
+  {
+   "tool": "inspect_creative",
+   "input": {
+    "ad_id": "ad_153"
+   },
+   "output": "{\"ad_id\":\"ad_153\",\"ad_source\":\"campaign\",\"brand\":\"DailyObjects\",\"cta\":null,\"ad_copy\":\"Check your iPhone model before choosing a Stack Leatherette color.\\nFind the Stack Leatherette case for your phone model and pick the colour that suits you.\",\"media_path\":\"media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-01.jpg\\nmedia/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-02.jpg\\nmedia/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-03.jpg\\nmedia/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-04.jpg\\nmedia/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-05.jpg\\nmedia/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-06.jpg\\nmedia/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-07.jpg\\nmedia/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-08.jpg\",\"media\":\"file missing\"}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 1
+   },
+   "output": "{\"validation_errors\":[\"evidence source_id scorecards_by_ad_and_scope was not in the retrieved evidence\"]}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 2
+   },
+   "output": "{\"ok\":true,\"warnings\":[]}"
+  }
+ ]
+}

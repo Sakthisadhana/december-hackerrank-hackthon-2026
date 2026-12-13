@@ -1,0 +1,211 @@
+{
+ "case_id": "case_261",
+ "model": "gemini-3.1-flash-lite",
+ "model_calls": [
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 8729,
+   "output": 23,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 4704,
+   "output": 23,
+   "cache_read": 4066,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 2719,
+   "output": 23,
+   "cache_read": 6092,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 2766,
+   "output": 23,
+   "cache_read": 6086,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 8895,
+   "output": 1043,
+   "cache_read": 0,
+   "cache_write": 0
+  }
+ ],
+ "validation_rounds": [
+  {
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "plan": {
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_05",
+    "scope": {
+     "scope_id": "scope_804"
+    },
+    "allocation_usd": 60
+   },
+   {
+    "ad_variant_id": "ad_05",
+    "scope": {
+     "scope_id": "scope_805"
+    },
+    "allocation_usd": 35
+   }
+  ],
+  "unallocated_budget_usd": 25,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_01",
+    "scope": {
+     "scope_id": "scope_804"
+    },
+    "spend_usd": 328.35,
+    "qualifying_outcomes": 75,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.38,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "kit_eligibility_rejection_rate",
+     "value": 9.46,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_05",
+    "scope": {
+     "scope_id": "scope_804"
+    },
+    "spend_usd": 328.35,
+    "qualifying_outcomes": 105,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.13,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "kit_eligibility_rejection_rate",
+     "value": 9.38,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_05",
+    "scope": {
+     "scope_id": "scope_805"
+    },
+    "spend_usd": 348.9,
+    "qualifying_outcomes": 60,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.81,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "kit_eligibility_rejection_rate",
+     "value": 9.73,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "delivery_1551",
+    "detail": "Performance data for ad_01 in scope_804."
+   },
+   {
+    "source_id": "delivery_1552",
+    "detail": "Performance data for ad_05 in scope_804."
+   },
+   {
+    "source_id": "delivery_1553",
+    "detail": "Performance data for ad_05 in scope_805."
+   },
+   {
+    "source_id": "scope_804",
+    "detail": "Scope eligibility and spend limit for NYC."
+   },
+   {
+    "source_id": "scope_805",
+    "detail": "Scope eligibility and spend limit for Chicago."
+   }
+  ],
+  "rationale": "Ad_05 consistently outperforms ad_01 in cost per confirmed eligible kit request while remaining well within the 12% rejection rate limit in both NYC and Chicago. I have allocated the full available budget for both scopes to ad_05, respecting the individual scope caps."
+ },
+ "calls": [
+  {
+   "tool": "read_brief",
+   "input": {
+    "campaign_id": "campaign_01"
+   },
+   "output": "[prefetched into first message]"
+  },
+  {
+   "tool": "get_case_evidence",
+   "input": {},
+   "output": "[prefetched into first message: 8346 chars]"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "3.13 < 4.38"
+   },
+   "output": "{\"error\":\"unsupported expression\"}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "3.13 < 4.38"
+   },
+   "output": "{\"error\":\"unsupported expression\"}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "3.13 < 4.38"
+   },
+   "output": "{\"error\":\"unsupported expression\"}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "3.13 - 4.38"
+   },
+   "output": "{\"result\":-1.25}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 1
+   },
+   "output": "{\"ok\":true,\"warnings\":[]}"
+  }
+ ]
+}

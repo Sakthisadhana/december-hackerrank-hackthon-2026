@@ -1,0 +1,138 @@
+{
+ "case_id": "case_102",
+ "model": "gemini-3.5-flash-lite",
+ "model_calls": [
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 9749,
+   "output": 25,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 3692,
+   "output": 876,
+   "cache_read": 6102,
+   "cache_write": 0
+  }
+ ],
+ "validation_rounds": [
+  {
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "plan": {
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_12",
+    "scope": {
+     "scope_id": "scope_361"
+    },
+    "allocation_usd": 56.01
+   },
+   {
+    "ad_variant_id": "ad_13",
+    "scope": {
+     "scope_id": "scope_361"
+    },
+    "allocation_usd": 73.99
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_12",
+    "scope": {
+     "scope_id": "scope_361"
+    },
+    "spend_usd": 73.99,
+    "qualifying_outcomes": 13,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.69,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "value": 7.84,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_13",
+    "scope": {
+     "scope_id": "scope_361"
+    },
+    "spend_usd": 73.99,
+    "qualifying_outcomes": 22,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.36,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "value": 7.38,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "delivery_863",
+    "detail": "Ad ad_13 in scope_361 spent $73.99 with 22 confirmed qualifying outcomes and a 7.38% 7-day uninstall rate."
+   },
+   {
+    "source_id": "delivery_864",
+    "detail": "Ad ad_12 in scope_361 spent $73.99 with 13 confirmed qualifying outcomes and a 7.84% 7-day uninstall rate."
+   },
+   {
+    "source_id": "ad-limit_78",
+    "detail": "Ad ad_12 has an effective max spend limit of $65.00 in scope_361."
+   }
+  ],
+  "rationale": "Both campaign ads in scope_361 (ad_12 and ad_13) are eligible, proven, and meet the 10% seven-day uninstall rate limit. Ad_13 has 22 confirmed outcomes (exceeding the 11 outcome threshold to fund an unproven option, though both are proven here) and can absorb the remaining scope cap and budget after respecting ad_12's $65 limit."
+ },
+ "calls": [
+  {
+   "tool": "read_brief",
+   "input": {
+    "campaign_id": "campaign_03"
+   },
+   "output": "[prefetched into first message]"
+  },
+  {
+   "tool": "get_case_evidence",
+   "input": {},
+   "output": "[prefetched into first message: 11526 chars]"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "73.99 + 56.01"
+   },
+   "output": "{\"result\":130.0}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 1
+   },
+   "output": "{\"ok\":true,\"warnings\":[]}"
+  }
+ ]
+}

@@ -1,0 +1,199 @@
+{
+ "case_id": "case_195",
+ "model": "gemini-3.5-flash-lite",
+ "model_calls": [
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 8738,
+   "output": 16,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 8772,
+   "output": 1563,
+   "cache_read": 0,
+   "cache_write": 0
+  }
+ ],
+ "validation_rounds": [
+  {
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "plan": {
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_127",
+    "scope": {
+     "scope_id": "scope_1390"
+    },
+    "allocation_usd": 60.0
+   }
+  ],
+  "unallocated_budget_usd": 100.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_127",
+    "scope": {
+     "scope_id": "scope_1390"
+    },
+    "spend_usd": 1593.44,
+    "qualifying_outcomes": 320,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.98,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "featured_bar_substitution_rate",
+     "value": 7.98,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_128",
+    "scope": {
+     "scope_id": "scope_1391"
+    },
+    "spend_usd": 1593.44,
+    "qualifying_outcomes": 208,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.66,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "featured_bar_substitution_rate",
+     "value": 7.62,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_129",
+    "scope": {
+     "scope_id": "scope_1390"
+    },
+    "spend_usd": 1593.44,
+    "qualifying_outcomes": 448,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.56,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "featured_bar_substitution_rate",
+     "value": 15.38,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": false
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": null,
+    "element": "video opening",
+    "proposed_change": "Test an isolated first-flavor shot to see if it improves qualified orders while keeping substitutions at or below 10%.",
+    "reference": "draft creative question: 'could an isolated first-flavor shot improve qualified orders?'",
+    "reason": "Exploring creative optimizations for flavor focus.",
+    "source_id": "case_195"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "current opening",
+     "isolated first-flavor shot"
+    ],
+    "varied": [
+     "opening scene"
+    ],
+    "held_fixed": [
+     "audience",
+     "offer",
+     "placement",
+     "copy",
+     "CTA"
+    ],
+    "decision_rule": "Switch if the edit lowers cost per retained order containing a Creme Bar and the featured bar substitution rate remains at or below 10% after settling."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "scope_1390",
+    "detail": "Scope in US Northeast eligible for ad_127 with max spend USD 160."
+   },
+   {
+    "source_id": "scope_1391",
+    "detail": "Scope in US Midwest eligible for ad_128 with max spend USD 160."
+   },
+   {
+    "source_id": "ad-limit_506",
+    "detail": "Effective ad limit for ad_127 in scope_1390 capping spend at USD 60.0."
+   },
+   {
+    "source_id": "ad-limit_507",
+    "detail": "Effective ad limit for ad_128 in scope_1391 capping spend at USD 90.0, but scope_1391 ad_128 fails the cost-per-outcome objective compared to passing alternatives or is limited by budget/eligibility."
+   },
+   {
+    "source_id": "delivery_2387",
+    "detail": "Ad_127 in scope_1390 achieved confirmed cost per outcome of $4.98 and substitution rate of 7.98% (meeting the <=10% limit)."
+   },
+   {
+    "source_id": "delivery_2388",
+    "detail": "Ad_128 in scope_1391 achieved confirmed cost per outcome of $7.66 and substitution rate of 7.62%."
+   },
+   {
+    "source_id": "delivery_2389",
+    "detail": "Ad_129 in scope_1390 failed the secondary limit with 15.38% substitution rate (>10%)."
+   }
+  ],
+  "rationale": "We allocate $60.00 to ad_127 in scope_1390 (fully utilizing its effective ad limit of $60.00), which meets the secondary limit of <=10% substitution rate with a confirmed 7.98% rate and cost per outcome of $4.98. Scope_1391's ad_128 is not funded because its cost per outcome ($7.66) is less efficient and the proposed test is awaiting approval so it does not affect today's spend. $100.00 remains unallocated."
+ },
+ "calls": [
+  {
+   "tool": "read_brief",
+   "input": {
+    "campaign_id": "campaign_27"
+   },
+   "output": "[prefetched into first message]"
+  },
+  {
+   "tool": "get_case_evidence",
+   "input": {},
+   "output": "[prefetched into first message: 7930 chars]"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "160"
+   },
+   "output": "{\"result\":160}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 1
+   },
+   "output": "{\"ok\":true,\"warnings\":[]}"
+  }
+ ]
+}

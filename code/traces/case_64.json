@@ -1,0 +1,168 @@
+{
+ "case_id": "case_64",
+ "model": "gemini-3.5-flash-lite",
+ "model_calls": [
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 8106,
+   "output": 23,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 8148,
+   "output": 22,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 3287,
+   "output": 22,
+   "cache_read": 6086,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 2490,
+   "output": 1022,
+   "cache_read": 8107,
+   "cache_write": 0
+  }
+ ],
+ "validation_rounds": [
+  {
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "plan": {
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_132",
+    "scope": {
+     "scope_id": "scope_1089"
+    },
+    "allocation_usd": 120
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_131",
+    "scope": {
+     "scope_id": "scope_1089"
+    },
+    "spend_usd": 294.12,
+    "qualifying_outcomes": 36,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 8.17,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_sandbox_publish_failure_rate",
+     "value": 7.84,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_132",
+    "scope": {
+     "scope_id": "scope_1089"
+    },
+    "spend_usd": 294.12,
+    "qualifying_outcomes": 36,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 8.17,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_sandbox_publish_failure_rate",
+     "value": 6.35,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_132",
+    "element": "creative copy and visual",
+    "proposed_change": "Keep ad_132 visible as it meets placement requirements with views-without-conversions creative and copy while achieving a superior secondary failure rate (6.35%) compared to ad_131 (7.84%).",
+    "reference": "media/linkedin/views-without-conversions-1132163459198338.jpg",
+    "reason": "ad_132 meets the placement approval criteria requiring views-without-conversions creative and copy, and outperforms ad_131 on the secondary failure rate.",
+    "source_id": "delivery_1972"
+   }
+  ],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "delivery_1972",
+    "detail": "ad_132 in scope_1089 achieved confirmed cost of $8.17 per outcome and a 6.35% publish failure rate."
+   },
+   {
+    "source_id": "delivery_1971",
+    "detail": "ad_131 in scope_1089 achieved confirmed cost of $8.17 per outcome and a 7.84% publish failure rate."
+   },
+   {
+    "source_id": "case_64",
+    "detail": "scope_1089 is eligible with max spend $120, while scope_1090 is ineligible."
+   }
+  ],
+  "rationale": "We fund ad_132 in eligible scope_1089 with the full $120 budget because it satisfies the placement review requirement for views-without-conversions creative and copy. Both ad_131 and ad_132 share the same cost per outcome ($8.17) and meet the 10% secondary limit, but ad_132 achieves a lower and safer publish failure rate of 6.35% compared to ad_131's 7.84%."
+ },
+ "calls": [
+  {
+   "tool": "read_brief",
+   "input": {
+    "campaign_id": "campaign_28"
+   },
+   "output": "[prefetched into first message]"
+  },
+  {
+   "tool": "get_case_evidence",
+   "input": {},
+   "output": "[prefetched into first message: 6659 chars]"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "294.12 / 36"
+   },
+   "output": "{\"result\":8.17}"
+  },
+  {
+   "tool": "inspect_creative",
+   "input": {
+    "ad_id": "ad_132"
+   },
+   "output": "{\"ad_id\":\"ad_132\",\"ad_source\":\"campaign\",\"brand\":\"LinkedIn\",\"cta\":\"Try the campaign exercise\",\"ad_copy\":\"3M+ views and no conversions? Smells a lot like bullspend. LinkedIn Ads\",\"media_path\":\"media/linkedin/views-without-conversions-1132163459198338.jpg\",\"media\":\"image shown\"}"
+  },
+  {
+   "tool": "inspect_creative",
+   "input": {
+    "ad_id": "ad_131"
+   },
+   "output": "{\"ad_id\":\"ad_131\",\"ad_source\":\"campaign\",\"brand\":\"LinkedIn\",\"cta\":\"Learn More\",\"ad_copy\":\"New to LinkedIn Campaign Manager? Use the sandbox exercise to take your first campaign from draft to published.\",\"media_path\":\"media/linkedin/designed-to-work-1117316390974202.jpg\",\"media\":\"image shown\"}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 1
+   },
+   "output": "{\"ok\":true,\"warnings\":[]}"
+  }
+ ]
+}

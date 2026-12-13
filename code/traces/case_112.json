@@ -1,0 +1,225 @@
+{
+ "case_id": "case_112",
+ "model": "gemini-3.5-flash-lite",
+ "model_calls": [
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 11813,
+   "output": 40,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 3888,
+   "output": 35,
+   "cache_read": 8147,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 2314,
+   "output": 1625,
+   "cache_read": 10178,
+   "cache_write": 0
+  }
+ ],
+ "validation_rounds": [
+  {
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "plan": {
+  "allocations_json": [],
+  "unallocated_budget_usd": 120,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_172",
+    "scope": {
+     "scope_id": "scope_204"
+    },
+    "spend_usd": 863.12,
+    "qualifying_outcomes": 224,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.85,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_order_delivery_failure_rate",
+     "value": 8.85,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_85",
+    "scope": {
+     "scope_id": "scope_204"
+    },
+    "spend_usd": 863.12,
+    "qualifying_outcomes": 112,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.71,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_order_delivery_failure_rate",
+     "value": 9.09,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_86",
+    "scope": {
+     "scope_id": "scope_205"
+    },
+    "spend_usd": 733.6,
+    "qualifying_outcomes": 264,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 2.78,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_order_delivery_failure_rate",
+     "value": 9.28,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_172",
+    "element": "opening caption line and CTA",
+    "proposed_change": "Retain the PIN-code delivery check opening caption (\"Check delivery for your PIN code before browsing the first-order offer.\") and 'Learn More' CTA when expanding to eligible new regions.",
+    "reference": "ad_172 ad_copy",
+    "reason": "Completed A/B test ab-test_112 demonstrates that adding the PIN-code delivery check opening line and changing the CTA to 'Learn More' halved the cost per first paid delivered eligible app order from $7.71 to $3.85 while keeping the delivery failure rate within the 10% limit.",
+    "source_id": "ab-test_112"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_112",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Added an opening line to the existing ad copy (\"Check delivery for your PIN code before browsing the first-order offer.\")",
+     "CTA changed from \"Shop Now\" to \"Learn More\""
+    ],
+    "held_fixed": [
+     "audience eligibility",
+     "platform and placement",
+     "delivery dates",
+     "media asset",
+     "offer",
+     "original body copy",
+     "total arm spend"
+    ],
+    "finding": "Arm 2 (ad_172) achieved 224 outcomes at $3.85 per outcome with an 8.85% delivery failure rate, whereas Arm 1 (ad_85) achieved 112 outcomes at $7.71 per outcome with a 9.09% delivery failure rate. Both met the 10% secondary limit."
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "ad_172 (PIN-code opening & Learn More)",
+     "ad_171 (PIN-code opening & Shop Now)"
+    ],
+    "varied": [
+     "Call to action ('Learn More' vs 'Shop Now')"
+    ],
+    "held_fixed": [
+     "Hyderabad audience",
+     "Google display placement",
+     "Media asset",
+     "Opening copy line"
+    ],
+    "decision_rule": "Test whether isolating the CTA change ('Learn More' vs 'Shop Now') maintains lower cost per outcome under the 10% delivery failure rate limit."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "ab-test_112",
+    "detail": "Completed A/B test comparing ad_85 (control) and ad_172 (treatment) in scope_204 showing cost per outcome improved from $7.71 to $3.85."
+   },
+   {
+    "source_id": "scope_204",
+    "detail": "Eligible scope in Hyderabad where ad_172 and ad_85 ran."
+   },
+   {
+    "source_id": "scope_205",
+    "detail": "Ineligible scope in Pune (eligible = 0), preventing allocation in today's plan."
+   },
+   {
+    "source_id": "delivery_640",
+    "detail": "Delivery record for ad_85 in scope_204."
+   },
+   {
+    "source_id": "delivery_641",
+    "detail": "Delivery record for ad_172 in scope_204."
+   },
+   {
+    "source_id": "delivery_642",
+    "detail": "Delivery record for ad_86 in scope_205."
+   }
+  ],
+  "rationale": "Today's request has a budget of $120, but the only eligible scope (scope_204 in Hyderabad) has no active rollouts recommended for fresh funding today or has zero eligible active spend capacity, and the alternative scope (scope_205 in Pune) is ineligible (eligible = 0). Therefore, $120 remains unallocated. Evidence from completed A/B test ab-test_112 confirms that creative edit ad_172 (adding a PIN-code check opening line and 'Learn More' CTA) successfully improved cost per first paid delivered eligible app order to $3.85 while maintaining an 8.85% delivery failure rate below the 10% limit."
+ },
+ "calls": [
+  {
+   "tool": "read_brief",
+   "input": {
+    "campaign_id": "campaign_19"
+   },
+   "output": "[prefetched into first message]"
+  },
+  {
+   "tool": "get_case_evidence",
+   "input": {},
+   "output": "[prefetched into first message: 18312 chars]"
+  },
+  {
+   "tool": "compare_rates",
+   "input": {
+    "n_b": 904,
+    "n_a": 605,
+    "success_b": 80,
+    "success_a": 55
+   },
+   "output": "{\"rate_a\":0.09090909090909091,\"rate_b\":0.08849557522123894,\"diff\":0.002413515687851975,\"ci95\":[-0.027040850144560934,0.03186788152026489],\"p_value\":0.8721020073722792,\"supports_difference\":false,\"note\":\"Small samples rarely support a winner; say so and propose a test instead of over-claiming.\"}"
+  },
+  {
+   "tool": "sql_query",
+   "input": {
+    "sql": "SELECT * FROM ab_tests WHERE comparison_id = 'ab-test_112';"
+   },
+   "output": "{\"columns\":[\"comparison_id\",\"arm_id\",\"delivery_id\",\"assignment_method\",\"changed_element\",\"held_fixed\",\"reported_on\"],\"rows\":[[\"ab-test_112\",\"arm_01\",\"delivery_640\",\"Arm A drew its control group at random from “New Flipkart app shoppers checking PIN-code delivery”. Flipkart ran this ad in Hyderabad on 2026-07-25.\",\"This is the Flipkart control in Hyderabad. The caption opens with “New to Flipkart? Check the first-order offer in the app and shop styles that can be delivered to your…” The button reads “Shop Now”. Arm B contains the change. Added an opening line to the existing ad copy. The CTA changed from “Shop Now” to “Learn More”.\",\"Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, and total arm spend. The Flipkart control ran on Google display in Hyderabad on 2026-07-25.\",\"2026-08-03\"],[\"ab-test_112\",\"arm_02\",\"delivery_641\",\"Arm B received a randomized share of “New Flipkart app shoppers checking PIN-code delivery”. Flipkart ran this ad in Hyderabad on 2026-07-25.\",\"This is the Flipkart treatment in Hyderabad. The caption opens with “Check delivery for your PIN code before browsing the first-order offer.” The button reads “Learn More”. Added an opening line to the existing ad copy. The CTA changed from “Shop Now” to “Learn More”.\",\"Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, and total arm spend. The Flipkart treatment ran on Google display in Hyderabad on 2026-07-25.\",\"2026-08-03\"]],\"truncated\":false}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 1
+   },
+   "output": "{\"ok\":true,\"warnings\":[]}"
+  }
+ ]
+}

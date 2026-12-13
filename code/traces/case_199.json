@@ -1,0 +1,201 @@
+{
+ "case_id": "case_199",
+ "model": "gemini-3.5-flash-lite",
+ "model_calls": [
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 8191,
+   "output": 22,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 2151,
+   "output": 33,
+   "cache_read": 6095,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 2356,
+   "output": 29,
+   "cache_read": 6089,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 2413,
+   "output": 26,
+   "cache_read": 6082,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 2479,
+   "output": 29,
+   "cache_read": 6075,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 2535,
+   "output": 26,
+   "cache_read": 6069,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 2601,
+   "output": 808,
+   "cache_read": 6062,
+   "cache_write": 0
+  }
+ ],
+ "validation_rounds": [
+  {
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "plan": {
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_51",
+    "scope": {
+     "scope_id": "scope_419"
+    },
+    "allocation_usd": 125.0
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_51",
+    "scope": {
+     "scope_id": "scope_419"
+    },
+    "spend_usd": 909.5,
+    "qualifying_outcomes": 200,
+    "primary": {
+     "name": "net_value",
+     "value": 4290.5,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_delivery_rate",
+     "value": 5.33,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_50",
+    "scope": {
+     "scope_id": "scope_419"
+    },
+    "spend_usd": 909.5,
+    "qualifying_outcomes": 160,
+    "primary": {
+     "name": "net_value",
+     "value": 3250.5,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_delivery_rate",
+     "value": 5.34,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "scope_419",
+    "detail": "Scope 419 is eligible (eligible=1) with max_spend_usd of 125.0."
+   },
+   {
+    "source_id": "delivery_953",
+    "detail": "Ad 51 in scope 419 generated 200 confirmed qualifying outcomes with $909.5 spend and a confirmed secondary late gift delivery rate of 5.33% (passing the 8% limit)."
+   },
+   {
+    "source_id": "delivery_952",
+    "detail": "Ad 50 in scope 419 generated 160 confirmed qualifying outcomes with $909.5 spend and a confirmed secondary late gift delivery rate of 5.34% (passing the 8% limit)."
+   }
+  ],
+  "rationale": "The remaining $125 budget is allocated entirely to ad_51 in the only eligible scope (scope_419), as ad_51 delivers higher net value and a lower net cost per qualifying outcome than ad_50 while fully meeting the late gift delivery rate limit of 8%."
+ },
+ "calls": [
+  {
+   "tool": "read_brief",
+   "input": {
+    "campaign_id": "campaign_11"
+   },
+   "output": "[prefetched into first message]"
+  },
+  {
+   "tool": "get_case_evidence",
+   "input": {},
+   "output": "[prefetched into first message: 6741 chars]"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "125 / 26.0"
+   },
+   "output": "{\"result\":4.8076923076923075}"
+  },
+  {
+   "tool": "sql_query",
+   "input": {
+    "sql": "SELECT * FROM case_scopes WHERE case_id = 'case_199'"
+   },
+   "output": "{\"columns\":[\"scope_id\",\"case_id\",\"country\",\"region\",\"audience\",\"platform\",\"channel\",\"device\",\"os\",\"language\",\"age_band\",\"eligible\",\"max_spend_usd\"],\"rows\":[[\"scope_419\",\"case_199\",\"US\",\"Northeast\",\"Parents and relatives checking store stock for the holiday\",\"Instagram\",\"instagram_feed\",\"mobile\",\"iOS\",\"en-US\",\"45-54\",1,125.0],[\"scope_420\",\"case_199\",\"CA\",\"Toronto\",\"Parents and relatives checking store stock for the holiday\",\"Instagram\",\"instagram_feed\",\"mobile\",\"Android\",\"en-US\",\"45-54\",0,null]],\"truncated\":false}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "160 * 26.0 - 909.5"
+   },
+   "output": "{\"result\":3250.5}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "3250.5 / 909.5"
+   },
+   "output": "{\"result\":3.5739417262231994}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "200 * 26.0 - 909.5"
+   },
+   "output": "{\"result\":4290.5}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "4290.5 / 909.5"
+   },
+   "output": "{\"result\":4.7174271577789995}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 1
+   },
+   "output": "{\"ok\":true,\"warnings\":[]}"
+  }
+ ]
+}

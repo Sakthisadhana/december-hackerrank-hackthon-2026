@@ -1,0 +1,145 @@
+{
+ "case_id": "case_152",
+ "model": "gemini-3.5-flash-lite",
+ "model_calls": [
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 9440,
+   "output": 24,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 3396,
+   "output": 20,
+   "cache_read": 6101,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 3456,
+   "output": 880,
+   "cache_read": 6095,
+   "cache_write": 0
+  }
+ ],
+ "validation_rounds": [
+  {
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "plan": {
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_33",
+    "scope": {
+     "scope_id": "scope_1139"
+    },
+    "allocation_usd": 150.0
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_33",
+    "scope": {
+     "scope_id": "scope_1139"
+    },
+    "spend_usd": 328.55,
+    "qualifying_outcomes": 100,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.29,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_case_return_rate",
+     "value": 6.06,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_34",
+    "scope": {
+     "scope_id": "scope_1139"
+    },
+    "spend_usd": 328.55,
+    "qualifying_outcomes": 80,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.11,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_case_return_rate",
+     "value": 6.82,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "delivery_2043",
+    "detail": "Reference extract delivery_2043 in scope_1138 is a past campaign report with unavailable outcome metrics and no return rate data, meaning it does not provide a valid benchmark for this client."
+   },
+   {
+    "source_id": "delivery_2040",
+    "detail": "Ad ad_33 in eligible scope scope_1139 achieved a confirmed cost per outcome of $3.29 and a return rate of 6.06%, meeting the 10% secondary limit."
+   },
+   {
+    "source_id": "delivery_2041",
+    "detail": "Ad ad_34 in eligible scope scope_1139 achieved a confirmed cost per outcome of $4.11 and a return rate of 6.82%, meeting the 10% secondary limit."
+   }
+  ],
+  "rationale": "Past delivery_2043 (scope_1138) lacks outcome and return data, so it does not serve as a usable benchmark. For retained eligible case orders in eligible scope_1139, ad_33 outperforms ad_34 with a lower cost per outcome ($3.29 vs $4.11) while securely meeting the <=10% return rate limit at 6.06%. The full $150 budget is allocated to ad_33 in scope_1139."
+ },
+ "calls": [
+  {
+   "tool": "read_brief",
+   "input": {
+    "campaign_id": "campaign_07"
+   },
+   "output": "[prefetched into first message]"
+  },
+  {
+   "tool": "get_case_evidence",
+   "input": {},
+   "output": "[prefetched into first message: 9668 chars]"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "328.55 / 100"
+   },
+   "output": "{\"result\":3.2855000000000003}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "10 / 165"
+   },
+   "output": "{\"result\":0.06060606060606061}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 1
+   },
+   "output": "{\"ok\":true,\"warnings\":[]}"
+  }
+ ]
+}

@@ -1,0 +1,153 @@
+{
+ "case_id": "case_211",
+ "model": "gemini-3.5-flash-lite",
+ "model_calls": [
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 9431,
+   "output": 22,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 3973,
+   "output": 16,
+   "cache_read": 5516,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 2078,
+   "output": 911,
+   "cache_read": 7445,
+   "cache_write": 0
+  }
+ ],
+ "validation_rounds": [
+  {
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "plan": {
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_51",
+    "scope": {
+     "scope_id": "scope_770"
+    },
+    "allocation_usd": 125.0
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_51",
+    "scope": {
+     "scope_id": "scope_770"
+    },
+    "spend_usd": 1570.38,
+    "qualifying_outcomes": 364,
+    "primary": {
+     "name": "net_value",
+     "value": 7769.34,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_delivery_rate",
+     "value": 4.55,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_50",
+    "scope": {
+     "scope_id": "scope_770"
+    },
+    "spend_usd": 1570.38,
+    "qualifying_outcomes": 182,
+    "primary": {
+     "name": "net_value",
+     "value": 3163.62,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_delivery_rate",
+     "value": 6.02,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "scope_770",
+    "detail": "Eligible scope with max_spend_usd of 125.0 USD (desktop, Northeast, Facebook feed)."
+   },
+   {
+    "source_id": "scope_769",
+    "detail": "Eligible scope with max_spend_usd of 0.0 USD (mobile, Northeast)."
+   },
+   {
+    "source_id": "scope_771",
+    "detail": "Ineligible scope (eligible = 0)."
+   },
+   {
+    "source_id": "delivery_1493",
+    "detail": "Ad ad_51 in scope_770 achieved 364 qualifying outcomes with a cost of $4.31 per outcome and 4.55% late gift delivery rate."
+   },
+   {
+    "source_id": "delivery_1492",
+    "detail": "Ad ad_50 in scope_770 achieved 182 qualifying outcomes with a cost of $8.63 per outcome and 6.02% late gift delivery rate."
+   }
+  ],
+  "rationale": "The entire $125 budget is allocated to ad_51 in scope_770 (Northeast desktop), which is the only eligible scope with available spend capacity (max_spend_usd 125). Ad_51 delivers the highest net value and lowest cost per outcome ($4.31) among eligible options while comfortably meeting the secondary limit of <=8% late gift delivery rate (4.55%)."
+ },
+ "calls": [
+  {
+   "tool": "read_brief",
+   "input": {
+    "campaign_id": "campaign_11"
+   },
+   "output": "[prefetched into first message]"
+  },
+  {
+   "tool": "get_case_evidence",
+   "input": {},
+   "output": "[prefetched into first message: 10103 chars]"
+  },
+  {
+   "tool": "sql_query",
+   "input": {
+    "sql": "SELECT * FROM sqlite_master;"
+   },
+   "output": "{\"columns\":[\"type\",\"name\",\"tbl_name\",\"rootpage\",\"sql\"],\"rows\":[],\"truncated\":false}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "125"
+   },
+   "output": "{\"result\":125}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 1
+   },
+   "output": "{\"ok\":true,\"warnings\":[]}"
+  }
+ ]
+}

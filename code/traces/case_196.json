@@ -1,0 +1,159 @@
+{
+ "case_id": "case_196",
+ "model": "gemini-3.5-flash-lite",
+ "model_calls": [
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 8781,
+   "output": 22,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 23834,
+   "output": 1177,
+   "cache_read": 0,
+   "cache_write": 0
+  }
+ ],
+ "validation_rounds": [
+  {
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "plan": {
+  "allocations_json": [],
+  "unallocated_budget_usd": 160.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_81",
+    "scope": {
+     "scope_id": "scope_198"
+    },
+    "spend_usd": 673.5,
+    "qualifying_outcomes": 78,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 8.63,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "substitution_rate",
+     "value": 8.85,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_170",
+    "scope": {
+     "scope_id": "scope_198"
+    },
+    "spend_usd": 673.5,
+    "qualifying_outcomes": 132,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.1,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "substitution_rate",
+     "value": 9.09,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_170",
+    "element": "caption opening line",
+    "proposed_change": "Apply the successful treatment caption opening line ('Check grocery delivery for your ZIP code before building a basket.') across eligible flights.",
+    "reference": "ad_170 ad_copy",
+    "reason": "Arm B (ad_170) achieved a significantly lower cost per fulfilled first grocery order ($5.10 vs $8.63 for control ad_81) while comfortably meeting the substitution rate limit (9.09% <= 10%).",
+    "source_id": "ab-test_196"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_196",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Added an opening line to the existing ad copy ('Check grocery delivery for your ZIP code before building a basket.')"
+    ],
+    "held_fixed": [
+     "audience eligibility",
+     "platform and placement",
+     "delivery dates",
+     "media asset",
+     "offer",
+     "original body copy",
+     "CTA label",
+     "total arm spend"
+    ],
+    "finding": "Arm B (ad_170, treatment) significantly outperformed Arm A (ad_81, control) in Atlanta, reducing cost per fulfilled first grocery order from $8.63 to $5.10 (78 vs 132 outcomes) while maintaining a substitution rate of 9.09%, which meets the <=10% limit."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "ab-test_196",
+    "detail": "A/B test in Atlanta comparing control ad_81 (arm_01) and treatment ad_170 (arm_02)."
+   },
+   {
+    "source_id": "delivery_631",
+    "detail": "Delivery metrics and spend for control ad_81 in Atlanta scope_198."
+   },
+   {
+    "source_id": "delivery_632",
+    "detail": "Delivery metrics and spend for treatment ad_170 in Atlanta scope_198."
+   },
+   {
+    "source_id": "scope_198",
+    "detail": "Atlanta scope eligibility and max spend."
+   }
+  ],
+  "rationale": "The completed A/B test (ab-test_196) in Atlanta clearly demonstrates that the proposed creative edit in ad_170 (Arm B) improves performance, lowering the cost per fulfilled first grocery order from $8.63 to $5.10 while keeping the substitution rate at 9.09%, well within the 10% limit. Therefore, the team can successfully apply the creative edit before the next flight. No rollout allocations are made from this specific request's review budget since the question asks whether to apply the edit."
+ },
+ "calls": [
+  {
+   "tool": "read_brief",
+   "input": {
+    "campaign_id": "campaign_18"
+   },
+   "output": "[prefetched into first message]"
+  },
+  {
+   "tool": "get_case_evidence",
+   "input": {},
+   "output": "[prefetched into first message: 9089 chars]"
+  },
+  {
+   "tool": "sql_query",
+   "input": {
+    "sql": "SELECT * FROM ab_tests;"
+   },
+   "output": "{\"columns\":[\"comparison_id\",\"arm_id\",\"delivery_id\",\"assignment_method\",\"changed_element\",\"held_fixed\",\"reported_on\"],\"rows\":[[\"ab-test_01\",\"arm_01\",\"delivery_01\",\"Arm A drew its control group at random from “new eligible iPhone customers”. Starbucks ran this ad in Boston on 2026-05-26.\",\"This is the Starbucks control in Boston. The caption opens with “On a tight break? Order in the Starbucks app and choose a pickup time at a participating store.” The button reads “Install Now”. Arm B contains the change. The attachment changed from video to text only.\",\"Both arms shared copy, CTA label, offer, audience, placement, delivery dates, and total arm spend. The Starbucks control ran on Facebook feed in Boston on 2026-05-26.\",\"2026-06-03\"],[\"ab-test_01\",\"arm_02\",\"delivery_02\",\"Arm B received a randomized share of “new eligible iPhone customers”. Starbucks ran this ad in Boston on 2026-05-26.\",\"This is the Starbucks treatment in Boston. The caption opens with “On a tight break? Order in the Starbucks app and choose a pickup time at a participating store.” The button reads “Install Now”. The attachment changed from video to text only.\",\"Both arms shared copy, CTA label, offer, audience, placement, delivery dates, and total arm spend. The Starbucks treatment ran on Facebook feed in Boston on 2026-05-26.\",\"2026-06-03\"],[\"ab-test_539\",\"arm_01\",\"delivery_523\",\"IKEA ran this ad in New York City on 2025-12-06. Arm A drew its control group at random from “Dresser owners looking up anchoring instructions”.\",\"This is the IKEA control in New York City. The caption opens with “Own an eligible IKEA dresser and need a replacement wall anchor? Check your model and request the free…” The button reads “Learn More”. Arm B contains the change. Added an opening line to the existing ad copy.\",\"Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend. The IKEA control ran on Instagram feed in New York City on 2025-12-06.\",\"2025-12-15\"],[\"ab-test_539\",\"arm_02\",\"delivery_524\",\"IKEA ran this ad in New York City on 2025-12-06. Arm B received a randomized share of “Dresser owners looking up anchoring instructions”.\",\"This is the IKEA treatment in New York City. The caption opens with “Check your dresser model before requesting the free anchoring kit.” The button reads “Learn More”. Added an opening line to the existing ad copy.\",\"Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend. The IKEA treatment ran on Instagram feed in New York City on 2025-12-06.\",\"2025-12-15\"],[\"ab-test_393\",\"arm_01\",\"delivery_526\",\"Arm A drew its control group at random from “Dresser owners looking up anchoring instructions”. IKEA ran this ad in New York City on 2025-12-06.\",\"This is the IKEA control in New York City. The caption opens with “Own an eligible IKEA dresser and need a replacement wall anchor? Check your model and request the free…” The button reads “Learn More”. Arm B contains the change. Added an opening line to the existing ad copy. The CTA changed from “Learn More” to “See Details”.\",\"Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, and total arm spend. The IKEA control ran on Instagram feed in New York City on 2025-12-06.\",\"2025-12-15\"],[\"ab-test_393\",\"arm_02\",\"delivery_527\",\"Arm B received a randomized share of “Dresser owners looking up anchoring instructions”. IKEA ran this ad in New York City on 2025-12-06.\",\"This is the IKEA treatment in New York City. The caption opens with “Check your dresser model before requesting the free anchoring kit.” The button reads “See Details”. Added an opening line to the existing ad copy. The CTA changed from “Learn More” to “See Details”.\",\"Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, and total arm spend"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 1
+   },
+   "output": "{\"ok\":true,\"warnings\":[]}"
+  }
+ ]
+}

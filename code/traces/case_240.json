@@ -1,0 +1,155 @@
+{
+ "case_id": "case_240",
+ "model": "gemini-3.1-flash-lite",
+ "model_calls": [
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 4851,
+   "output": 22,
+   "cache_read": 4071,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 4910,
+   "output": 22,
+   "cache_read": 4067,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 2937,
+   "output": 22,
+   "cache_read": 6094,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 6589,
+   "output": 727,
+   "cache_read": 8139,
+   "cache_write": 0
+  }
+ ],
+ "validation_rounds": [
+  {
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "plan": {
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_135",
+    "scope": {
+     "scope_id": "scope_1184"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_135",
+    "scope": {
+     "scope_id": "scope_1184"
+    },
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.6,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_exercise_test_failure_rate",
+     "value": 10.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_136",
+    "scope": {
+     "scope_id": "scope_1184"
+    },
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.09,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_exercise_test_failure_rate",
+     "value": 9.8,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "delivery_2103",
+    "detail": "Ad 135 in scope 1184 had a cost per outcome of $5.60 and a failure rate of 10%."
+   },
+   {
+    "source_id": "delivery_2104",
+    "detail": "Ad 136 in scope 1184 had a cost per outcome of $7.09 and a failure rate of 9.8%."
+   },
+   {
+    "source_id": "scope_1184",
+    "detail": "Scope 1184 is the only eligible scope for this campaign."
+   }
+  ],
+  "rationale": "Ad 135 is the most cost-effective option in the only eligible scope (scope 1184) while remaining within the secondary metric limit of 12%. Ad 136 is also eligible and passes the limit but has a higher cost per outcome. Therefore, the entire budget is allocated to ad 135."
+ },
+ "calls": [
+  {
+   "tool": "read_brief",
+   "input": {
+    "campaign_id": "campaign_29"
+   },
+   "output": "[prefetched into first message]"
+  },
+  {
+   "tool": "get_case_evidence",
+   "input": {},
+   "output": "[prefetched into first message: 9095 chars]"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "425.6 / 76"
+   },
+   "output": "{\"result\":5.6000000000000005}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "425.6 / 60"
+   },
+   "output": "{\"result\":7.093333333333334}"
+  },
+  {
+   "tool": "inspect_creative",
+   "input": {
+    "ad_id": "ad_135"
+   },
+   "output": "{\"ad_id\":\"ad_135\",\"ad_source\":\"campaign\",\"brand\":\"Cursor\",\"cta\":\"Open the starter exercise\",\"ad_copy\":\"Run one prompt across multiple models. Pick the best output, then ship. Review your agent’s work, faster. Review demos, not diffs.\",\"media_path\":\"media/cursor/review-agent-work-faster-1594766782215046.mp4\",\"duration_s\":27.9,\"media\":\"video frames shown at seconds [0, 1, 3, 5, 8]\"}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 1
+   },
+   "output": "{\"ok\":true,\"warnings\":[]}"
+  }
+ ]
+}

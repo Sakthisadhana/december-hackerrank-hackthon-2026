@@ -1,0 +1,159 @@
+{
+ "case_id": "case_274",
+ "model": "gemini-3.1-flash-lite",
+ "model_calls": [
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 4836,
+   "output": 25,
+   "cache_read": 4071,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 2864,
+   "output": 25,
+   "cache_read": 6100,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 2927,
+   "output": 25,
+   "cache_read": 6094,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 2991,
+   "output": 743,
+   "cache_read": 6087,
+   "cache_write": 0
+  }
+ ],
+ "validation_rounds": [
+  {
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "plan": {
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_01",
+    "scope": {
+     "scope_id": "scope_1202"
+    },
+    "allocation_usd": 120
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_01",
+    "scope": {
+     "scope_id": "scope_1202"
+    },
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.3,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "kit_eligibility_rejection_rate",
+     "value": 9.09,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_05",
+    "scope": {
+     "scope_id": "scope_1202"
+    },
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 8.4,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "kit_eligibility_rejection_rate",
+     "value": 9.23,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "delivery_2129",
+    "detail": "Performance data for ad_01 in scope_1202."
+   },
+   {
+    "source_id": "delivery_2130",
+    "detail": "Performance data for ad_05 in scope_1202."
+   },
+   {
+    "source_id": "secondary-report_2176",
+    "detail": "Secondary metric for ad_01 in scope_1202."
+   },
+   {
+    "source_id": "secondary-report_2177",
+    "detail": "Secondary metric for ad_05 in scope_1202."
+   }
+  ],
+  "rationale": "Ad_01 in scope_1202 is the most cost-effective option ($6.30 per outcome) that meets the secondary limit of 12% (actual 9.09%). Ad_05 is less efficient at $8.40 per outcome. Delivery_2132 does not provide a usable benchmark as it lacks confirmed outcomes and secondary metrics."
+ },
+ "calls": [
+  {
+   "tool": "read_brief",
+   "input": {
+    "campaign_id": "campaign_01"
+   },
+   "output": "[prefetched into first message]"
+  },
+  {
+   "tool": "get_case_evidence",
+   "input": {},
+   "output": "[prefetched into first message: 8857 chars]"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "20 / 220 * 100"
+   },
+   "output": "{\"result\":9.090909090909092}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "30 / 325 * 100"
+   },
+   "output": "{\"result\":9.230769230769232}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "60 / 635 * 100"
+   },
+   "output": "{\"result\":9.448818897637794}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 1
+   },
+   "output": "{\"ok\":true,\"warnings\":[]}"
+  }
+ ]
+}

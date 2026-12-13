@@ -1,0 +1,134 @@
+{
+ "case_id": "case_329",
+ "model": "gemini-3.1-flash-lite",
+ "model_calls": [
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 4210,
+   "output": 47,
+   "cache_read": 4069,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 2285,
+   "output": 732,
+   "cache_read": 6091,
+   "cache_write": 0
+  }
+ ],
+ "validation_rounds": [
+  {
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "plan": {
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_72",
+    "scope": {
+     "scope_id": "scope_493"
+    },
+    "allocation_usd": 150
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_72",
+    "scope": {
+     "scope_id": "scope_493"
+    },
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 2.8,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "invalid_campaign_code_rate",
+     "value": 8.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_71",
+    "scope": {
+     "scope_id": "scope_494"
+    },
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.0,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "invalid_campaign_code_rate",
+     "value": 6.67,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "delivery_1066",
+    "detail": "Ad 72 in Parbhani (scope 493) has a cost per outcome of $2.80."
+   },
+   {
+    "source_id": "delivery_1067",
+    "detail": "Ad 71 in Nashik (scope 494) has a cost per outcome of $4.00."
+   },
+   {
+    "source_id": "secondary-report_1135",
+    "detail": "Ad 72 in Parbhani meets the 10% secondary limit with an 8% invalid campaign code rate."
+   }
+  ],
+  "rationale": "Ad 72 in Parbhani (scope 493) is the most cost-effective eligible option at $2.80 per verified purchase, compared to $4.00 for Ad 71 in Nashik (scope 494). Both meet the secondary limit of 10% invalid campaign code rate. The $150 budget is allocated to the Parbhani scope to maximize outcomes."
+ },
+ "calls": [
+  {
+   "tool": "read_brief",
+   "input": {
+    "campaign_id": "campaign_16"
+   },
+   "output": "[prefetched into first message]"
+  },
+  {
+   "tool": "get_case_evidence",
+   "input": {},
+   "output": "[prefetched into first message: 6995 chars]"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "335.76 / 120"
+   },
+   "output": "{\"result\":2.798}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "335.76 / 84"
+   },
+   "output": "{\"result\":3.997142857142857}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 1
+   },
+   "output": "{\"ok\":true,\"warnings\":[]}"
+  }
+ ]
+}

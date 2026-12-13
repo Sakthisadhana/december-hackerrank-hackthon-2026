@@ -1,0 +1,174 @@
+{
+ "case_id": "case_325",
+ "model": "gemini-3.1-flash-lite",
+ "model_calls": [
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 4600,
+   "output": 18,
+   "cache_read": 4070,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 4656,
+   "output": 19,
+   "cache_read": 4066,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 2684,
+   "output": 19,
+   "cache_read": 6092,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 2743,
+   "output": 900,
+   "cache_read": 6086,
+   "cache_write": 0
+  }
+ ],
+ "validation_rounds": [
+  {
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "plan": {
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_46",
+    "scope": {
+     "scope_id": "scope_1238"
+    },
+    "allocation_usd": 120
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_46",
+    "scope": {
+     "scope_id": "scope_1238"
+    },
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.86,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "value": 4.08,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_47",
+    "scope": {
+     "scope_id": "scope_1238"
+    },
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.07,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "value": 6.12,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "ad_46",
+     "ad_47"
+    ],
+    "varied": [
+     "CTA",
+     "copy"
+    ],
+    "held_fixed": [
+     "scope_1238",
+     "audience",
+     "placement"
+    ],
+    "decision_rule": "Test ad_46 vs ad_47 in scope_1238 to confirm if ad_46's lower cost per download holds, as ad_46 is currently outperforming ad_47."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "delivery_2177",
+    "detail": "ad_46 performance in scope_1238: 60 outcomes, $4.86 cost per outcome, 4.08% failed delivery rate."
+   },
+   {
+    "source_id": "delivery_2178",
+    "detail": "ad_47 performance in scope_1238: 48 outcomes, $6.07 cost per outcome, 6.12% failed delivery rate."
+   },
+   {
+    "source_id": "scope_1238",
+    "detail": "Eligible scope for investment."
+   }
+  ],
+  "rationale": "Ad_46 is the most cost-effective option in the only eligible scope (scope_1238) with a confirmed cost per outcome of $4.86 and a failed delivery rate of 4.08%, well within the 8% limit. Ad_47 is also eligible but less efficient ($6.07 cost per outcome). The entire $120 budget is allocated to ad_46 in scope_1238."
+ },
+ "calls": [
+  {
+   "tool": "read_brief",
+   "input": {
+    "campaign_id": "campaign_10"
+   },
+   "output": "[prefetched into first message]"
+  },
+  {
+   "tool": "get_case_evidence",
+   "input": {},
+   "output": "[prefetched into first message: 8419 chars]"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "4 / 98"
+   },
+   "output": "{\"result\":0.04081632653061224}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "9 / 147"
+   },
+   "output": "{\"result\":0.061224489795918366}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "7 / 127"
+   },
+   "output": "{\"result\":0.05511811023622047}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 1
+   },
+   "output": "{\"ok\":true,\"warnings\":[]}"
+  }
+ ]
+}

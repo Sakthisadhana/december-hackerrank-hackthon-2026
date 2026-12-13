@@ -1,0 +1,172 @@
+{
+ "case_id": "case_249",
+ "model": "gemini-3.1-flash-lite",
+ "model_calls": [
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 8873,
+   "output": 22,
+   "cache_read": 4078,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 6390,
+   "output": 1067,
+   "cache_read": 12238,
+   "cache_write": 0
+  }
+ ],
+ "validation_rounds": [
+  {
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "plan": {
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_193",
+    "scope": {
+     "scope_id": "scope_792"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_192",
+    "scope": {
+     "scope_id": "scope_792"
+    },
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 21.19,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "value": 5.13,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_193",
+    "scope": {
+     "scope_id": "scope_792"
+    },
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 15.62,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "value": 6.54,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_193",
+    "element": "CTA",
+    "proposed_change": "Keep 'Install Now' as it outperformed 'Learn More' in the pilot.",
+    "reference": "ad_catalog"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_249",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "CTA (Learn More vs Install Now)"
+    ],
+    "held_fixed": [
+     "Audience",
+     "Placement",
+     "Offer",
+     "Destination"
+    ],
+    "finding": "ad_193 (Install Now) achieved a lower cost per outcome ($15.62) compared to ad_192 (Learn More, $21.19), while both remained well within the 10% uninstall rate limit."
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "Current (Order ahead in the app)",
+     "New (Pick the time that works for you)"
+    ],
+    "varied": [
+     "Opening scene"
+    ],
+    "held_fixed": [
+     "Audience",
+     "Placement",
+     "Offer",
+     "Destination",
+     "CTA"
+    ],
+    "decision_rule": "Switch if the edit lowers cost per fulfilled first order and seven-day uninstalls stay at or below 10%."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "ab-test_249",
+    "detail": "Completed A/B test comparing ad_192 and ad_193."
+   },
+   {
+    "source_id": "delivery_1532",
+    "detail": "Performance data for ad_193."
+   },
+   {
+    "source_id": "delivery_1531",
+    "detail": "Performance data for ad_192."
+   }
+  ],
+  "rationale": "Ad_193 (Install Now) outperformed ad_192 (Learn More) in the Seattle pickup placement, delivering a lower cost per outcome ($15.62 vs $21.19) while maintaining a safe uninstall rate. The full budget is allocated to ad_193. A follow-up test is proposed to optimize the video opening."
+ },
+ "calls": [
+  {
+   "tool": "read_brief",
+   "input": {
+    "campaign_id": "campaign_03"
+   },
+   "output": "[prefetched into first message]"
+  },
+  {
+   "tool": "get_case_evidence",
+   "input": {},
+   "output": "[prefetched into first message: 21135 chars]"
+  },
+  {
+   "tool": "inspect_creative",
+   "input": {
+    "ad_id": "ad_192"
+   },
+   "output": "{\"ad_id\":\"ad_192\",\"ad_source\":\"campaign\",\"brand\":\"Starbucks\",\"cta\":\"Learn More\",\"ad_copy\":\"Order in the Starbucks app and choose a pickup time at a participating store.\",\"media_path\":\"media/starbucks/scheduled-pickup-1094349916323568.mp4\",\"duration_s\":10.0,\"media\":\"video frames shown at seconds [0, 1, 3, 5, 8]\"}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 1
+   },
+   "output": "{\"ok\":true,\"warnings\":[]}"
+  }
+ ]
+}

@@ -1,0 +1,159 @@
+{
+ "case_id": "case_111",
+ "model": "gemini-3.5-flash-lite",
+ "model_calls": [
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 4214,
+   "output": 32,
+   "cache_read": 4068,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 2391,
+   "output": 20,
+   "cache_read": 6096,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 2437,
+   "output": 20,
+   "cache_read": 6089,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 2482,
+   "output": 837,
+   "cache_read": 6082,
+   "cache_write": 0
+  }
+ ],
+ "validation_rounds": [
+  {
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "plan": {
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_140",
+    "scope": {
+     "scope_id": "scope_370"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_140",
+    "scope": {
+     "scope_id": "scope_370"
+    },
+    "spend_usd": 440.05,
+    "qualifying_outcomes": 80,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.5,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "workflow_verification_failure_rate",
+     "value": 10.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_139",
+    "scope": {
+     "scope_id": "scope_370"
+    },
+    "spend_usd": 440.05,
+    "qualifying_outcomes": 105,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.19,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "workflow_verification_failure_rate",
+     "value": 13.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": false
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "scope_370",
+    "detail": "Eligible scope in US Northeast with max_spend_usd of 130.0."
+   },
+   {
+    "source_id": "delivery_877",
+    "detail": "Ad 139 delivery in scope_370 resulted in a secondary failure rate of 13.0% (39/300), which fails the secondary limit of <=12%."
+   },
+   {
+    "source_id": "delivery_878",
+    "detail": "Ad 140 delivery in scope_370 resulted in a secondary failure rate of 10.0% (42/420), which passes the secondary limit of <=12% with a cost per outcome of $5.50."
+   }
+  ],
+  "rationale": "In eligible scope_370, ad_139 fails the secondary limit with a workflow verification failure rate of 13.0% (exceeding the 12% cap), making ad_140 the only eligible and passing ad. Therefore, the entire $130 budget is allocated to ad_140, achieving a confirmed cost per outcome of $5.50 while fully respecting the 12% failure rate limit."
+ },
+ "calls": [
+  {
+   "tool": "read_brief",
+   "input": {
+    "campaign_id": "campaign_30"
+   },
+   "output": "[prefetched into first message]"
+  },
+  {
+   "tool": "get_case_evidence",
+   "input": {},
+   "output": "[prefetched into first message: 7184 chars]"
+  },
+  {
+   "tool": "sql_query",
+   "input": {
+    "sql": "SELECT * FROM case_scopes WHERE case_id='case_111'"
+   },
+   "output": "{\"columns\":[\"scope_id\",\"case_id\",\"country\",\"region\",\"audience\",\"platform\",\"channel\",\"device\",\"os\",\"language\",\"age_band\",\"eligible\",\"max_spend_usd\"],\"rows\":[[\"scope_370\",\"case_111\",\"US\",\"Northeast\",\"New Copilot app users who viewed the sample workflow\",\"YouTube\",\"youtube_in_feed\",\"mobile\",\"iOS\",\"en-US\",\"18-24\",1,130.0],[\"scope_371\",\"case_111\",\"US\",\"West Coast\",\"New Copilot app users who viewed the sample workflow\",\"YouTube\",\"youtube_in_feed\",\"mobile\",\"Android\",\"en-US\",\"18-24\",0,null]],\"truncated\":false}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "39 / 300"
+   },
+   "output": "{\"result\":0.13}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "42 / 420"
+   },
+   "output": "{\"result\":0.1}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 1
+   },
+   "output": "{\"ok\":true,\"warnings\":[]}"
+  }
+ ]
+}

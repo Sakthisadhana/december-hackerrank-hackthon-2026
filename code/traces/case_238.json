@@ -1,0 +1,145 @@
+{
+ "case_id": "case_238",
+ "model": "gemini-3.1-flash-lite",
+ "model_calls": [
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 3647,
+   "output": 25,
+   "cache_read": 4067,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 3698,
+   "output": 24,
+   "cache_read": 4062,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 3746,
+   "output": 821,
+   "cache_read": 4057,
+   "cache_write": 0
+  }
+ ],
+ "validation_rounds": [
+  {
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "plan": {
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_97",
+    "scope": {
+     "scope_id": "scope_444"
+    },
+    "allocation_usd": 65.0
+   }
+  ],
+  "unallocated_budget_usd": 65.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_97",
+    "scope": {
+     "scope_id": "scope_444"
+    },
+    "spend_usd": 120.13,
+    "qualifying_outcomes": 20,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.01,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "value": 7.25,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_98",
+    "scope": {
+     "scope_id": "scope_444"
+    },
+    "spend_usd": 120.13,
+    "qualifying_outcomes": 11,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 10.92,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "value": 7.95,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "delivery_989",
+    "detail": "Ad 97 has a confirmed cost per outcome of $6.01 and uninstall rate of 7.25%."
+   },
+   {
+    "source_id": "delivery_990",
+    "detail": "Ad 98 has a confirmed cost per outcome of $10.92 and uninstall rate of 7.95%."
+   },
+   {
+    "source_id": "ad-limit_95",
+    "detail": "Ad 98 is limited to $65.00 spend in scope 444."
+   }
+  ],
+  "rationale": "Ad 97 is significantly more efficient than Ad 98 ($6.01 vs $10.92 per outcome) and both meet the 10% uninstall rate limit. Ad 98 has an effective spend limit of $65.00, and since Ad 97 is the better performer, I have allocated the remaining $65.00 of the $130.00 budget to Ad 97. The remaining $65.00 is left unallocated as there are no other eligible, proven ad variants to fund."
+ },
+ "calls": [
+  {
+   "tool": "read_brief",
+   "input": {
+    "campaign_id": "campaign_21"
+   },
+   "output": "[prefetched into first message]"
+  },
+  {
+   "tool": "get_case_evidence",
+   "input": {},
+   "output": "[prefetched into first message: 5332 chars]"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "120.13 + 65.0"
+   },
+   "output": "{\"result\":185.13}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "130.0 - 65.0"
+   },
+   "output": "{\"result\":65.0}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 1
+   },
+   "output": "{\"ok\":true,\"warnings\":[]}"
+  }
+ ]
+}

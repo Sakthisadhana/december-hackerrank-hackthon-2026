@@ -1,0 +1,175 @@
+{
+ "case_id": "case_77",
+ "model": "gemini-3.5-flash-lite",
+ "model_calls": [
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 3223,
+   "output": 40,
+   "cache_read": 5519,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 2238,
+   "output": 21,
+   "cache_read": 6693,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 2100,
+   "output": 1170,
+   "cache_read": 6888,
+   "cache_write": 0
+  }
+ ],
+ "validation_rounds": [
+  {
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "plan": {
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_158",
+    "scope": {
+     "scope_id": "scope_167"
+    },
+    "allocation_usd": 120.0
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_158",
+    "scope": {
+     "scope_id": "scope_167"
+    },
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.45,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "value": 7.14,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_46",
+    "scope": {
+     "scope_id": "scope_167"
+    },
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 9.23,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "value": 7.14,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_158",
+    "element": "ad copy opening and CTA",
+    "proposed_change": "Retain the added opening line 'Start here if you are planning AI factory infrastructure.' and CTA 'See Details' as established by ab-test_77.",
+    "reference": "ab-test_77 arm_02",
+    "reason": "Arm_02 (ad_158) achieved a significantly lower cost per confirmed guide download ($4.45 vs $9.23 for control ad_46) while maintaining an identical secondary failed delivery rate of 7.14%, well within the 8% limit.",
+    "source_id": "ab-test_77"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_77",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Added opening line to caption ('Start here if you are planning AI factory infrastructure.') and CTA ('See Details' vs 'Learn more')"
+    ],
+    "held_fixed": [
+     "audience eligibility",
+     "platform and placement",
+     "delivery dates",
+     "media asset",
+     "offer",
+     "original body copy",
+     "total arm spend"
+    ],
+    "finding": "Arm B (ad_158) achieved 162 confirmed downloads at $4.45 per outcome compared to Arm A's (ad_46) 78 confirmed downloads at $9.23 per outcome. Both met the <=8% failed guide delivery rate limit at 7.14%."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "ab-test_77",
+    "detail": "Completed A/B test comparing control ad_46 (Arm A) and treatment ad_158 (Arm B) in Northeast scope_167."
+   },
+   {
+    "source_id": "scope_167",
+    "detail": "Eligible scope in Northeast with max_spend_usd 120.0."
+   },
+   {
+    "source_id": "delivery_585",
+    "detail": "Delivery record for ad_158 in scope_167 showing 162 confirmed outcomes and 7.14% failed guide delivery rate."
+   }
+  ],
+  "rationale": "We allocate the full USD 120 budget to ad_158 in eligible scope_167, as it achieved a superior cost per confirmed outcome ($4.45) compared to control ad_46 ($9.23) while keeping the failed guide delivery rate at 7.14%, safely below the 8% limit. The completed A/B test (ab-test_77) confirms that adding the opening line and changing the CTA to 'See Details' drives more efficient downloads without increasing failure rates."
+ },
+ "calls": [
+  {
+   "tool": "read_brief",
+   "input": {
+    "campaign_id": "campaign_10"
+   },
+   "output": "[prefetched into first message]"
+  },
+  {
+   "tool": "get_case_evidence",
+   "input": {},
+   "output": "[prefetched into first message: 9043 chars]"
+  },
+  {
+   "tool": "compare_rates",
+   "input": {
+    "n_b": 672,
+    "success_a": 36,
+    "success_b": 48,
+    "n_a": 504
+   },
+   "output": "{\"rate_a\":0.07142857142857142,\"rate_b\":0.07142857142857142,\"diff\":0.0,\"ci95\":[-0.02974428049595791,0.02974428049595791],\"p_value\":1.0,\"supports_difference\":false,\"note\":\"Small samples rarely support a winner; say so and propose a test instead of over-claiming.\"}"
+  },
+  {
+   "tool": "sql_query",
+   "input": {
+    "sql": "SELECT * FROM sqlite_master"
+   },
+   "output": "{\"columns\":[\"type\",\"name\",\"tbl_name\",\"rootpage\",\"sql\"],\"rows\":[],\"truncated\":false}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 1
+   },
+   "output": "{\"ok\":true,\"warnings\":[]}"
+  }
+ ]
+}

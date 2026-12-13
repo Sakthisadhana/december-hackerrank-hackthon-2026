@@ -1,0 +1,178 @@
+{
+ "case_id": "case_190",
+ "model": "gemini-3.5-flash-lite",
+ "model_calls": [
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 9972,
+   "output": 44,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 4293,
+   "output": 1362,
+   "cache_read": 8134,
+   "cache_write": 0
+  }
+ ],
+ "validation_rounds": [
+  {
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "plan": {
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_102",
+    "scope": {
+     "scope_id": "scope_1159"
+    },
+    "allocation_usd": 135
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_102",
+    "scope": {
+     "scope_id": "scope_1159"
+    },
+    "spend_usd": 657.76,
+    "qualifying_outcomes": 152,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.33,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "paid_pickup_cancellation_rate",
+     "value": 4.35,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_101",
+    "scope": {
+     "scope_id": "scope_1159"
+    },
+    "spend_usd": 657.76,
+    "qualifying_outcomes": 120,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.48,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "paid_pickup_cancellation_rate",
+     "value": 5.56,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": null,
+    "element": "product showcase and visual style",
+    "proposed_change": "Adopt a multi-cup product arrangement highlighting the full range of drink variants and toppings similar to the peer creative layout, and use a prominent product series title treatment.",
+    "reference": "media/gong-cha-vietnam/mint-series-drinks-preview-1803877917548951.jpg",
+    "reason": "Peer ad ad_105 by Gong cha Vietnam demonstrates a multi-cup product display showing all three series variants and toppings together with stylized branding, providing a clear visual template for featuring multiple drink lines.",
+    "source_id": "ad_105"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "current single-cup creative",
+     "multi-cup product lineup creative inspired by peer layout"
+    ],
+    "varied": [
+     "product arrangement (single cup vs multi-cup series lineup)"
+    ],
+    "held_fixed": [
+     "Los Angeles audience",
+     "Facebook feed placement",
+     "offer",
+     "spend per arm"
+    ],
+    "decision_rule": "We cannot directly use Gong cha Vietnam (delivery_740, delivery_741) to set an engagement target because peer metrics are unavailable and from a different market/language (Vietnam Instagram Reels vs US Facebook Feed). Switch to the new creative if it lowers the cost per fulfilled paid featured-drink order while keeping the paid pickup cancellation rate at or below 8%."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_190",
+    "detail": "Request details objectives, budget USD 135, secondary limit 8% paid pickup cancellation rate."
+   },
+   {
+    "source_id": "scope_1159",
+    "detail": "Eligible scope in Los Angeles on Facebook feed with max_spend_usd 135."
+   },
+   {
+    "source_id": "delivery_2068",
+    "detail": "Ad_102 delivery in scope_1159 with spend $657.76, 152 outcomes, and 4.35% secondary cancellation rate."
+   },
+   {
+    "source_id": "delivery_2069",
+    "detail": "Ad_101 delivery in scope_1159 with spend $657.76, 120 outcomes, and 5.56% secondary cancellation rate."
+   },
+   {
+    "source_id": "delivery_740",
+    "detail": "Gong cha Vietnam peer benchmark in Vietnam with unavailable outcome metrics."
+   },
+   {
+    "source_id": "ad_105",
+    "detail": "Peer creative showing multiple drinks and product series branding."
+   }
+  ],
+  "rationale": "Gong cha Vietnam cannot be used to set an engagement target because its metrics are unavailable and from a distinct international market (Vietnam Instagram Reels vs. US Facebook Feed). For the client rollout, ad_102 in eligible scope_1159 (Los Angeles Facebook feed) is funded up to the $135 budget cap as it achieves the best confirmed cost per fulfilled featured-drink order ($4.33) while well satisfying the <=8% paid pickup cancellation rate limit (4.35%). A creative test is proposed comparing the current single-cup design against a multi-cup lineup inspired by the peer creative."
+ },
+ "calls": [
+  {
+   "tool": "read_brief",
+   "input": {
+    "campaign_id": "campaign_22"
+   },
+   "output": "[prefetched into first message]"
+  },
+  {
+   "tool": "get_case_evidence",
+   "input": {},
+   "output": "[prefetched into first message: 11698 chars]"
+  },
+  {
+   "tool": "inspect_creative",
+   "input": {
+    "ad_id": "ad_105"
+   },
+   "output": "{\"ad_id\":\"ad_105\",\"ad_source\":\"peer\",\"brand\":\"Gong cha Vietnam\",\"cta\":null,\"ad_copy\":\"🪄TRIPLE MINT JOY ❄️ Phép màu chẳng ở đâu xa, nằm ngay trong bộ ba Mint Series vừa trở lại Gong Cha!\",\"media_path\":\"media/gong-cha-vietnam/mint-series-drinks-preview-1803877917548951.jpg\",\"media\":\"image shown\"}"
+  },
+  {
+   "tool": "inspect_creative",
+   "input": {
+    "ad_id": "ad_102"
+   },
+   "output": "{\"ad_id\":\"ad_102\",\"ad_source\":\"campaign\",\"brand\":\"CHAGEE\",\"cta\":null,\"ad_copy\":\"Which tiramisu tea are you picking up? Choose Da Hong Pao oolong or matcha at a participating CHAGEE shop.\",\"media_path\":\"media/chagee/tiramisu-teas-1-1714832280077078-01.jpg\",\"media\":\"image shown\"}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 1
+   },
+   "output": "{\"ok\":true,\"warnings\":[]}"
+  }
+ ]
+}

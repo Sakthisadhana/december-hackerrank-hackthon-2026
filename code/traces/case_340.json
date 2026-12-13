@@ -1,0 +1,124 @@
+{
+ "case_id": "case_340",
+ "model": "gemini-3.1-flash-lite",
+ "model_calls": [
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 5502,
+   "output": 22,
+   "cache_read": 4073,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 3527,
+   "output": 529,
+   "cache_read": 6103,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 2066,
+   "output": 514,
+   "cache_read": 8132,
+   "cache_write": 0
+  }
+ ],
+ "validation_rounds": [
+  {
+   "errors": [
+    "scope_855: allocated 145.0 exceeds scope cap 0.0"
+   ],
+   "warnings": []
+  },
+  {
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "plan": {
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_113",
+    "scope": {
+     "scope_id": "scope_854"
+    },
+    "allocation_usd": 145
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_113",
+    "scope": {
+     "scope_id": "scope_854"
+    },
+    "spend_usd": 902.96,
+    "qualifying_outcomes": 152,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.94,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "post_publish_verification_failure_rate",
+     "value": 6.45,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "delivery_1621",
+    "detail": "Ad 113 in scope 854 is the most efficient eligible performer with a cost per outcome of $5.94."
+   },
+   {
+    "source_id": "secondary-report_1690",
+    "detail": "Ad 113 in scope 854 met the secondary limit with a 6.45% failure rate."
+   }
+  ],
+  "rationale": "Scope 854 is the only eligible scope with remaining budget capacity. Ad 113 is the most efficient performer in this scope with a cost per outcome of $5.94, which meets the secondary limit of 10%."
+ },
+ "calls": [
+  {
+   "tool": "read_brief",
+   "input": {
+    "campaign_id": "campaign_24"
+   },
+   "output": "[prefetched into first message]"
+  },
+  {
+   "tool": "get_case_evidence",
+   "input": {},
+   "output": "[prefetched into first message: 10623 chars]"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "145 / 4.91"
+   },
+   "output": "{\"result\":29.531568228105904}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 1
+   },
+   "output": "{\"validation_errors\":[\"scope_855: allocated 145.0 exceeds scope cap 0.0\"]}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 2
+   },
+   "output": "{\"ok\":true,\"warnings\":[]}"
+  }
+ ]
+}

@@ -1,0 +1,223 @@
+{
+ "case_id": "case_346",
+ "model": "gemini-3.1-flash-lite",
+ "model_calls": [
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 6216,
+   "output": 24,
+   "cache_read": 4074,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 2205,
+   "output": 24,
+   "cache_read": 8141,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 6337,
+   "output": 38,
+   "cache_read": 4067,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 2334,
+   "output": 35,
+   "cache_read": 8126,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 2409,
+   "output": 37,
+   "cache_read": 8119,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 2486,
+   "output": 35,
+   "cache_read": 8112,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 2561,
+   "output": 35,
+   "cache_read": 8105,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 2624,
+   "output": 801,
+   "cache_read": 8098,
+   "cache_write": 0
+  }
+ ],
+ "validation_rounds": [
+  {
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "plan": {
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_93",
+    "scope": {
+     "scope_id": "scope_504"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_93",
+    "scope": {
+     "scope_id": "scope_504"
+    },
+    "primary": {
+     "name": "net_value",
+     "value": 396.85,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_air_monarch_iv_return_rate",
+     "value": 7.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_92",
+    "scope": {
+     "scope_id": "scope_504"
+    },
+    "primary": {
+     "name": "net_value",
+     "value": 289.4,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_air_monarch_iv_return_rate",
+     "value": 7.14,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "ad-limit_754",
+    "detail": "Contribution is $27.85 per qualifying order for ad_93."
+   },
+   {
+    "source_id": "ad-limit_752",
+    "detail": "Contribution is $17.80 per qualifying order for ad_92."
+   },
+   {
+    "source_id": "secondary-report_1151",
+    "detail": "Return rate for ad_93 is 7.0%."
+   },
+   {
+    "source_id": "secondary-report_1150",
+    "detail": "Return rate for ad_92 is 7.14%."
+   },
+   {
+    "source_id": "outcome-report_2246",
+    "detail": "Historical outcomes for ad_93."
+   },
+   {
+    "source_id": "outcome-report_2244",
+    "detail": "Historical outcomes for ad_92."
+   }
+  ],
+  "rationale": "Ad 93 provides a higher net value ($396.85) compared to ad 92 ($289.40) based on the projected qualifying outcomes and contribution per order. Both ads meet the secondary return rate limit of 10%."
+ },
+ "calls": [
+  {
+   "tool": "read_brief",
+   "input": {
+    "campaign_id": "campaign_20"
+   },
+   "output": "[prefetched into first message]"
+  },
+  {
+   "tool": "get_case_evidence",
+   "input": {},
+   "output": "[prefetched into first message: 13447 chars]"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "207 / 899.19"
+   },
+   "output": "{\"result\":0.230207186467821}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "153 / 899.19"
+   },
+   "output": "{\"result\":0.17015313782404162}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "floor(125 * 0.230207186467821)"
+   },
+   "output": "{\"error\":\"unsupported expression\"}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "125 * 0.230207186467821"
+   },
+   "output": "{\"result\":28.775898308477625}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "125 * 0.17015313782404162"
+   },
+   "output": "{\"result\":21.269142228005204}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "(17.80 - 3.00) * 28 - 125"
+   },
+   "output": "{\"result\":289.40000000000003}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "(27.85 - 3.00) * 21 - 125"
+   },
+   "output": "{\"result\":396.85}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 1
+   },
+   "output": "{\"ok\":true,\"warnings\":[]}"
+  }
+ ]
+}

@@ -1,0 +1,162 @@
+{
+ "case_id": "case_312",
+ "model": "gemini-3.1-flash-lite",
+ "model_calls": [
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 3896,
+   "output": 23,
+   "cache_read": 4068,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 3956,
+   "output": 23,
+   "cache_read": 4063,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 4016,
+   "output": 731,
+   "cache_read": 4058,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 2779,
+   "output": 723,
+   "cache_read": 6086,
+   "cache_write": 0
+  }
+ ],
+ "validation_rounds": [
+  {
+   "errors": [
+    "evidence source_id scorecards_by_ad_and_scope was not in the retrieved evidence",
+    "evidence source_id scorecards_by_ad_and_scope was not in the retrieved evidence"
+   ],
+   "warnings": []
+  },
+  {
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "plan": {
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_67",
+    "scope": {
+     "scope_id": "scope_838"
+    },
+    "allocation_usd": 145
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_67",
+    "scope": {
+     "scope_id": "scope_838"
+    },
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.75,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "stock_related_cancellation_rate",
+     "value": 5.56,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_68",
+    "scope": {
+     "scope_id": "scope_839"
+    },
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.13,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "stock_related_cancellation_rate",
+     "value": 6.35,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "ad-limit_269",
+    "detail": "Effective ad limit for ad_67 in scope_838 is 145 USD."
+   },
+   {
+    "source_id": "delivery_1602",
+    "detail": "ad_67 in scope_838 has a cost per outcome of 4.75 USD and meets the secondary limit."
+   },
+   {
+    "source_id": "delivery_1603",
+    "detail": "ad_68 in scope_839 has a cost per outcome of 7.13 USD and meets the secondary limit."
+   }
+  ],
+  "rationale": "Ad_67 in scope_838 is the most efficient performer (4.75 USD per outcome vs 7.13 USD for ad_68). Given the 145 USD budget and the effective ad limit of 145 USD for ad_67 in scope_838, the entire budget is allocated to this high-performing placement."
+ },
+ "calls": [
+  {
+   "tool": "read_brief",
+   "input": {
+    "campaign_id": "campaign_15"
+   },
+   "output": "[prefetched into first message]"
+  },
+  {
+   "tool": "get_case_evidence",
+   "input": {},
+   "output": "[prefetched into first message: 6210 chars]"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "44/792*100"
+   },
+   "output": "{\"result\":5.555555555555555}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "44/693*100"
+   },
+   "output": "{\"result\":6.349206349206349}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 1
+   },
+   "output": "{\"validation_errors\":[\"evidence source_id scorecards_by_ad_and_scope was not in the retrieved evidence\",\"evidence source_id scorecards_by_ad_and_scope was not in the retrieved evidence\"]}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 2
+   },
+   "output": "{\"ok\":true,\"warnings\":[]}"
+  }
+ ]
+}

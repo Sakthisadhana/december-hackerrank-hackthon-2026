@@ -1,0 +1,134 @@
+{
+ "case_id": "case_218",
+ "model": "gemini-3.5-flash-lite",
+ "model_calls": [
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 2125,
+   "output": 48,
+   "cache_read": 6102,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 2235,
+   "output": 804,
+   "cache_read": 6089,
+   "cache_write": 0
+  }
+ ],
+ "validation_rounds": [
+  {
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "plan": {
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_81",
+    "scope": {
+     "scope_id": "scope_429"
+    },
+    "allocation_usd": 160.0
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_81",
+    "scope": {
+     "scope_id": "scope_429"
+    },
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.08,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "substitution_rate",
+     "value": 10.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_82",
+    "scope": {
+     "scope_id": "scope_429"
+    },
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.2,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "substitution_rate",
+     "value": 8.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "delivery_967",
+    "detail": "Ad ad_81 in scope_429 had spend_usd 691.2, 136 confirmed qualifying outcomes, cost_per_outcome 5.08 USD, and substitution rate 10.0% (73/730), meeting the <=10% limit."
+   },
+   {
+    "source_id": "delivery_968",
+    "detail": "Ad ad_82 in scope_429 had spend_usd 691.2, 96 confirmed qualifying outcomes, cost_per_outcome 7.20 USD, and substitution rate 8.0% (64/800), meeting the <=10% limit."
+   },
+   {
+    "source_id": "scope_429",
+    "detail": "Scope scope_429 is eligible with max_spend_usd 160.0."
+   }
+  ],
+  "rationale": "Ad ad_81 in scope_429 achieved a lower cost per fulfilled first grocery order ($5.08) than ad_82 ($7.20) while fully respecting the substitution rate limit of exactly 10.0% (73/730). Therefore, the entire $160 budget is allocated to ad_81 in scope_429, maximizing confirmed outcomes within the scope cap and budget."
+ },
+ "calls": [
+  {
+   "tool": "read_brief",
+   "input": {
+    "campaign_id": "campaign_18"
+   },
+   "output": "[prefetched into first message]"
+  },
+  {
+   "tool": "get_case_evidence",
+   "input": {},
+   "output": "[prefetched into first message: 7022 chars]"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "691.2 / 136"
+   },
+   "output": "{\"result\":5.082352941176471}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "73 / 730 * 100"
+   },
+   "output": "{\"result\":10.0}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 1
+   },
+   "output": "{\"ok\":true,\"warnings\":[]}"
+  }
+ ]
+}

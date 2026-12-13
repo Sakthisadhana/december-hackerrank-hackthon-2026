@@ -1,0 +1,149 @@
+{
+ "case_id": "case_273",
+ "model": "gemini-3.1-flash-lite",
+ "model_calls": [
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 4672,
+   "output": 23,
+   "cache_read": 4070,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 2686,
+   "output": 23,
+   "cache_read": 6099,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 2736,
+   "output": 780,
+   "cache_read": 6092,
+   "cache_write": 0
+  }
+ ],
+ "validation_rounds": [
+  {
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "plan": {
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_50",
+    "scope": {
+     "scope_id": "scope_1199"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_50",
+    "scope": {
+     "scope_id": "scope_1199"
+    },
+    "primary": {
+     "name": "net_value",
+     "value": 18.93,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_delivery_rate",
+     "value": 4.44,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_51",
+    "scope": {
+     "scope_id": "scope_1199"
+    },
+    "primary": {
+     "name": "net_value",
+     "value": 16.91,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_delivery_rate",
+     "value": 6.52,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "scope_1199",
+    "detail": "Only eligible scope for the campaign."
+   },
+   {
+    "source_id": "outcome-report_4463",
+    "detail": "Confirmed outcomes for ad_50 in scope_1199."
+   },
+   {
+    "source_id": "secondary-report_2173",
+    "detail": "Confirmed secondary metric for ad_50 in scope_1199."
+   },
+   {
+    "source_id": "outcome-report_4465",
+    "detail": "Confirmed outcomes for ad_51 in scope_1199."
+   },
+   {
+    "source_id": "secondary-report_2174",
+    "detail": "Confirmed secondary metric for ad_51 in scope_1199."
+   }
+  ],
+  "rationale": "Ad_50 in scope_1199 provides a higher net contribution ($18.93 per order) compared to ad_51 ($16.91 per order) while remaining well within the 8% late delivery limit. As scope_1199 is the only eligible scope for this campaign, the entire $125 budget is allocated to ad_50 here."
+ },
+ "calls": [
+  {
+   "tool": "read_brief",
+   "input": {
+    "campaign_id": "campaign_11"
+   },
+   "output": "[prefetched into first message]"
+  },
+  {
+   "tool": "get_case_evidence",
+   "input": {},
+   "output": "[prefetched into first message: 8299 chars]"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "26.0 - 7.07"
+   },
+   "output": "{\"result\":18.93}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "26.0 - 9.09"
+   },
+   "output": "{\"result\":16.91}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 1
+   },
+   "output": "{\"ok\":true,\"warnings\":[]}"
+  }
+ ]
+}

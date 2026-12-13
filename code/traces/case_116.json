@@ -1,0 +1,145 @@
+{
+ "case_id": "case_116",
+ "model": "gemini-3.5-flash-lite",
+ "model_calls": [
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 8297,
+   "output": 23,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 2245,
+   "output": 32,
+   "cache_read": 6095,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 2500,
+   "output": 852,
+   "cache_read": 6090,
+   "cache_write": 0
+  }
+ ],
+ "validation_rounds": [
+  {
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "plan": {
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_71",
+    "scope": {
+     "scope_id": "scope_374"
+    },
+    "allocation_usd": 150
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_71",
+    "scope": {
+     "scope_id": "scope_374"
+    },
+    "spend_usd": 586.98,
+    "qualifying_outcomes": 60,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 9.78,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "invalid_campaign_code_rate",
+     "value": 8.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_72",
+    "scope": {
+     "scope_id": "scope_373"
+    },
+    "spend_usd": 586.98,
+    "qualifying_outcomes": 90,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.52,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "invalid_campaign_code_rate",
+     "value": 10.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "scope_374",
+    "detail": "Scope scope_374 is eligible with max_spend_usd of 150.0 and region Nashik."
+   },
+   {
+    "source_id": "delivery_883",
+    "detail": "Ad ad_71 in scope scope_374 achieved 60 qualifying outcomes with a confirmed invalid campaign code rate of 8.0% (meeting the <=10% limit) and cost_per_outcome of 9.78 USD."
+   },
+   {
+    "source_id": "scope_373",
+    "detail": "Scope scope_373 is in Parbhani region, which does not match Nashik where this campaign aims to bring shoppers."
+   }
+  ],
+  "rationale": "The campaign targets shoppers in Nashik and Parbhani, and scope_374 (Nashik, mobile Android) is eligible with a max spend cap of USD 150. Ad ad_71 running in scope_374 meets the secondary limit with an 8.0% invalid campaign code rate (below the 10% limit) and a confirmed cost per outcome of USD 9.78. Therefore, the full budget of USD 150 is allocated to ad_71 in scope_374, respecting the scope max spend cap and leaving zero unallocated budget."
+ },
+ "calls": [
+  {
+   "tool": "read_brief",
+   "input": {
+    "campaign_id": "campaign_16"
+   },
+   "output": "[prefetched into first message]"
+  },
+  {
+   "tool": "get_case_evidence",
+   "input": {},
+   "output": "[prefetched into first message: 7010 chars]"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "586.98 / 90"
+   },
+   "output": "{\"result\":6.522}"
+  },
+  {
+   "tool": "sql_query",
+   "input": {
+    "sql": "SELECT * FROM case_scopes WHERE case_id='case_116';"
+   },
+   "output": "{\"columns\":[\"scope_id\",\"case_id\",\"country\",\"region\",\"audience\",\"platform\",\"channel\",\"device\",\"os\",\"language\",\"age_band\",\"eligible\",\"max_spend_usd\"],\"rows\":[[\"scope_373\",\"case_116\",\"IN\",\"Parbhani\",\"People searching for directions to a participating parlour\",\"Facebook\",\"facebook_feed\",\"tablet\",\"iPadOS\",\"en-IN\",\"25-34\",1,null],[\"scope_374\",\"case_116\",\"IN\",\"Nashik\",\"People searching for directions to a participating parlour\",\"Facebook\",\"facebook_feed\",\"mobile\",\"Android\",\"en-IN\",\"25-34\",1,150.0],[\"scope_375\",\"case_116\",\"IN\",\"Nashik\",\"People searching for directions to a participating parlour\",\"Facebook\",\"facebook_feed\",\"mobile\",\"Android\",\"en-IN\",\"25-34\",0,null]],\"truncated\":false}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 1
+   },
+   "output": "{\"ok\":true,\"warnings\":[]}"
+  }
+ ]
+}

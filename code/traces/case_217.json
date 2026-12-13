@@ -1,0 +1,173 @@
+{
+ "case_id": "case_217",
+ "model": "gemini-3.5-flash-lite",
+ "model_calls": [
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 8526,
+   "output": 32,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 2668,
+   "output": 1203,
+   "cache_read": 6098,
+   "cache_write": 0
+  }
+ ],
+ "validation_rounds": [
+  {
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "plan": {
+  "allocations_json": [],
+  "unallocated_budget_usd": 120.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_131",
+    "scope": {
+     "scope_id": "scope_1171"
+    },
+    "spend_usd": 488.16,
+    "qualifying_outcomes": null,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": null,
+     "unit": "USD",
+     "status": "unavailable"
+    },
+    "secondary": {
+     "name": "first_sandbox_publish_failure_rate",
+     "value": null,
+     "unit": "percent",
+     "status": "unavailable",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": null
+    }
+   },
+   {
+    "ad_variant_id": "ad_131",
+    "scope": {
+     "scope_id": "scope_1172"
+    },
+    "spend_usd": 516.88,
+    "qualifying_outcomes": 72,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.18,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_sandbox_publish_failure_rate",
+     "value": 8.33,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_132",
+    "scope": {
+     "scope_id": "scope_1172"
+    },
+    "spend_usd": 516.88,
+    "qualifying_outcomes": 56,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 9.23,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_sandbox_publish_failure_rate",
+     "value": 7.69,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_132",
+    "scope": {
+     "scope_id": "scope_1173"
+    },
+    "spend_usd": 608.76,
+    "qualifying_outcomes": 112,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.44,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_sandbox_publish_failure_rate",
+     "value": 8.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "scope_1171",
+    "detail": "Scope scope_1171 in Texas is ineligible (eligible=0) and has delivery_2089 with unavailable outcome/secondary metrics."
+   },
+   {
+    "source_id": "scope_1172",
+    "detail": "Scope scope_1172 in Texas is eligible (eligible=1) with max_spend_usd of 120.0."
+   },
+   {
+    "source_id": "scope_1173",
+    "detail": "Scope scope_1173 in New York is ineligible (eligible=0)."
+   },
+   {
+    "source_id": "delivery_2089",
+    "detail": "Reference extract delivery_2089 in scope_1171 (ineligible) has no outcome or secondary report available at as_of and cannot serve as a valid benchmark."
+   }
+  ],
+  "rationale": "No budget is allocated because the only eligible scope (scope_1172) has reached its maximum spend cap of USD 120 across past deliveries (delivery_2086 and delivery_2087), and other scopes are ineligible. The past report in ineligible scope_1171 (delivery_2089) lacks outcome and secondary metrics, making it an unusable benchmark. Therefore, the entire USD 120 budget remains unallocated."
+ },
+ "calls": [
+  {
+   "tool": "read_brief",
+   "input": {
+    "campaign_id": "campaign_28"
+   },
+   "output": "[prefetched into first message]"
+  },
+  {
+   "tool": "get_case_evidence",
+   "input": {},
+   "output": "[prefetched into first message: 7909 chars]"
+  },
+  {
+   "tool": "sql_query",
+   "input": {
+    "sql": "SELECT * FROM case_scopes WHERE case_id='case_217';"
+   },
+   "output": "{\"columns\":[\"scope_id\",\"case_id\",\"country\",\"region\",\"audience\",\"platform\",\"channel\",\"device\",\"os\",\"language\",\"age_band\",\"eligible\",\"max_spend_usd\"],\"rows\":[[\"scope_1171\",\"case_217\",\"US\",\"Texas\",\"New advertiser teams preparing a first sandbox campaign\",\"Facebook\",\"facebook_feed\",\"desktop\",\"web\",\"en-US\",\"18+\",0,null],[\"scope_1172\",\"case_217\",\"US\",\"Texas\",\"New advertiser teams preparing a first sandbox campaign\",\"Facebook\",\"facebook_feed\",\"desktop\",\"web\",\"en-US\",\"18+\",1,120.0],[\"scope_1173\",\"case_217\",\"US\",\"New York\",\"New advertiser teams preparing a first sandbox campaign\",\"Facebook\",\"facebook_feed\",\"desktop\",\"web\",\"en-US\",\"18+\",0,null]],\"truncated\":false}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 1
+   },
+   "output": "{\"ok\":true,\"warnings\":[]}"
+  }
+ ]
+}

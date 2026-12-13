@@ -1,0 +1,145 @@
+{
+ "case_id": "case_62",
+ "model": "gemini-3.5-flash-lite",
+ "model_calls": [
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 2771,
+   "output": 21,
+   "cache_read": 5517,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 2106,
+   "output": 18,
+   "cache_read": 6239,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 2079,
+   "output": 844,
+   "cache_read": 6303,
+   "cache_write": 0
+  }
+ ],
+ "validation_rounds": [
+  {
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "plan": {
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_136",
+    "scope": {
+     "scope_id": "scope_675"
+    },
+    "allocation_usd": 62.0
+   }
+  ],
+  "unallocated_budget_usd": 63.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_135",
+    "scope": {
+     "scope_id": "scope_674"
+    },
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.07,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_exercise_test_failure_rate",
+     "value": 9.72,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_136",
+    "scope": {
+     "scope_id": "scope_675"
+    },
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.59,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_exercise_test_failure_rate",
+     "value": 10.34,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "scope_674",
+    "detail": "US Northeast scope has an effective ad limit max spend of USD 0.0 for ad_135 as of as_of."
+   },
+   {
+    "source_id": "scope_675",
+    "detail": "US West Coast scope has an effective ad limit max spend of USD 62.0 for ad_136 as of as_of."
+   },
+   {
+    "source_id": "delivery_1345",
+    "detail": "ad_135 performance in scope_674 showing cost per outcome of USD 4.07 and secondary failure rate of 9.72%."
+   },
+   {
+    "source_id": "delivery_1346",
+    "detail": "ad_136 performance in scope_675 showing cost per outcome of USD 5.59 and secondary failure rate of 10.34% meeting the 12% limit."
+   }
+  ],
+  "rationale": "We allocate USD 62.00 to ad_136 in scope_675, which fully respects its effective ad limit and meets the secondary test failure rate limit of 12%. Ad_135 in scope_674 has an effective ad limit capacity of USD 0.00 as of the cutoff date and cannot be funded. The remaining USD 63.00 is left unallocated because no other eligible passing capacity is available before the cutoff."
+ },
+ "calls": [
+  {
+   "tool": "read_brief",
+   "input": {
+    "campaign_id": "campaign_29"
+   },
+   "output": "[prefetched into first message]"
+  },
+  {
+   "tool": "get_case_evidence",
+   "input": {},
+   "output": "[prefetched into first message: 7206 chars]"
+  },
+  {
+   "tool": "sql_query",
+   "input": {
+    "sql": "SELECT * FROM sqlite_master"
+   },
+   "output": "{\"columns\":[\"type\",\"name\",\"tbl_name\",\"rootpage\",\"sql\"],\"rows\":[],\"truncated\":false}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "62.00"
+   },
+   "output": "{\"result\":62.0}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 1
+   },
+   "output": "{\"ok\":true,\"warnings\":[]}"
+  }
+ ]
+}

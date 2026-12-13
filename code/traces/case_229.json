@@ -1,0 +1,173 @@
+{
+ "case_id": "case_229",
+ "model": "gemini-3.5-flash-lite",
+ "model_calls": [
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 4034,
+   "output": 21,
+   "cache_read": 6110,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 3216,
+   "output": 24,
+   "cache_read": 8136,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 3283,
+   "output": 1218,
+   "cache_read": 8128,
+   "cache_write": 0
+  }
+ ],
+ "validation_rounds": [
+  {
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "plan": {
+  "allocations_json": [],
+  "unallocated_budget_usd": 135.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_21",
+    "scope": {
+     "scope_id": "scope_1177"
+    },
+    "spend_usd": 1011.24,
+    "qualifying_outcomes": 126,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 8.03,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "rejected_eligible_area_claim_rate",
+     "value": 4.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_23",
+    "scope": {
+     "scope_id": "scope_1177"
+    },
+    "spend_usd": 1011.24,
+    "qualifying_outcomes": 90,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 11.24,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "rejected_eligible_area_claim_rate",
+     "value": 5.77,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": null,
+    "element": "visual layout and product presentation",
+    "proposed_change": "Incorporate a warm, festive product showcase featuring beautifully wrapped gift boxes and clear delivery imagery at the opening of the video creative, inspired by the peer ad's imagery.",
+    "reference": "media/lindt/christmas-gifts-delivered-1155160400293009.jpg",
+    "reason": "The peer ad delivery_2096 achieved a 2.89% engagement rate (1,710 interactions on 59,260 impressions), providing a benchmark engagement rate target for testing creative improvements.",
+    "source_id": "delivery_2096"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "current video ad_21",
+     "festive product-showcase opening variant"
+    ],
+    "varied": [
+     "video opening scene featuring gift presentation"
+    ],
+    "held_fixed": [
+     "audience in Greater London (scope_1177)",
+     "platform",
+     "placement",
+     "offer"
+    ],
+    "decision_rule": "Switch to the new creative variant if it lowers the cost per confirmed free-gift claim below $8.03 while keeping the rejected eligible area claim rate at or below 8%."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "delivery_2093",
+    "detail": "Ad_21 in scope_1177 spent $1,011.24, achieved 126 confirmed claims at $8.03 per outcome, with a 4.0% secondary rejection rate."
+   },
+   {
+    "source_id": "delivery_2094",
+    "detail": "Ad_23 in scope_1177 spent $1,011.24, achieved 90 confirmed claims at $11.24 per outcome, with a 5.77% secondary rejection rate."
+   },
+   {
+    "source_id": "delivery_2096",
+    "detail": "Peer ad ad_20 (Lindt) in delivery_2096 achieved 1,710 interactions on 59,260 impressions (2.89% engagement rate)."
+   },
+   {
+    "source_id": "scope_1177",
+    "detail": "Scope_1177 in Greater London has max_spend_usd of $135.0 and is eligible (eligible=1)."
+   },
+   {
+    "source_id": "scope_1178",
+    "detail": "Scope_1178 in West Midlands is not eligible (eligible=0)."
+   }
+  ],
+  "rationale": "No client spend is allocated to scope_1177 for today's review because the available budget of $135.0 cannot absorb meaningful further delivery given historical spend levels ($1,011.24 per ad), leaving the budget unallocated. We establish an engagement rate target of ~2.89% based on Lindt peer delivery_2096 for future creative testing. Ad_21 remains the most cost-effective confirmed option at $8.03 per confirmed free-gift claim while meeting the secondary rejection rate limit."
+ },
+ "calls": [
+  {
+   "tool": "read_brief",
+   "input": {
+    "campaign_id": "campaign_04"
+   },
+   "output": "[prefetched into first message]"
+  },
+  {
+   "tool": "get_case_evidence",
+   "input": {},
+   "output": "[prefetched into first message: 12775 chars]"
+  },
+  {
+   "tool": "inspect_creative",
+   "input": {
+    "ad_id": "ad_20"
+   },
+   "output": "{\"ad_id\":\"ad_20\",\"ad_source\":\"peer\",\"brand\":\"Lindt\",\"cta\":\"Shop Now\",\"ad_copy\":\"🎁🍫 Find something they'll love this Christmas. Wrapped, ready and delivered straight to their door. Gifts they'll actually love Beautifully wrapped gifts\",\"media_path\":\"media/lindt/christmas-gifts-delivered-1155160400293009.jpg\",\"media\":\"image shown\"}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "1710 / 59260"
+   },
+   "output": "{\"result\":0.028855889301383733}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 1
+   },
+   "output": "{\"ok\":true,\"warnings\":[]}"
+  }
+ ]
+}

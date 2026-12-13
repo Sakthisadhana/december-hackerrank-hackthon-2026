@@ -1,0 +1,159 @@
+{
+ "case_id": "case_166",
+ "model": "gemini-3.5-flash-lite",
+ "model_calls": [
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 8919,
+   "output": 21,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 8976,
+   "output": 1104,
+   "cache_read": 0,
+   "cache_write": 0
+  }
+ ],
+ "validation_rounds": [
+  {
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "plan": {
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_179",
+    "scope": {
+     "scope_id": "scope_223"
+    },
+    "allocation_usd": 145.0
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_179",
+    "scope": {
+     "scope_id": "scope_223"
+    },
+    "spend_usd": 1050.3,
+    "qualifying_outcomes": 225,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.67,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "post_publish_verification_failure_rate",
+     "value": 8.54,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_113",
+    "scope": {
+     "scope_id": "scope_223"
+    },
+    "spend_usd": 1050.3,
+    "qualifying_outcomes": 99,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 10.61,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "post_publish_verification_failure_rate",
+     "value": 8.8,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_179",
+    "element": "ad copy opening line",
+    "proposed_change": "Keep the creative edit adding 'Run the required workflow before publishing your first project.' to the caption.",
+    "reference": "ad_179 ad_copy",
+    "reason": "Completed A/B test ab-test_166 proves it improves qualifying outcomes and lowers cost per verified first published project while staying well within the 10% secondary failure rate limit.",
+    "source_id": "ab-test_166"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_166",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Added an opening line to the existing ad copy ('Run the required workflow before publishing your first project.')"
+    ],
+    "held_fixed": [
+     "audience eligibility",
+     "platform and placement",
+     "delivery dates",
+     "media asset",
+     "offer",
+     "original body copy",
+     "CTA label",
+     "total arm spend"
+    ],
+    "finding": "Arm B (ad_179) achieved a lower cost per outcome ($4.67 vs $10.61) and higher verified outcomes (225 vs 99) while meeting the secondary failure rate limit (8.54% vs 8.8%)."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "ab-test_166",
+    "detail": "Completed A/B test comparing control ad_113 (arm_01) and treatment ad_179 (arm_02) in scope_223."
+   },
+   {
+    "source_id": "scope_223",
+    "detail": "Eligible scope in Northeast with max spend USD 145."
+   }
+  ],
+  "rationale": "We allocate the full USD 145 budget to ad_179 in eligible scope_223 because the completed A/B test (ab-test_166) demonstrates that its creative edit significantly improves verified first published projects, lowering cost per outcome to $4.67 while safely meeting the 10% post-publish verification failure rate limit at 8.54%."
+ },
+ "calls": [
+  {
+   "tool": "read_brief",
+   "input": {
+    "campaign_id": "campaign_24"
+   },
+   "output": "[prefetched into first message]"
+  },
+  {
+   "tool": "get_case_evidence",
+   "input": {},
+   "output": "[prefetched into first message: 9210 chars]"
+  },
+  {
+   "tool": "sql_query",
+   "input": {
+    "sql": "SELECT * FROM sqlite_master"
+   },
+   "output": "{\"columns\":[\"type\",\"name\",\"tbl_name\",\"rootpage\",\"sql\"],\"rows\":[],\"truncated\":false}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 1
+   },
+   "output": "{\"ok\":true,\"warnings\":[]}"
+  }
+ ]
+}

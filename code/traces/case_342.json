@@ -1,0 +1,102 @@
+{
+ "case_id": "case_342",
+ "model": "gemini-3.1-flash-lite",
+ "model_calls": [
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 6608,
+   "output": 22,
+   "cache_read": 4075,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 6666,
+   "output": 494,
+   "cache_read": 4071,
+   "cache_write": 0
+  }
+ ],
+ "validation_rounds": [
+  {
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "plan": {
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_101",
+    "scope": {
+     "scope_id": "scope_860"
+    },
+    "allocation_usd": 135
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_101",
+    "scope": {
+     "scope_id": "scope_860"
+    },
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.62,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "paid_pickup_cancellation_rate",
+     "value": 5.58,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "scope_860",
+    "detail": "Scope 860 is eligible and has a max_spend_usd of 135."
+   },
+   {
+    "source_id": "delivery_1633",
+    "detail": "Ad 101 in scope 860 achieved a cost per outcome of 6.62 USD with a cancellation rate of 5.58%."
+   }
+  ],
+  "rationale": "Ad 101 in scope 860 (Los Angeles, desktop) is the most efficient performer with a confirmed cost per outcome of $6.62, well within the secondary limit of 8% cancellation rate. Allocating the full $135 budget here maximizes the number of fulfilled orders."
+ },
+ "calls": [
+  {
+   "tool": "read_brief",
+   "input": {
+    "campaign_id": "campaign_22"
+   },
+   "output": "[prefetched into first message]"
+  },
+  {
+   "tool": "get_case_evidence",
+   "input": {},
+   "output": "[prefetched into first message: 13596 chars]"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "135 / 6.62"
+   },
+   "output": "{\"result\":20.39274924471299}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 1
+   },
+   "output": "{\"ok\":true,\"warnings\":[]}"
+  }
+ ]
+}

@@ -1,0 +1,156 @@
+{
+ "case_id": "case_177",
+ "model": "gemini-3.5-flash-lite",
+ "model_calls": [
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 7832,
+   "output": 104,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 3987,
+   "output": 893,
+   "cache_read": 4050,
+   "cache_write": 0
+  }
+ ],
+ "validation_rounds": [
+  {
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "plan": {
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_50",
+    "scope": {
+     "scope_id": "scope_408"
+    },
+    "allocation_usd": 125.0
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_50",
+    "scope": {
+     "scope_id": "scope_408"
+    },
+    "spend_usd": 119.68,
+    "qualifying_outcomes": 22,
+    "primary": {
+     "name": "net_value",
+     "value": 452.32,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_delivery_rate",
+     "value": 6.06,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_51",
+    "scope": {
+     "scope_id": "scope_408"
+    },
+    "spend_usd": 119.68,
+    "qualifying_outcomes": 13,
+    "primary": {
+     "name": "net_value",
+     "value": 218.32,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_delivery_rate",
+     "value": 5.68,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "delivery_935",
+    "detail": "Ad 50 in scope_408 generated 22 confirmed qualifying outcomes, $119.68 spend, and a net value of $452.32."
+   },
+   {
+    "source_id": "secondary-report_1004",
+    "detail": "Ad 50 late gift delivery rate is 6.06% (6/99), meeting the <=8% secondary limit."
+   },
+   {
+    "source_id": "delivery_936",
+    "detail": "Ad 51 in scope_408 generated 13 confirmed qualifying outcomes, $119.68 spend, and a net value of $218.32."
+   },
+   {
+    "source_id": "secondary-report_1005",
+    "detail": "Ad 51 late gift delivery rate is 5.68% (5/88), meeting the <=8% secondary limit."
+   }
+  ],
+  "rationale": "Ad 50 exceeds the threshold of 11 confirmed outcomes (22 confirmed outcomes), satisfies the late gift delivery rate limit of 6.06% (<=8%), and generates superior net contribution ($452.32 net value at $26.00 per outcome minus spend) compared to Ad 51. The remaining budget of $125.00 is fully allocated to Ad 50 within scope_408, respecting scope and ad limits."
+ },
+ "calls": [
+  {
+   "tool": "read_brief",
+   "input": {
+    "campaign_id": "campaign_11"
+   },
+   "output": "[prefetched into first message]"
+  },
+  {
+   "tool": "get_case_evidence",
+   "input": {},
+   "output": "[prefetched into first message: 5658 chars]"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "22 * 26.0 - 119.68"
+   },
+   "output": "{\"result\":452.32}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "13 * 26.0 - 119.68"
+   },
+   "output": "{\"result\":218.32}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "6 / 99 * 100"
+   },
+   "output": "{\"result\":6.0606060606060606}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "5 / 88 * 100"
+   },
+   "output": "{\"result\":5.681818181818182}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 1
+   },
+   "output": "{\"ok\":true,\"warnings\":[]}"
+  }
+ ]
+}

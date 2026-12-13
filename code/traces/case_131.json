@@ -1,0 +1,191 @@
+{
+ "case_id": "case_131",
+ "model": "gemini-3.5-flash-lite",
+ "model_calls": [
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 9944,
+   "output": 21,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 3041,
+   "output": 21,
+   "cache_read": 8134,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 2257,
+   "output": 21,
+   "cache_read": 10158,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 3508,
+   "output": 1208,
+   "cache_read": 10149,
+   "cache_write": 0
+  }
+ ],
+ "validation_rounds": [
+  {
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "plan": {
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_09",
+    "scope": {
+     "scope_id": "scope_1125"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_09",
+    "scope": {
+     "scope_id": "scope_1125"
+    },
+    "spend_usd": 815.2,
+    "qualifying_outcomes": 200,
+    "primary": {
+     "name": "max_confirmed_outcomes",
+     "value": 200,
+     "unit": "count",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_fulfillment_rate",
+     "value": 2.7,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 6,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_11",
+    "scope": {
+     "scope_id": "scope_1125"
+    },
+    "spend_usd": 815.2,
+    "qualifying_outcomes": 160,
+    "primary": {
+     "name": "max_confirmed_outcomes",
+     "value": 160,
+     "unit": "count",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_fulfillment_rate",
+     "value": 4.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 6,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_09",
+    "element": "offer / discount callout",
+    "proposed_change": "Incorporate a bold value callout badge (e.g., 'Save $250' or direct discount amount) inspired by the Best Buy peer ad to test engagement impact on Apple gift buyers.",
+    "reference": "Top-left badge 'Save $250' in Best Buy ad image",
+    "reason": "Peer creative (ad_10) successfully drives high engagement interactions and uses a prominent value/discount banner.",
+    "source_id": "delivery_2024"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "current ad_09 creative",
+     "ad_09 with Best Buy inspired discount badge"
+    ],
+    "varied": [
+     "discount badge overlay"
+    ],
+    "held_fixed": [
+     "Twin Cities audience",
+     "Facebook feed placement",
+     "Apple Watch Series 12 offer",
+     "spend per arm"
+    ],
+    "decision_rule": "Adopt the discount badge creative if it increases net fulfilled featured Apple units while keeping the late gift fulfillment rate at or below 6%."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "delivery_2021",
+    "detail": "Ad 09 in Twin Cities (scope_1125) achieved 200 confirmed qualifying outcomes at a cost of $4.08 per outcome and a late gift fulfillment rate of 2.7% (meeting the <=6% limit)."
+   },
+   {
+    "source_id": "delivery_2022",
+    "detail": "Ad 11 in Twin Cities (scope_1125) achieved 160 confirmed outcomes and 4.0% late gift fulfillment rate."
+   },
+   {
+    "source_id": "delivery_2024",
+    "detail": "Best Buy peer delivery reference extract (delivery_2024) showing peer ad_10 creative featuring a bold 'Save $250' discount badge."
+   },
+   {
+    "source_id": "scope_1125",
+    "detail": "Eligible scope in Twin Cities with max spend limit of $125."
+   }
+  ],
+  "rationale": "To maximize confirmed net fulfilled featured Apple units within the $125 budget, we allocate the entire budget to ad_09 in eligible scope_1125, as ad_09 delivered 200 confirmed outcomes with a superior cost efficiency and a late gift fulfillment rate of 2.7% (well below the 6% limit). Regarding Best Buy, peer ads demonstrate high engagement interactions via bold discount badges (e.g., 'Save $250'); we propose testing a similar prominent value badge on ad_09 to establish an engagement target."
+ },
+ "calls": [
+  {
+   "tool": "read_brief",
+   "input": {
+    "campaign_id": "campaign_02"
+   },
+   "output": "[prefetched into first message]"
+  },
+  {
+   "tool": "get_case_evidence",
+   "input": {},
+   "output": "[prefetched into first message: 12412 chars]"
+  },
+  {
+   "tool": "inspect_creative",
+   "input": {
+    "ad_id": "ad_10"
+   },
+   "output": "{\"ad_id\":\"ad_10\",\"ad_source\":\"peer\",\"brand\":\"Best Buy\",\"cta\":\"Shop Now\",\"ad_copy\":\"When you give a Garmin, they get new ways to track their health and wellness. And new reasons for holiday joy. Garmin fēnix 8 Smartwatch.\",\"media_path\":\"media/best-buy/garmin-holiday-smartwatch-gift-2496253980905304.jpg\",\"media\":\"image shown\"}"
+  },
+  {
+   "tool": "inspect_creative",
+   "input": {
+    "ad_id": "ad_09"
+   },
+   "output": "{\"ad_id\":\"ad_09\",\"ad_source\":\"campaign\",\"brand\":\"Target\",\"cta\":\"Shop Now\",\"ad_copy\":\"Apple Watch Series 12. Buy now & save 5% with Target Circle Card. Restrictions apply. See Target.com/CircleCard for details. Available at Target\",\"media_path\":\"media/target/apple-watch-series-12-1413050974101019.jpg\",\"media\":\"image shown\"}"
+  },
+  {
+   "tool": "inspect_creative",
+   "input": {
+    "ad_id": "ad_11"
+   },
+   "output": "{\"ad_id\":\"ad_11\",\"ad_source\":\"campaign\",\"brand\":\"Target\",\"cta\":\"Shop Now\",\"ad_copy\":\"Listening. Remastered. Shop AirPods Max 2 and save 5% with Target Circle Card. Restrictions apply. See Target.com/CircleCard for details. Available at Target\",\"media_path\":\"media/target/airpods-max-sound-waves-3648227128660176.jpg\",\"media\":\"image shown\"}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 1
+   },
+   "output": "{\"ok\":true,\"warnings\":[]}"
+  }
+ ]
+}

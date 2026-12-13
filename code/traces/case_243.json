@@ -1,0 +1,141 @@
+{
+ "case_id": "case_243",
+ "model": "gemini-3.1-flash-lite",
+ "model_calls": [
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 4029,
+   "output": 23,
+   "cache_read": 4068,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 2044,
+   "output": 23,
+   "cache_read": 6096,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 2095,
+   "output": 705,
+   "cache_read": 6088,
+   "cache_write": 0
+  }
+ ],
+ "validation_rounds": [
+  {
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "plan": {
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_123",
+    "scope": {
+     "scope_id": "scope_447"
+    },
+    "allocation_usd": 155
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_123",
+    "scope": {
+     "scope_id": "scope_447"
+    },
+    "primary": {
+     "name": "net_value",
+     "value": 36.95,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "coastal_collection_return_rate",
+     "value": 8.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_124",
+    "scope": {
+     "scope_id": "scope_447"
+    },
+    "primary": {
+     "name": "net_value",
+     "value": 34.65,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "coastal_collection_return_rate",
+     "value": 6.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "scope_447",
+    "detail": "Scope 447 is the only eligible scope for the campaign in New York."
+   },
+   {
+    "source_id": "delivery_994",
+    "detail": "Ad 123 performance in scope 447: $5.05 cost per outcome, 8% return rate."
+   },
+   {
+    "source_id": "delivery_995",
+    "detail": "Ad 124 performance in scope 447: $7.35 cost per outcome, 6% return rate."
+   }
+  ],
+  "rationale": "Ad 123 provides a higher net value per order ($36.95) compared to Ad 124 ($34.65) while remaining within the 8% return rate limit. Therefore, the entire $155 budget is allocated to Ad 123 in the eligible scope 447."
+ },
+ "calls": [
+  {
+   "tool": "read_brief",
+   "input": {
+    "campaign_id": "campaign_26"
+   },
+   "output": "[prefetched into first message]"
+  },
+  {
+   "tool": "get_case_evidence",
+   "input": {},
+   "output": "[prefetched into first message: 6538 chars]"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "42.0 - 5.05"
+   },
+   "output": "{\"result\":36.95}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "42.0 - 7.35"
+   },
+   "output": "{\"result\":34.65}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 1
+   },
+   "output": "{\"ok\":true,\"warnings\":[]}"
+  }
+ ]
+}

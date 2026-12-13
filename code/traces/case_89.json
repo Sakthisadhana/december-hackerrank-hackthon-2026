@@ -1,0 +1,187 @@
+{
+ "case_id": "case_89",
+ "model": "gemini-3.5-flash-lite",
+ "model_calls": [
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 9522,
+   "output": 21,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 3478,
+   "output": 39,
+   "cache_read": 6101,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 3688,
+   "output": 21,
+   "cache_read": 6096,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 3733,
+   "output": 1008,
+   "cache_read": 6090,
+   "cache_write": 0
+  }
+ ],
+ "validation_rounds": [
+  {
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "plan": {
+  "allocations_json": [],
+  "unallocated_budget_usd": 150,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_153",
+    "scope": {
+     "scope_id": "scope_154"
+    },
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.97,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_case_return_rate",
+     "value": null,
+     "unit": "percent",
+     "status": "pending",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": null
+    }
+   },
+   {
+    "ad_variant_id": "ad_33",
+    "scope": {
+     "scope_id": "scope_154"
+    },
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 8.17,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_case_return_rate",
+     "value": 8.74,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_153",
+    "element": "ad copy opening line",
+    "proposed_change": "Keep the proposed opening line ('Check your iPhone model before choosing a Stack Leatherette color.') once secondary return metrics settle.",
+    "reference": "Check your iPhone model before choosing a Stack Leatherette color.",
+    "reason": "Lower cost per outcome ($4.97 vs $8.17 for control ad_33), but secondary return rate status is currently pending until May 19, 2026.",
+    "source_id": "ad_153"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_89",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Added opening line to existing ad copy ('Check your iPhone model before choosing a Stack Leatherette color.')"
+    ],
+    "held_fixed": [
+     "audience eligibility",
+     "platform and placement",
+     "delivery dates",
+     "media asset",
+     "offer",
+     "original body copy",
+     "CTA label",
+     "total arm spend"
+    ],
+    "finding": "Treatment ad_153 achieved a lower cost per outcome ($4.97 vs $8.17), but its secondary return rate is pending (settles on 2026-05-19)."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "delivery_565",
+    "detail": "Treatment ad_153 delivered in scope_154 with 138 qualifying outcomes and $686.16 spend."
+   },
+   {
+    "source_id": "delivery_564",
+    "detail": "Control ad_33 delivered in scope_154 with 84 qualifying outcomes, $686.16 spend, and 8.74% return rate."
+   },
+   {
+    "source_id": "ab-test_89",
+    "comparison_id": "ab-test_89",
+    "detail": "A/B test comparing control ad_33 and treatment ad_153 in Mumbai."
+   },
+   {
+    "source_id": "secondary-report_655",
+    "detail": "Secondary return rate for ad_153 is pending and settles on 2026-05-19."
+   }
+  ],
+  "rationale": "Although treatment ad_153 achieved a superior cost per outcome ($4.97 versus $8.17 for control ad_33) in Mumbai, its secondary return rate metric is pending and does not settle until May 19, 2026 (after the decision deadline of May 18, 2026). Therefore, the team cannot apply the proposed creative edit before the next flight today. Budget is left unallocated."
+ },
+ "calls": [
+  {
+   "tool": "read_brief",
+   "input": {
+    "campaign_id": "campaign_07"
+   },
+   "output": "[prefetched into first message]"
+  },
+  {
+   "tool": "get_case_evidence",
+   "input": {},
+   "output": "[prefetched into first message: 10338 chars]"
+  },
+  {
+   "tool": "sql_query",
+   "input": {
+    "sql": "SELECT * FROM sqlite_master"
+   },
+   "output": "{\"columns\":[\"type\",\"name\",\"tbl_name\",\"rootpage\",\"sql\"],\"rows\":[],\"truncated\":false}"
+  },
+  {
+   "tool": "compare_rates",
+   "input": {
+    "success_b": 0,
+    "n_a": 618,
+    "n_b": 522,
+    "success_a": 54
+   },
+   "output": "{\"rate_a\":0.08737864077669903,\"rate_b\":0.0,\"diff\":0.08737864077669903,\"ci95\":[0.06511430256514365,0.10964297898825441],\"p_value\":4.532051525511389e-12,\"supports_difference\":true,\"note\":\"Small samples rarely support a winner; say so and propose a test instead of over-claiming.\"}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "138 / 138"
+   },
+   "output": "{\"result\":1.0}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 1
+   },
+   "output": "{\"ok\":true,\"warnings\":[]}"
+  }
+ ]
+}

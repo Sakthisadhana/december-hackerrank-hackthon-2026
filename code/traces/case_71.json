@@ -1,0 +1,214 @@
+{
+ "case_id": "case_71",
+ "model": "gemini-3.5-flash-lite",
+ "model_calls": [
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 12338,
+   "output": 34,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 4695,
+   "output": 1682,
+   "cache_read": 12227,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 2342,
+   "output": 1632,
+   "cache_read": 16301,
+   "cache_write": 0
+  }
+ ],
+ "validation_rounds": [
+  {
+   "errors": [
+    "evidence source_id scorecards_by_ad_and_scope was not in the retrieved evidence"
+   ],
+   "warnings": []
+  },
+  {
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "plan": {
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_201",
+    "scope": {
+     "scope_id": "scope_1094"
+    },
+    "allocation_usd": 150.0
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_200",
+    "scope": {
+     "scope_id": "scope_1094"
+    },
+    "spend_usd": 685.71,
+    "qualifying_outcomes": 51,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 13.45,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_soundgear_clips_return_rate",
+     "value": 6.67,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_201",
+    "scope": {
+     "scope_id": "scope_1094"
+    },
+    "spend_usd": 685.71,
+    "qualifying_outcomes": 69,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 9.94,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_soundgear_clips_return_rate",
+     "value": 6.35,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_201",
+    "element": "video framing / opening scene",
+    "proposed_change": "Open with the forward-facing outdoor running footage showing how JBL Soundgear Clips sit on the ear during an everyday workout (as specified in ad-limit_819/ad-limit_820), avoiding fit-only side profile clips.",
+    "reference": "00:00-00:03, ad_201 media path media/jbl/soundgear-sisters-training-1022795287549995.mp4 and copy 'See how JBL Soundgear Clips sit on the ear during an everyday workout.'",
+    "reason": "Ad_201 delivered superior performance ($9.94 cost per confirmed outcome vs $13.45 for ad_200) while strictly adhering to the trafficking and framing requirements of ad-limit_819/ad-limit_820.",
+    "source_id": "ad-limit_819"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_71",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "ad variant (ad_200 vs ad_201) and associated video delivery payload"
+    ],
+    "held_fixed": [
+     "California open-ear placement scope_1094",
+     "audience",
+     "delivery dates",
+     "offer",
+     "destination",
+     "CTA"
+    ],
+    "finding": "Ad_201 (arm_02) achieved 69 qualifying outcomes at $9.94 per outcome with a 6.35% return rate, outperforming ad_200 (arm_01) which had 51 outcomes at $13.45 per outcome and a 6.67% return rate. Both met the 10% return rate limit."
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "current training opening",
+     "enhanced product demo opening"
+    ],
+    "varied": [
+     "opening scene framing of clip placement"
+    ],
+    "held_fixed": [
+     "California open-ear placement scope_1094",
+     "audience",
+     "offer",
+     "destination",
+     "CTA"
+    ],
+    "decision_rule": "Switch if the edit lowers cost per retained Soundgear Clips order and the seven-day return rate remains at or below 10% after both arms settle."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "scope_1094",
+    "detail": "Eligible California open-ear placement scope with max spend USD 150."
+   },
+   {
+    "source_id": "ad-limit_819",
+    "detail": "Signed trafficking handoff requiring forward-facing outdoor running footage with training caption for ad_200 and ad_201."
+   },
+   {
+    "source_id": "delivery_1978",
+    "detail": "Ad_200 delivery in scope_1094 resulting in 51 outcomes at $13.45 cost per outcome and 6.67% return rate."
+   },
+   {
+    "source_id": "delivery_1979",
+    "detail": "Ad_201 delivery in scope_1094 resulting in 69 outcomes at $9.94 cost per outcome and 6.35% return rate."
+   },
+   {
+    "source_id": "ab-test_71",
+    "detail": "Completed account experiment comparing ad_200 (arm_01) and ad_201 (arm_02)."
+   }
+  ],
+  "rationale": "We allocate the full USD 150 budget to ad_201 in the eligible California open-ear placement (scope_1094) because it outperformed ad_200 in the completed trial (ab-test_71) with a lower cost per outcome ($9.94 vs $13.45) while well satisfying the 10% return rate secondary limit (6.35%). Ad_201 respects the inventory note and trafficking handoff (ad-limit_819/ad-limit_820) using the correct forward-facing outdoor running framing. No budget is left unallocated as ad_201 fully absorbs the $150 cap."
+ },
+ "calls": [
+  {
+   "tool": "read_brief",
+   "input": {
+    "campaign_id": "campaign_25"
+   },
+   "output": "[prefetched into first message]"
+  },
+  {
+   "tool": "get_case_evidence",
+   "input": {},
+   "output": "[prefetched into first message: 19955 chars]"
+  },
+  {
+   "tool": "inspect_creative",
+   "input": {
+    "at_seconds": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "ad_id": "ad_200"
+   },
+   "output": "{\"ad_id\":\"ad_200\",\"ad_source\":\"campaign\",\"brand\":\"JBL\",\"cta\":\"Shop now\",\"ad_copy\":\"See how JBL Soundgear Clips sit on the ear during an everyday workout.\",\"media_path\":\"media/jbl/soundgear-sisters-training-1022795287549995.mp4\",\"duration_s\":53.9,\"media\":\"video frames shown at seconds [0, 1, 2, 3]\"}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 1
+   },
+   "output": "{\"validation_errors\":[\"evidence source_id scorecards_by_ad_and_scope was not in the retrieved evidence\"]}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 2
+   },
+   "output": "{\"ok\":true,\"warnings\":[]}"
+  }
+ ]
+}

@@ -1,0 +1,217 @@
+{
+ "case_id": "case_313",
+ "model": "gemini-3.1-flash-lite",
+ "model_calls": [
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 4547,
+   "output": 25,
+   "cache_read": 4070,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 4609,
+   "output": 25,
+   "cache_read": 4065,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 2630,
+   "output": 25,
+   "cache_read": 6092,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 2695,
+   "output": 1194,
+   "cache_read": 6085,
+   "cache_write": 0
+  }
+ ],
+ "validation_rounds": [
+  {
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "plan": {
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_81",
+    "scope": {
+     "scope_id": "scope_1403"
+    },
+    "allocation_usd": 95
+   },
+   {
+    "ad_variant_id": "ad_82",
+    "scope": {
+     "scope_id": "scope_1404"
+    },
+    "allocation_usd": 65
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_81",
+    "scope": {
+     "scope_id": "scope_1403"
+    },
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.1,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "substitution_rate",
+     "value": 6.67,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_82",
+    "scope": {
+     "scope_id": "scope_1404"
+    },
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.9,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "substitution_rate",
+     "value": 7.89,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_84",
+    "scope": {
+     "scope_id": "scope_1403"
+    },
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.04,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "substitution_rate",
+     "value": 14.95,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": false
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "current",
+     "ZIP check first"
+    ],
+    "varied": [
+     "order of ZIP availability check and basket example"
+    ],
+    "held_fixed": [
+     "audience",
+     "placement",
+     "offer"
+    ],
+    "decision_rule": "Test if moving the ZIP check earlier improves the cost per fulfilled first grocery order while keeping the substitution rate at or below 10%."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "scope_1403",
+    "detail": "Scope for Atlanta."
+   },
+   {
+    "source_id": "scope_1404",
+    "detail": "Scope for Chicago."
+   },
+   {
+    "source_id": "ad-limit_530",
+    "detail": "Effective ad limit for ad_81 in scope_1403."
+   },
+   {
+    "source_id": "ad-limit_531",
+    "detail": "Effective ad limit for ad_82 in scope_1404."
+   },
+   {
+    "source_id": "secondary-report_2415",
+    "detail": "Substitution rate for ad_81."
+   },
+   {
+    "source_id": "secondary-report_2416",
+    "detail": "Substitution rate for ad_82."
+   },
+   {
+    "source_id": "secondary-report_2417",
+    "detail": "Substitution rate for ad_84."
+   }
+  ],
+  "rationale": "Ad_81 and ad_82 are the only eligible ads that meet the 10% substitution rate limit. Ad_84, while cheaper, fails the secondary metric limit. I have allocated the maximum allowed spend for ad_81 in Atlanta ($95) and the remainder of the $160 budget to ad_82 in Chicago ($65), which is within its $90 limit. The proposed creative test is recommended to address the user's question about the ZIP check placement."
+ },
+ "calls": [
+  {
+   "tool": "read_brief",
+   "input": {
+    "campaign_id": "campaign_18"
+   },
+   "output": "[prefetched into first message]"
+  },
+  {
+   "tool": "get_case_evidence",
+   "input": {},
+   "output": "[prefetched into first message: 8014 chars]"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "1321.46 / 322"
+   },
+   "output": "{\"result\":4.103913043478261}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "1321.46 / 224"
+   },
+   "output": "{\"result\":5.899375}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "1321.46 / 434"
+   },
+   "output": "{\"result\":3.0448387096774194}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 1
+   },
+   "output": "{\"ok\":true,\"warnings\":[]}"
+  }
+ ]
+}

@@ -1,0 +1,162 @@
+{
+ "case_id": "case_384",
+ "model": "gemini-3.1-flash-lite",
+ "model_calls": [
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 5894,
+   "output": 21,
+   "cache_read": 4073,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 3050,
+   "output": 1004,
+   "cache_read": 8143,
+   "cache_write": 0
+  }
+ ],
+ "validation_rounds": [
+  {
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "plan": {
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_92",
+    "scope": {
+     "scope_id": "scope_1271"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_92",
+    "scope": {
+     "scope_id": "scope_1271"
+    },
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.72,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_air_monarch_iv_return_rate",
+     "value": 6.25,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_93",
+    "scope": {
+     "scope_id": "scope_1271"
+    },
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.43,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_air_monarch_iv_return_rate",
+     "value": 7.35,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": null,
+    "element": "offer",
+    "proposed_change": "Test a limited-time discount or incentive to drive immediate action, inspired by the New Balance peer ad's clear '40% off' offer.",
+    "reference": "ad_95 copy: 'Take up to 40% off select styles.'",
+    "reason": "The peer ad uses a strong, clear discount offer to drive engagement, which could improve our conversion rate.",
+    "source_id": "ad_95"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "current offer",
+     "discount offer"
+    ],
+    "varied": [
+     "offer"
+    ],
+    "held_fixed": [
+     "audience",
+     "placement",
+     "creative imagery"
+    ],
+    "decision_rule": "Switch if the discount offer lowers the cost per retained Air Monarch IV order while keeping the return rate at or below 10%."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "delivery_2222",
+    "detail": "Ad 92 performance in scope 1271."
+   },
+   {
+    "source_id": "delivery_2223",
+    "detail": "Ad 93 performance in scope 1271."
+   },
+   {
+    "source_id": "ad_95",
+    "detail": "Peer ad used for inspiration."
+   },
+   {
+    "source_id": "secondary-report_2251",
+    "detail": "Ad 92 return rate."
+   },
+   {
+    "source_id": "secondary-report_2252",
+    "detail": "Ad 93 return rate."
+   }
+  ],
+  "rationale": "Ad 92 is the most cost-effective option in the eligible scope (California) with a cost per retained order of $4.72, well below Ad 93's $6.43. Both ads meet the 10% return rate limit. The full $125 budget is allocated to Ad 92 to maximize outcomes. New Balance's peer ad suggests testing a clear discount offer to improve engagement."
+ },
+ "calls": [
+  {
+   "tool": "read_brief",
+   "input": {
+    "campaign_id": "campaign_20"
+   },
+   "output": "[prefetched into first message]"
+  },
+  {
+   "tool": "get_case_evidence",
+   "input": {},
+   "output": "[prefetched into first message: 12345 chars]"
+  },
+  {
+   "tool": "inspect_creative",
+   "input": {
+    "ad_id": "ad_95"
+   },
+   "output": "{\"ad_id\":\"ad_95\",\"ad_source\":\"peer\",\"brand\":\"New Balance\",\"cta\":\"Get Directions\",\"ad_copy\":\"Take up to 40% off select styles. Valid in participating stores now through December 28, 2026.\",\"media_path\":\"media/new-balance/holiday-footwear-in-store-29554070647538336.jpg\",\"media\":\"image shown\"}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 1
+   },
+   "output": "{\"ok\":true,\"warnings\":[]}"
+  }
+ ]
+}

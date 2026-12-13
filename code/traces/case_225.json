@@ -1,0 +1,153 @@
+{
+ "case_id": "case_225",
+ "model": "gemini-3.5-flash-lite",
+ "model_calls": [
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 3883,
+   "output": 25,
+   "cache_read": 4067,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 3934,
+   "output": 24,
+   "cache_read": 4062,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 3996,
+   "output": 914,
+   "cache_read": 4057,
+   "cache_write": 0
+  }
+ ],
+ "validation_rounds": [
+  {
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "plan": {
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_71",
+    "scope": {
+     "scope_id": "scope_432"
+    },
+    "allocation_usd": 67.94
+   }
+  ],
+  "unallocated_budget_usd": 82.06,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_71",
+    "scope": {
+     "scope_id": "scope_432"
+    },
+    "spend_usd": 67.94,
+    "qualifying_outcomes": 10,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.79,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "invalid_campaign_code_rate",
+     "value": 7.96,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_72",
+    "scope": {
+     "scope_id": "scope_431"
+    },
+    "spend_usd": 67.94,
+    "qualifying_outcomes": null,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": null,
+     "unit": "USD",
+     "status": "pending"
+    },
+    "secondary": {
+     "name": "invalid_campaign_code_rate",
+     "value": 7.56,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "scope_432",
+    "detail": "Eligible scope for Nashik with confirmed outcome and passing secondary metric."
+   },
+   {
+    "source_id": "delivery_971",
+    "detail": "Ad ad_71 in scope_432 achieved 10 confirmed qualifying outcomes with confirmed secondary rate of 7.96% <= 10% limit."
+   },
+   {
+    "source_id": "ad-limit_91",
+    "detail": "Ad ad_71 spend limit in scope_432 is $75.00."
+   },
+   {
+    "source_id": "scope_431",
+    "detail": "Eligible scope for Parbhani where outcome status is pending."
+   },
+   {
+    "source_id": "delivery_970",
+    "detail": "Ad ad_72 in scope_431 has pending outcome status (settles on 2026-05-22)."
+   }
+  ],
+  "rationale": "We allocate $67.94 to ad_71 in scope_432 (Nashik), which has 10 confirmed qualifying outcomes (exceeding the 8-outcome threshold) and a confirmed invalid campaign code rate of 7.96% meeting the 10% limit. Ad_72 in scope_431 (Parbhani) has a pending outcome status and cannot be funded per the rule requiring confirmed outcomes before funding unproven options. The remaining $82.06 of the $150 budget is left unallocated because no other eligible passing options meet the criteria."
+ },
+ "calls": [
+  {
+   "tool": "read_brief",
+   "input": {
+    "campaign_id": "campaign_16"
+   },
+   "output": "[prefetched into first message]"
+  },
+  {
+   "tool": "get_case_evidence",
+   "input": {},
+   "output": "[prefetched into first message: 5977 chars]"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "67.94 + 67.94"
+   },
+   "output": "{\"result\":135.88}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "150 - 135.88"
+   },
+   "output": "{\"result\":14.120000000000005}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 1
+   },
+   "output": "{\"ok\":true,\"warnings\":[]}"
+  }
+ ]
+}

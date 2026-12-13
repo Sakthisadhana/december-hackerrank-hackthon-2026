@@ -1,0 +1,162 @@
+{
+ "case_id": "case_65",
+ "model": "gemini-3.5-flash-lite",
+ "model_calls": [
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 7952,
+   "output": 23,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 3945,
+   "output": 23,
+   "cache_read": 4062,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 4005,
+   "output": 40,
+   "cache_read": 4057,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 2192,
+   "output": 814,
+   "cache_read": 6080,
+   "cache_write": 0
+  }
+ ],
+ "validation_rounds": [
+  {
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "plan": {
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_58",
+    "scope": {
+     "scope_id": "scope_347"
+    },
+    "allocation_usd": 135.0
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_58",
+    "scope": {
+     "scope_id": "scope_347"
+    },
+    "spend_usd": 300.72,
+    "qualifying_outcomes": 69,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.36,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "two_channel_publication_failure_rate",
+     "value": 9.38,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_61",
+    "scope": {
+     "scope_id": "scope_347"
+    },
+    "spend_usd": 300.72,
+    "qualifying_outcomes": 51,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.9,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "two_channel_publication_failure_rate",
+     "value": 9.3,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "scope_347",
+    "detail": "Eligible scope in US Eastern with max spend cap USD 135."
+   },
+   {
+    "source_id": "delivery_840",
+    "detail": "Ad 58 in scope 347 achieved 69 confirmed qualifying outcomes at cost per outcome USD 4.36 and 9.38% failure rate (meets 12% limit)."
+   },
+   {
+    "source_id": "delivery_841",
+    "detail": "Ad 61 in scope 347 achieved 51 confirmed qualifying outcomes at cost per outcome USD 5.90 and 9.30% failure rate (meets 12% limit)."
+   }
+  ],
+  "rationale": "Ad 58 outperforms Ad 61 in scope 347 on cost per confirmed cross-post ($4.36 vs $5.90) while comfortably meeting the 12% publication failure rate limit at 9.38%. Allocating the full remaining $135 budget to Ad 58 in scope 347 maximizes confirmed outcomes within the scope spend cap."
+ },
+ "calls": [
+  {
+   "tool": "read_brief",
+   "input": {
+    "campaign_id": "campaign_13"
+   },
+   "output": "[prefetched into first message]"
+  },
+  {
+   "tool": "get_case_evidence",
+   "input": {},
+   "output": "[prefetched into first message: 6390 chars]"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "300.72 / 69"
+   },
+   "output": "{\"result\":4.358260869565218}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "300.72 / 51"
+   },
+   "output": "{\"result\":5.896470588235295}"
+  },
+  {
+   "tool": "compare_rates",
+   "input": {
+    "n_a": 288,
+    "n_b": 258,
+    "success_b": 24,
+    "success_a": 27
+   },
+   "output": "{\"rate_a\":0.09375,\"rate_b\":0.09302325581395349,\"diff\":0.0007267441860465129,\"ci95\":[-0.04815624076795865,0.04960972914005168],\"p_value\":0.9767579235500115,\"supports_difference\":false,\"note\":\"Small samples rarely support a winner; say so and propose a test instead of over-claiming.\"}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 1
+   },
+   "output": "{\"ok\":true,\"warnings\":[]}"
+  }
+ ]
+}

@@ -1,0 +1,165 @@
+{
+ "case_id": "case_148",
+ "model": "gemini-3.5-flash-lite",
+ "model_calls": [
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 8052,
+   "output": 20,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 4044,
+   "output": 20,
+   "cache_read": 4062,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 2074,
+   "output": 823,
+   "cache_read": 6087,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 2938,
+   "output": 798,
+   "cache_read": 6085,
+   "cache_write": 0
+  }
+ ],
+ "validation_rounds": [
+  {
+   "errors": [
+    "evidence source_id scorecards_by_ad_and_scope was not in the retrieved evidence"
+   ],
+   "warnings": []
+  },
+  {
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "plan": {
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_47",
+    "scope": {
+     "scope_id": "scope_722"
+    },
+    "allocation_usd": 60.0
+   }
+  ],
+  "unallocated_budget_usd": 60.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_46",
+    "scope": {
+     "scope_id": "scope_721"
+    },
+    "spend_usd": 496.85,
+    "qualifying_outcomes": 90,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.52,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "value": 5.56,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_47",
+    "scope": {
+     "scope_id": "scope_722"
+    },
+    "spend_usd": 496.85,
+    "qualifying_outcomes": 60,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 8.28,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "value": 5.73,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "scope_721",
+    "detail": "Scope for Northeast US has effective ad limit ad-limit_181 for ad_46 of $0.0 max spend."
+   },
+   {
+    "source_id": "scope_722",
+    "detail": "Scope for West Coast US has effective ad limit ad-limit_183 for ad_47 of $60.0 max spend."
+   },
+   {
+    "source_id": "delivery_1413",
+    "detail": "Delivery for ad_47 in scope_722 has confirmed outcomes and secondary rate meeting the limit."
+   }
+  ],
+  "rationale": "Ad_46 in scope_721 has an effective ad limit max spend of $0.0 due to local capacity restrictions, leaving no additional spend available there before the cutoff. Ad_47 in scope_722 has an approved local backup capacity ad limit of $60.0, meets the secondary limit of <=8% failed guide delivery rate, and fully absorbs the allocatable budget up to its limit while leaving the remaining request budget unallocated."
+ },
+ "calls": [
+  {
+   "tool": "read_brief",
+   "input": {
+    "campaign_id": "campaign_10"
+   },
+   "output": "[prefetched into first message]"
+  },
+  {
+   "tool": "get_case_evidence",
+   "input": {},
+   "output": "[prefetched into first message: 6573 chars]"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "18 / 324"
+   },
+   "output": "{\"result\":0.05555555555555555}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "22 / 384"
+   },
+   "output": "{\"result\":0.057291666666666664}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 1
+   },
+   "output": "{\"validation_errors\":[\"evidence source_id scorecards_by_ad_and_scope was not in the retrieved evidence\"]}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 2
+   },
+   "output": "{\"ok\":true,\"warnings\":[]}"
+  }
+ ]
+}

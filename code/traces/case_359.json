@@ -1,0 +1,185 @@
+{
+ "case_id": "case_359",
+ "model": "gemini-3.1-flash-lite",
+ "model_calls": [
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 2733,
+   "output": 23,
+   "cache_read": 8151,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 2781,
+   "output": 22,
+   "cache_read": 8144,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 8108,
+   "output": 951,
+   "cache_read": 4069,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 2995,
+   "output": 947,
+   "cache_read": 10172,
+   "cache_write": 0
+  }
+ ],
+ "validation_rounds": [
+  {
+   "errors": [
+    "evidence source_id scorecards_by_ad_and_scope was not in the retrieved evidence"
+   ],
+   "warnings": []
+  },
+  {
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "plan": {
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_117",
+    "scope": {
+     "scope_id": "scope_1255"
+    },
+    "allocation_usd": 150
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_117",
+    "scope": {
+     "scope_id": "scope_1255"
+    },
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.72,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_soundgear_clips_return_rate",
+     "value": 8.33,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_118",
+    "scope": {
+     "scope_id": "scope_1255"
+    },
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.44,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_soundgear_clips_return_rate",
+     "value": 7.14,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": null,
+    "element": "video opening",
+    "proposed_change": "Open with a close-up product demonstration, similar to the peer ad's focus on the product's physical form.",
+    "reference": "media/anker-soundcore/aeroclip-reviewer-call-clarity-preview-2595000334340609.jpg",
+    "reason": "The peer ad uses a clear, direct product demonstration to drive engagement (2 interactions per click).",
+    "source_id": "delivery_2203"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "current ad_117",
+     "new product-focused opening"
+    ],
+    "varied": [
+     "opening scene"
+    ],
+    "held_fixed": [
+     "audience",
+     "offer",
+     "copy",
+     "CTA"
+    ],
+    "decision_rule": "Switch if the new opening achieves an engagement rate (interactions/clicks) higher than 2.0 and maintains a cost per retained order below $4.72 while keeping returns <= 10%."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "delivery_2203",
+    "detail": "Peer ad ad_122 achieved 3036 interactions from 1518 clicks, an engagement ratio of 2.0."
+   },
+   {
+    "source_id": "delivery_2200",
+    "detail": "ad_117 in scope_1255 has a cost per retained order of $4.72 and return rate of 8.33%."
+   }
+  ],
+  "rationale": "Ad 117 is the most cost-effective option for retained orders in the eligible California scope. The budget is fully allocated to this ad to maximize outcomes. A creative test is proposed to improve engagement by adopting a product-focused opening inspired by the peer ad's successful demonstration."
+ },
+ "calls": [
+  {
+   "tool": "read_brief",
+   "input": {
+    "campaign_id": "campaign_25"
+   },
+   "output": "[prefetched into first message]"
+  },
+  {
+   "tool": "get_case_evidence",
+   "input": {},
+   "output": "[prefetched into first message: 15259 chars]"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "3036 / 1518"
+   },
+   "output": "{\"result\":2.0}"
+  },
+  {
+   "tool": "inspect_creative",
+   "input": {
+    "ad_id": "ad_122"
+   },
+   "output": "{\"ad_id\":\"ad_122\",\"ad_source\":\"peer\",\"brand\":\"Anker soundcore\",\"cta\":\"Shop now\",\"ad_copy\":\"The world's clearest open-ear clip-on earbuds for calls, Mrwhosetheboss Tested. Anker soundcore AeroClip 2 Clear calls, open ears.\",\"media_path\":\"media/anker-soundcore/aeroclip-reviewer-call-clarity-preview-2595000334340609.jpg\",\"media\":\"image shown\"}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 1
+   },
+   "output": "{\"validation_errors\":[\"evidence source_id scorecards_by_ad_and_scope was not in the retrieved evidence\"]}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 2
+   },
+   "output": "{\"ok\":true,\"warnings\":[]}"
+  }
+ ]
+}

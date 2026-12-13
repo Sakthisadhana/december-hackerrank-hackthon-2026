@@ -1,0 +1,149 @@
+{
+ "case_id": "case_260",
+ "model": "gemini-3.1-flash-lite",
+ "model_calls": [
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 4290,
+   "output": 25,
+   "cache_read": 4069,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 4351,
+   "output": 920,
+   "cache_read": 4065,
+   "cache_write": 0
+  }
+ ],
+ "validation_rounds": [
+  {
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "plan": {
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_47",
+    "scope": {
+     "scope_id": "scope_457"
+    },
+    "allocation_usd": 60
+   }
+  ],
+  "unallocated_budget_usd": 60,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_46",
+    "scope": {
+     "scope_id": "scope_457"
+    },
+    "spend_usd": 160.35,
+    "qualifying_outcomes": null,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": null,
+     "unit": "USD",
+     "status": "pending"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "value": 5.52,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_47",
+    "scope": {
+     "scope_id": "scope_457"
+    },
+    "spend_usd": 190.41,
+    "qualifying_outcomes": 36,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.29,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "value": 5.31,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "ad_46",
+     "new_ad_variant"
+    ],
+    "varied": [
+     "creative"
+    ],
+    "held_fixed": [
+     "scope_457",
+     "audience",
+     "offer"
+    ],
+    "decision_rule": "Test a new creative against ad_46 because ad_46 has a pending outcome count in the current cohort. If the new creative achieves a lower cost per confirmed download than ad_47 ($5.29) while maintaining a failed delivery rate <= 8%, it should replace ad_46."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "delivery_1010",
+    "detail": "ad_46 in scope_457 has pending outcome count."
+   },
+   {
+    "source_id": "delivery_1011",
+    "detail": "ad_47 in scope_457 has confirmed cost per outcome of $5.29 and failed delivery rate of 5.31%."
+   },
+   {
+    "source_id": "ad-limit_98",
+    "detail": "ad_47 in scope_457 has a max spend limit of $60."
+   }
+  ],
+  "rationale": "Ad_47 is performing well with a confirmed cost per outcome of $5.29 and meets the secondary limit. Ad_46 has a pending outcome count, so no further budget is allocated to it until the results settle. A test is proposed for ad_46 to explore creative improvements, as the current performance is inconclusive."
+ },
+ "calls": [
+  {
+   "tool": "read_brief",
+   "input": {
+    "campaign_id": "campaign_10"
+   },
+   "output": "[prefetched into first message]"
+  },
+  {
+   "tool": "get_case_evidence",
+   "input": {},
+   "output": "[prefetched into first message: 7485 chars]"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "16 / 290 * 100"
+   },
+   "output": "{\"result\":5.517241379310345}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 1
+   },
+   "output": "{\"ok\":true,\"warnings\":[]}"
+  }
+ ]
+}

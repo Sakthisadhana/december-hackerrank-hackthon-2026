@@ -1,0 +1,184 @@
+{
+ "case_id": "case_80",
+ "model": "gemini-3.5-flash-lite",
+ "model_calls": [
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 11401,
+   "output": 40,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 3479,
+   "output": 21,
+   "cache_read": 8145,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 3542,
+   "output": 1286,
+   "cache_read": 8139,
+   "cache_write": 0
+  }
+ ],
+ "validation_rounds": [
+  {
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "plan": {
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_178",
+    "scope": {
+     "scope_id": "scope_221"
+    },
+    "allocation_usd": 140.0
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_178",
+    "scope": {
+     "scope_id": "scope_221"
+    },
+    "spend_usd": 369.9,
+    "qualifying_outcomes": 84,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.4,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "live_mode_misrouting_rate",
+     "value": 0.95,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 2,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_107",
+    "scope": {
+     "scope_id": "scope_221"
+    },
+    "spend_usd": 369.9,
+    "qualifying_outcomes": 42,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 8.81,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "live_mode_misrouting_rate",
+     "value": 0.99,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 2,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_178",
+    "element": "copy opening and CTA",
+    "proposed_change": "Keep the copy opening 'Open the assigned Payment Link in test mode before starting checkout.' and the CTA 'Learn More' as validated in ab-test_80.",
+    "reference": "ad_178 copy",
+    "reason": "Outperformed control ad_107 in cost per completed test checkout (USD 4.40 vs USD 8.81) while maintaining a low live_mode_misrouting_rate (0.95% <= 2%).",
+    "source_id": "ab-test_80"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_80",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Opening line added to copy",
+     "CTA changed from 'Sign Up' to 'Learn More'"
+    ],
+    "held_fixed": [
+     "audience eligibility",
+     "platform and placement",
+     "delivery dates",
+     "media asset",
+     "offer",
+     "original body copy",
+     "total arm spend"
+    ],
+    "finding": "Arm B (ad_178) achieved 84 qualifying outcomes at $4.40 per outcome with a 0.95% live mode misrouting rate, outperforming control Arm A (ad_107) which achieved 42 outcomes at $8.81 with a 0.99% misrouting rate. Both met the 2% secondary limit."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "ab-test_80",
+    "detail": "Completed A/B test comparing control ad_107 (arm_01) and treatment ad_178 (arm_02) in US Eastern (scope_221)."
+   },
+   {
+    "source_id": "delivery_667",
+    "detail": "Delivery record for ad_178 in scope_221 showing 84 qualifying outcomes and $369.9 spend."
+   },
+   {
+    "source_id": "delivery_666",
+    "detail": "Delivery record for ad_107 in scope_221 showing 42 qualifying outcomes and $369.9 spend."
+   },
+   {
+    "source_id": "secondary-report_762",
+    "detail": "Secondary metric report for ad_178 showing 3 misroutings out of 315 (0.95%)."
+   }
+  ],
+  "rationale": "We allocate the full $140 budget to ad_178 in the eligible US Eastern scope (scope_221), as it achieved a superior cost per completed test checkout of $4.40 compared to $8.81 for control ad_107, while comfortably meeting the live_mode_misrouting_rate limit of <=2% (0.95%). Scope_222 is ineligible (eligible=0), and peer ads are excluded. The completed test ab-test_80 confirms the creative edit (adding 'Open the assigned Payment Link in test mode before starting checkout.' and changing CTA to 'Learn More') drove this performance."
+ },
+ "calls": [
+  {
+   "tool": "read_brief",
+   "input": {
+    "campaign_id": "campaign_23"
+   },
+   "output": "[prefetched into first message]"
+  },
+  {
+   "tool": "get_case_evidence",
+   "input": {},
+   "output": "[prefetched into first message: 17564 chars]"
+  },
+  {
+   "tool": "compare_rates",
+   "input": {
+    "n_a": 303,
+    "success_b": 84,
+    "success_a": 42,
+    "n_b": 315
+   },
+   "output": "{\"rate_a\":0.13861386138613863,\"rate_b\":0.26666666666666666,\"diff\":-0.12805280528052804,\"ci95\":[-0.19049260029589077,-0.0656130102651653],\"p_value\":7.816602450394439e-05,\"supports_difference\":true,\"note\":\"Small samples rarely support a winner; say so and propose a test instead of over-claiming.\"}"
+  },
+  {
+   "tool": "sql_query",
+   "input": {
+    "sql": "SELECT * FROM sqlite_master"
+   },
+   "output": "{\"columns\":[\"type\",\"name\",\"tbl_name\",\"rootpage\",\"sql\"],\"rows\":[],\"truncated\":false}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 1
+   },
+   "output": "{\"ok\":true,\"warnings\":[]}"
+  }
+ ]
+}

@@ -1,0 +1,180 @@
+{
+ "case_id": "case_41",
+ "model": "gemini-3.5-flash-lite",
+ "model_calls": [
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 10569,
+   "output": 40,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 10791,
+   "output": 37,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 2299,
+   "output": 1200,
+   "cache_read": 8746,
+   "cache_write": 0
+  }
+ ],
+ "validation_rounds": [
+  {
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "plan": {
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_147",
+    "scope": {
+     "scope_id": "scope_140"
+    },
+    "allocation_usd": 135
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_147",
+    "scope": {
+     "scope_id": "scope_140"
+    },
+    "spend_usd": 665.35,
+    "qualifying_outcomes": 175,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.8,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "rejected_eligible_area_claim_rate",
+     "value": 6.86,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_21",
+    "scope": {
+     "scope_id": "scope_140"
+    },
+    "spend_usd": 665.35,
+    "qualifying_outcomes": 77,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 8.64,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "rejected_eligible_area_claim_rate",
+     "value": 7.27,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_147",
+    "element": "copy opening line",
+    "proposed_change": "Keep the winning copy edit opening with 'Find a participating Secret Santa poster to start your gift claim.' and repeat it in eligible active scopes.",
+    "reference": "Find a participating Secret Santa poster to start your gift claim.",
+    "reason": "Outperformed the control ad_21 by reducing cost per confirmed gift claim from $8.64 to $3.80 while staying well within the 8% secondary rejection rate limit.",
+    "source_id": "ab-test_41"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_41",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Added an opening line to the existing ad copy ('Find a participating Secret Santa poster to start your gift claim.')"
+    ],
+    "held_fixed": [
+     "Audience eligibility",
+     "Platform and placement",
+     "Delivery dates",
+     "Media asset",
+     "Offer",
+     "Original body copy",
+     "CTA label",
+     "Total arm spend"
+    ],
+    "finding": "Arm B (ad_147 with the added opening line) achieved 175 confirmed claims at a cost per outcome of $3.80 and a secondary rejection rate of 6.86%, outperforming Arm A (control ad_21, 77 outcomes at $8.64, 7.27% rejection rate). Both met the <=8% secondary limit."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "ab-test_41",
+    "detail": "Completed A/B test isolating the copy edit on ad_147 versus control ad_21 in Greater London scope_140."
+   },
+   {
+    "source_id": "scope_140",
+    "detail": "Eligible client scope in Greater London with max spend USD 135."
+   },
+   {
+    "source_id": "delivery_544",
+    "detail": "Delivery record for ad_147 in scope_140 showing 175 confirmed outcomes and 6.86% secondary rejection rate."
+   }
+  ],
+  "rationale": "This plan allocates the full $135 budget to ad_147 in the eligible Greater London scope (scope_140), where the tested creative edit successfully lowered the cost per confirmed gift claim to $3.80 while keeping the secondary rejection rate at 6.86% (below the 8% limit). Ad_147 clearly outperforms the control ad_21 ($8.64 per outcome). No budget is allocated to ineligible scope_141."
+ },
+ "calls": [
+  {
+   "tool": "read_brief",
+   "input": {
+    "campaign_id": "campaign_04"
+   },
+   "output": "[prefetched into first message]"
+  },
+  {
+   "tool": "get_case_evidence",
+   "input": {},
+   "output": "[prefetched into first message: 14529 chars]"
+  },
+  {
+   "tool": "compare_rates",
+   "input": {
+    "n_b": 714,
+    "success_a": 56,
+    "n_a": 770,
+    "success_b": 49
+   },
+   "output": "{\"rate_a\":0.07272727272727272,\"rate_b\":0.06862745098039216,\"diff\":0.004099821746880561,\"ci95\":[-0.02198382860787612,0.030183472101637243],\"p_value\":0.7582717348099872,\"supports_difference\":false,\"note\":\"Small samples rarely support a winner; say so and propose a test instead of over-claiming.\"}"
+  },
+  {
+   "tool": "sql_query",
+   "input": {
+    "sql": "SELECT * FROM ads WHERE ad_id IN ('ad_21', 'ad_147')"
+   },
+   "output": "{\"columns\":[\"ad_id\",\"campaign_id\",\"ad_copy\",\"cta\",\"media_path\",\"ad_source\",\"brand\"],\"rows\":[[\"ad_147\",\"campaign_04\",\"Find a participating Secret Santa poster to start your gift claim.\\nWhat if you could send a free gift, in secret, to someone special? Look out for a poster near you…\",\"Learn More\",\"media/cadbury/secret-santa-jeff-6s-1654608049659933.mp4\",\"campaign\",\"Cadbury\"],[\"ad_21\",\"campaign_04\",\"What if you could send a free gift, in secret, to someone special? Look out for a poster near you…\",\"Learn More\",\"media/cadbury/secret-santa-jeff-6s-1654608049659933.mp4\",\"campaign\",\"Cadbury\"]],\"truncated\":false}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 1
+   },
+   "output": "{\"ok\":true,\"warnings\":[]}"
+  }
+ ]
+}

@@ -1,0 +1,171 @@
+{
+ "case_id": "case_47",
+ "model": "gemini-3.5-flash-lite",
+ "model_calls": [
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 8557,
+   "output": 21,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 2517,
+   "output": 1301,
+   "cache_read": 6097,
+   "cache_write": 0
+  }
+ ],
+ "validation_rounds": [
+  {
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "plan": {
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_162",
+    "scope": {
+     "scope_id": "scope_177"
+    },
+    "allocation_usd": 135
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_162",
+    "scope": {
+     "scope_id": "scope_177"
+    },
+    "spend_usd": 453.12,
+    "qualifying_outcomes": 104,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.36,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "two_channel_publication_failure_rate",
+     "value": 10.75,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_58",
+    "scope": {
+     "scope_id": "scope_177"
+    },
+    "spend_usd": 453.12,
+    "qualifying_outcomes": 48,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 9.44,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "two_channel_publication_failure_rate",
+     "value": 11.24,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_162",
+    "element": "ad copy opening line",
+    "proposed_change": "Keep the added opening line 'Open the preview and check both publishing destinations.' which significantly improved performance.",
+    "reference": "Open the preview and check both publishing destinations.",
+    "reason": "A/B test ab-test_47 demonstrated that adding this opening line improved qualifying outcomes from 48 to 104 and lowered cost per outcome from $9.44 to $4.36 while keeping the publication failure rate below the 12% limit.",
+    "source_id": "ab-test_47"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_47",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Added an opening line to the existing ad copy ('Open the preview and check both publishing destinations.')"
+    ],
+    "held_fixed": [
+     "audience eligibility",
+     "platform and placement",
+     "delivery dates",
+     "media asset",
+     "offer",
+     "original body copy",
+     "CTA label",
+     "total arm spend ($453.12)"
+    ],
+    "finding": "Adding the opening line in Arm B (ad_162) more than doubled qualifying outcomes (104 vs 48) and lowered cost per first confirmed cross-post from $9.44 to $4.36, while successfully meeting the secondary failure rate limit (10.75% vs 12%)."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "scope_177",
+    "detail": "Eligible scope in US Eastern with a max spend cap of USD 135.0."
+   },
+   {
+    "source_id": "scope_178",
+    "detail": "Ineligible scope in US Pacific (eligible = 0)."
+   },
+   {
+    "source_id": "ab-test_47",
+    "detail": "Completed A/B test comparing control ad_58 (arm_01) and treatment ad_162 (arm_02) in scope_177."
+   },
+   {
+    "source_id": "delivery_600",
+    "detail": "Delivery record for ad_162 showing 104 confirmed outcomes and 40/372 failure rate."
+   },
+   {
+    "source_id": "delivery_599",
+    "detail": "Delivery record for ad_58 showing 48 confirmed outcomes and 40/356 failure rate."
+   }
+  ],
+  "rationale": "We allocate the full USD 135 budget to ad_162 in eligible scope scope_177, as evidenced by completed test ab-test_47 where ad_162 achieved a superior cost per outcome ($4.36 vs $9.44 for control ad_58) while safely meeting the secondary two-channel publication failure rate limit of 12% (10.75%). Scope scope_178 is ineligible and therefore receives no budget."
+ },
+ "calls": [
+  {
+   "tool": "read_brief",
+   "input": {
+    "campaign_id": "campaign_13"
+   },
+   "output": "[prefetched into first message]"
+  },
+  {
+   "tool": "get_case_evidence",
+   "input": {},
+   "output": "[prefetched into first message: 8470 chars]"
+  },
+  {
+   "tool": "sql_query",
+   "input": {
+    "sql": "SELECT * FROM sqlite_master"
+   },
+   "output": "{\"columns\":[\"type\",\"name\",\"tbl_name\",\"rootpage\",\"sql\"],\"rows\":[],\"truncated\":false}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 1
+   },
+   "output": "{\"ok\":true,\"warnings\":[]}"
+  }
+ ]
+}

@@ -1,0 +1,163 @@
+{
+ "case_id": "case_258",
+ "model": "gemini-3.1-flash-lite",
+ "model_calls": [
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 7042,
+   "output": 19,
+   "cache_read": 4076,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 11156,
+   "output": 973,
+   "cache_read": 0,
+   "cache_write": 0
+  }
+ ],
+ "validation_rounds": [
+  {
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "plan": {
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_108",
+    "scope": {
+     "scope_id": "scope_802"
+    },
+    "allocation_usd": 70
+   },
+   {
+    "ad_variant_id": "ad_108",
+    "scope": {
+     "scope_id": "scope_803"
+    },
+    "allocation_usd": 35
+   }
+  ],
+  "unallocated_budget_usd": 35,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_107",
+    "scope": {
+     "scope_id": "scope_802"
+    },
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 9.66,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "live_mode_misrouting_rate",
+     "value": 0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 2,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_108",
+    "scope": {
+     "scope_id": "scope_802"
+    },
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.04,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "live_mode_misrouting_rate",
+     "value": 0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 2,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_108",
+    "scope": {
+     "scope_id": "scope_803"
+    },
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 14.67,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "live_mode_misrouting_rate",
+     "value": 0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 2,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "delivery_1548",
+    "detail": "Performance data for ad_107 in scope_802."
+   },
+   {
+    "source_id": "delivery_1549",
+    "detail": "Performance data for ad_108 in scope_802."
+   },
+   {
+    "source_id": "delivery_1550",
+    "detail": "Performance data for ad_108 in scope_803."
+   },
+   {
+    "source_id": "scope_802",
+    "detail": "Scope eligibility and spend cap for US Eastern."
+   },
+   {
+    "source_id": "scope_803",
+    "detail": "Scope eligibility and spend cap for US Pacific."
+   }
+  ],
+  "rationale": "Ad_108 is the most cost-effective creative in both US Eastern and US Pacific markets, outperforming ad_107 in US Eastern. I have allocated the maximum available budget to ad_108 in both eligible scopes, respecting the individual scope caps and ad limits. The remaining budget is unallocated as no other eligible, passing options are available."
+ },
+ "calls": [
+  {
+   "tool": "read_brief",
+   "input": {
+    "campaign_id": "campaign_23"
+   },
+   "output": "[prefetched into first message]"
+  },
+  {
+   "tool": "get_case_evidence",
+   "input": {},
+   "output": "[prefetched into first message: 16260 chars]"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "140 / 2"
+   },
+   "output": "{\"result\":70.0}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 1
+   },
+   "output": "{\"ok\":true,\"warnings\":[]}"
+  }
+ ]
+}

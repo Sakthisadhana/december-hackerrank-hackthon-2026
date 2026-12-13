@@ -1,0 +1,142 @@
+{
+ "case_id": "case_318",
+ "model": "gemini-3.1-flash-lite",
+ "model_calls": [
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 4788,
+   "output": 982,
+   "cache_read": 4071,
+   "cache_write": 0
+  }
+ ],
+ "validation_rounds": [
+  {
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "plan": {
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_154",
+    "scope": {
+     "scope_id": "scope_156"
+    },
+    "allocation_usd": 155
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_154",
+    "scope": {
+     "scope_id": "scope_156"
+    },
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.83,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "invalid_estimate_rate",
+     "value": 6.9,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_37",
+    "scope": {
+     "scope_id": "scope_156"
+    },
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 8.71,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "invalid_estimate_rate",
+     "value": 7.02,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_154",
+    "element": "ad copy",
+    "proposed_change": "Keep the opening line 'Check whether your Android model qualifies before starting an estimate.' as it significantly improved performance.",
+    "reference": "ad_154 copy"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_318",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "opening line in ad copy"
+    ],
+    "held_fixed": [
+     "audience",
+     "platform",
+     "placement",
+     "media asset",
+     "offer",
+     "CTA",
+     "spend"
+    ],
+    "finding": "Adding the opening line 'Check whether your Android model qualifies before starting an estimate.' reduced the cost per completed trade-in estimate from $8.71 to $3.83 while maintaining an invalid estimate rate below the 8% limit."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "ab-test_318",
+    "detail": "Completed A/B test comparing ad_37 (control) and ad_154 (treatment) in scope_156."
+   },
+   {
+    "source_id": "outcome-report_1192",
+    "detail": "Confirmed outcomes for ad_154 in scope_156."
+   },
+   {
+    "source_id": "secondary-report_659",
+    "detail": "Confirmed secondary metric for ad_154 in scope_156."
+   }
+  ],
+  "rationale": "The A/B test (ab-test_318) confirms that adding the opening line 'Check whether your Android model qualifies before starting an estimate.' significantly improved performance, reducing cost per outcome from $8.71 to $3.83. Ad 154 is the most efficient eligible ad in scope 156 and meets the secondary limit. I am allocating the full $155 budget to ad 154 in scope 156."
+ },
+ "calls": [
+  {
+   "tool": "read_brief",
+   "input": {
+    "campaign_id": "campaign_08"
+   },
+   "output": "[prefetched into first message]"
+  },
+  {
+   "tool": "get_case_evidence",
+   "input": {},
+   "output": "[prefetched into first message: 9117 chars]"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 1
+   },
+   "output": "{\"ok\":true,\"warnings\":[]}"
+  }
+ ]
+}

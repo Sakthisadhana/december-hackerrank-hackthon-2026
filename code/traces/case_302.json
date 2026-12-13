@@ -1,0 +1,155 @@
+{
+ "case_id": "case_302",
+ "model": "gemini-3.1-flash-lite",
+ "model_calls": [
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 7230,
+   "output": 20,
+   "cache_read": 4076,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 7272,
+   "output": 1018,
+   "cache_read": 4073,
+   "cache_write": 0
+  }
+ ],
+ "validation_rounds": [
+  {
+   "errors": [],
+   "warnings": [
+    "ad_181 in scope_229 funded with secondary status pending"
+   ]
+  }
+ ],
+ "plan": {
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_181",
+    "scope": {
+     "scope_id": "scope_229"
+    },
+    "allocation_usd": 150
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_181",
+    "scope": {
+     "scope_id": "scope_229"
+    },
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.1,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_soundgear_clips_return_rate",
+     "value": null,
+     "unit": "percent",
+     "status": "pending",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": null
+    }
+   },
+   {
+    "ad_variant_id": "ad_117",
+    "scope": {
+     "scope_id": "scope_229"
+    },
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 10.67,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_soundgear_clips_return_rate",
+     "value": 9.32,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_181",
+    "element": "ad copy",
+    "proposed_change": "Keep the current treatment copy, which includes the opening line: 'See how the clip sits around your ear before choosing a pair.'",
+    "reference": "ab-test_302",
+    "reason": "The treatment (ad_181) significantly outperformed the control (ad_117) in cost per outcome ($6.10 vs $10.67).",
+    "source_id": "ab-test_302"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_302",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "opening line of ad copy"
+    ],
+    "held_fixed": [
+     "audience",
+     "platform",
+     "placement",
+     "media asset",
+     "offer",
+     "CTA"
+    ],
+    "finding": "The treatment (ad_181) achieved 147 outcomes at $6.10 per outcome, compared to 84 outcomes at $10.67 per outcome for the control (ad_117). The treatment's secondary metric is pending until 2026-07-21."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "ab-test_302",
+    "detail": "A/B test comparing ad_117 (control) and ad_181 (treatment) in California."
+   },
+   {
+    "source_id": "secondary-report_774",
+    "detail": "Secondary metric for ad_181 is pending until 2026-07-21."
+   }
+  ],
+  "rationale": "The creative edit (ad_181) significantly improved performance, reducing cost per outcome from $10.67 to $6.10. While the secondary metric for the treatment is pending until 2026-07-21, the strong primary performance justifies allocating the remaining budget to this variant. The team can proceed with the edit, but should monitor the return rate once it settles."
+ },
+ "calls": [
+  {
+   "tool": "read_brief",
+   "input": {
+    "campaign_id": "campaign_25"
+   },
+   "output": "[prefetched into first message]"
+  },
+  {
+   "tool": "get_case_evidence",
+   "input": {},
+   "output": "[prefetched into first message: 16961 chars]"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "147 / 84"
+   },
+   "output": "{\"result\":1.75}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 1
+   },
+   "output": "{\"ok\":true,\"warnings\":[\"ad_181 in scope_229 funded with secondary status pending\"]}"
+  }
+ ]
+}

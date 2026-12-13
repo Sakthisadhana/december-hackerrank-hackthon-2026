@@ -1,0 +1,179 @@
+{
+ "case_id": "case_224",
+ "model": "gemini-3.5-flash-lite",
+ "model_calls": [
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 2343,
+   "output": 19,
+   "cache_read": 6103,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 2387,
+   "output": 1276,
+   "cache_read": 6096,
+   "cache_write": 0
+  }
+ ],
+ "validation_rounds": [
+  {
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "plan": {
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_97",
+    "scope": {
+     "scope_id": "scope_1398"
+    },
+    "allocation_usd": 45.0
+   },
+   {
+    "ad_variant_id": "ad_98",
+    "scope": {
+     "scope_id": "scope_1399"
+    },
+    "allocation_usd": 75.0
+   }
+  ],
+  "unallocated_budget_usd": 10.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_97",
+    "scope": {
+     "scope_id": "scope_1398"
+    },
+    "spend_usd": 880.64,
+    "qualifying_outcomes": 160,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.5,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "value": 7.69,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_98",
+    "scope": {
+     "scope_id": "scope_1399"
+    },
+    "spend_usd": 880.64,
+    "qualifying_outcomes": 104,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 8.47,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "value": 6.76,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_99",
+    "scope": {
+     "scope_id": "scope_1398"
+    },
+    "spend_usd": 880.64,
+    "qualifying_outcomes": 224,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.93,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "value": 15.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": false
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "current ad",
+     "earlier first-order cue"
+    ],
+    "varied": [
+     "timing of first-order cue in creative"
+    ],
+    "held_fixed": [
+     "audience",
+     "placement",
+     "offer"
+    ],
+    "decision_rule": "Switch if moving the first-order cue earlier reduces the seven-day uninstall rate below 10% while maintaining efficient cost per fulfilled first app order."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "scope_1398",
+    "detail": "Colorado mobile iOS scope is eligible with ad_97 meeting the 10% uninstall limit at 7.69% and ad_limit_522 capping spend at $45.0."
+   },
+   {
+    "source_id": "scope_1399",
+    "detail": "Texas mobile Android scope is eligible with ad_98 meeting the 10% uninstall limit at 6.76% and ad_limit_523 capping spend at $75.0."
+   },
+   {
+    "source_id": "delivery_2399",
+    "detail": "Ad_99 in scope_1398 failed the secondary limit with a 15.0% seven-day uninstall rate (exceeding the 10% limit)."
+   }
+  ],
+  "rationale": "We allocate $45.0 to ad_97 in Colorado (scope_1398) and $75.0 to ad_98 in Texas (scope_1399) based on effective ad limits and compliance with the 10% seven-day uninstall rate limit. Ad_99 is excluded because its 15.0% uninstall rate fails the secondary limit. The remaining $10.0 of the $130 budget is left unallocated due to ad spend caps. The proposed creative test is awaiting approval and should not affect today's spend."
+ },
+ "calls": [
+  {
+   "tool": "read_brief",
+   "input": {
+    "campaign_id": "campaign_21"
+   },
+   "output": "[prefetched into first message]"
+  },
+  {
+   "tool": "get_case_evidence",
+   "input": {},
+   "output": "[prefetched into first message: 7322 chars]"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "45 + 75"
+   },
+   "output": "{\"result\":120}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 1
+   },
+   "output": "{\"ok\":true,\"warnings\":[]}"
+  }
+ ]
+}

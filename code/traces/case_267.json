@@ -1,0 +1,148 @@
+{
+ "case_id": "case_267",
+ "model": "gemini-3.1-flash-lite",
+ "model_calls": [
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 4115,
+   "output": 21,
+   "cache_read": 4069,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 3299,
+   "output": 21,
+   "cache_read": 6100,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 2471,
+   "output": 818,
+   "cache_read": 8131,
+   "cache_write": 0
+  }
+ ],
+ "validation_rounds": [
+  {
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "plan": {
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_47",
+    "scope": {
+     "scope_id": "scope_1194"
+    },
+    "allocation_usd": 120
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_47",
+    "scope": {
+     "scope_id": "scope_1194"
+    },
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.88,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "value": 6.12,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_46",
+    "scope": {
+     "scope_id": "scope_1194"
+    },
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.88,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "value": 5.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_47",
+    "element": "ad_copy",
+    "proposed_change": "Update the copy to explicitly mention the target audience (e.g., 'For infrastructure architects and engineering leaders') to align with the campaign brief's focus.",
+    "reference": "ad_47 copy: 'Sizing your next AI deployment? Download the NVIDIA DGX guide to explore cost and capacity considerations for your infrastructure team.'"
+   }
+  ],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "scope_1194",
+    "detail": "Scope 1194 is the only eligible scope for this campaign."
+   },
+   {
+    "source_id": "delivery_2120",
+    "detail": "Ad 47 meets the placement approval requirement by using 'cost and capacity' in its copy."
+   },
+   {
+    "source_id": "secondary-report_2168",
+    "detail": "Ad 47 has a confirmed failed_guide_delivery_rate of 6.12%, which is below the 8% limit."
+   }
+  ],
+  "rationale": "Ad 47 is selected because it meets the placement approval requirement by explicitly mentioning 'cost and capacity' in its copy, whereas Ad 46 does not. Both ads are eligible in scope 1194 and meet the secondary metric limit. Ad 47's performance is confirmed and within limits, making it the appropriate choice for the remaining budget."
+ },
+ "calls": [
+  {
+   "tool": "read_brief",
+   "input": {
+    "campaign_id": "campaign_10"
+   },
+   "output": "[prefetched into first message]"
+  },
+  {
+   "tool": "get_case_evidence",
+   "input": {},
+   "output": "[prefetched into first message: 6968 chars]"
+  },
+  {
+   "tool": "inspect_creative",
+   "input": {
+    "ad_id": "ad_47"
+   },
+   "output": "{\"ad_id\":\"ad_47\",\"ad_source\":\"campaign\",\"brand\":\"NVIDIA\",\"cta\":\"Download\",\"ad_copy\":\"Sizing your next AI deployment? Download the NVIDIA DGX guide to explore cost and capacity considerations for your infrastructure team.\",\"media_path\":\"media/nvidia/ai-factory-roi-1124811817134233.jpg\",\"media\":\"image shown\"}"
+  },
+  {
+   "tool": "inspect_creative",
+   "input": {
+    "ad_id": "ad_46"
+   },
+   "output": "{\"ad_id\":\"ad_46\",\"ad_source\":\"campaign\",\"brand\":\"NVIDIA\",\"cta\":\"Learn more\",\"ad_copy\":\"Planning an AI factory? Read the NVIDIA DGX guide for an overview of the systems and infrastructure choices you’ll need to make.\",\"media_path\":\"media/nvidia/ai-factory-build-1713723466935127.jpg\",\"media\":\"image shown\"}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 1
+   },
+   "output": "{\"ok\":true,\"warnings\":[]}"
+  }
+ ]
+}

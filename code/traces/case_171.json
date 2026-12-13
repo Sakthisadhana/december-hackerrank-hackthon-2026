@@ -1,0 +1,154 @@
+{
+ "case_id": "case_171",
+ "model": "gemini-3.5-flash-lite",
+ "model_calls": [
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 8110,
+   "output": 21,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 2073,
+   "output": 16,
+   "cache_read": 6094,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 2114,
+   "output": 927,
+   "cache_read": 6087,
+   "cache_write": 0
+  }
+ ],
+ "validation_rounds": [
+  {
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "plan": {
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_67",
+    "scope": {
+     "scope_id": "scope_1151"
+    },
+    "allocation_usd": 145.0
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_67",
+    "scope": {
+     "scope_id": "scope_1151"
+    },
+    "spend_usd": 546.98,
+    "qualifying_outcomes": 119,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.6,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "stock_related_cancellation_rate",
+     "value": 5.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_68",
+    "scope": {
+     "scope_id": "scope_1151"
+    },
+    "spend_usd": 546.98,
+    "qualifying_outcomes": 119,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.6,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "stock_related_cancellation_rate",
+     "value": 6.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_67",
+    "element": "copy and messaging",
+    "proposed_change": "Keep visible the copy emphasizing weekend retailer availability and looking for the featured Red Bull multipack at a participating retailer.",
+    "reference": "ad_67 ad_copy",
+    "reason": "Meets placement review and cancellation limit.",
+    "source_id": "ad_67"
+   }
+  ],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "scope_1151",
+    "detail": "Eligible scope in Greater London for adults planning drinks for a holiday gathering with max spend USD 145."
+   },
+   {
+    "source_id": "delivery_2058",
+    "detail": "Delivery of ad_67 in scope_1151 with confirmed cost per outcome of $4.60 and 5.0% cancellation rate."
+   },
+   {
+    "source_id": "delivery_2059",
+    "detail": "Delivery of ad_68 in scope_1151 with confirmed cost per outcome of $4.60 and 6.0% cancellation rate."
+   }
+  ],
+  "rationale": "Ad_67 and Ad_68 both run in the eligible Greater London scope (scope_1151) and meet the secondary stock-related cancellation rate limit of <=8% (5.0% and 6.0% respectively). Ad_67 is funded up to the scope cap of USD 145 to optimize cost per outcome ($4.60 per verified multipack order). Remaining budget is fully allocated, and the creative correctly focuses on retailer availability."
+ },
+ "calls": [
+  {
+   "tool": "read_brief",
+   "input": {
+    "campaign_id": "campaign_15"
+   },
+   "output": "[prefetched into first message]"
+  },
+  {
+   "tool": "get_case_evidence",
+   "input": {},
+   "output": "[prefetched into first message: 6592 chars]"
+  },
+  {
+   "tool": "sql_query",
+   "input": {
+    "sql": "SELECT * FROM sqlite_master"
+   },
+   "output": "{\"columns\":[\"type\",\"name\",\"tbl_name\",\"rootpage\",\"sql\"],\"rows\":[],\"truncated\":false}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "145"
+   },
+   "output": "{\"result\":145}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 1
+   },
+   "output": "{\"ok\":true,\"warnings\":[]}"
+  }
+ ]
+}

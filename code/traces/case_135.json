@@ -1,0 +1,138 @@
+{
+ "case_id": "case_135",
+ "model": "gemini-3.5-flash-lite",
+ "model_calls": [
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 7984,
+   "output": 46,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 8092,
+   "output": 816,
+   "cache_read": 0,
+   "cache_write": 0
+  }
+ ],
+ "validation_rounds": [
+  {
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "plan": {
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_61",
+    "scope": {
+     "scope_id": "scope_384"
+    },
+    "allocation_usd": 135
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_61",
+    "scope": {
+     "scope_id": "scope_384"
+    },
+    "spend_usd": 388.88,
+    "qualifying_outcomes": 68,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.72,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "two_channel_publication_failure_rate",
+     "value": 9.3,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_58",
+    "scope": {
+     "scope_id": "scope_384"
+    },
+    "spend_usd": 388.88,
+    "qualifying_outcomes": 52,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.48,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "two_channel_publication_failure_rate",
+     "value": 9.38,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "scope_384",
+    "detail": "Eligible scope for case_135 with max spend USD 135."
+   },
+   {
+    "source_id": "delivery_899",
+    "detail": "Ad ad_61 delivery in scope_384 achieving 68 confirmed outcomes at USD 5.72 cost per outcome and 9.30% failure rate."
+   },
+   {
+    "source_id": "delivery_898",
+    "detail": "Ad ad_58 delivery in scope_384 achieving 52 confirmed outcomes at USD 7.48 cost per outcome and 9.38% failure rate."
+   }
+  ],
+  "rationale": "In eligible scope_384, ad_61 achieved a lower cost per qualifying outcome ($5.72) than ad_58 ($7.48), while both met the secondary publication failure rate limit of <= 12%. The entire budget of $135 is allocated to ad_61 in scope_384, respecting the scope cap. The discrepancy between scheduled announcements and final results is explained by publication failures and filtering exclusions where channels fail to confirm."
+ },
+ "calls": [
+  {
+   "tool": "read_brief",
+   "input": {
+    "campaign_id": "campaign_13"
+   },
+   "output": "[prefetched into first message]"
+  },
+  {
+   "tool": "get_case_evidence",
+   "input": {},
+   "output": "[prefetched into first message: 6532 chars]"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "388.88 / 52"
+   },
+   "output": "{\"result\":7.478461538461539}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "388.88 / 68"
+   },
+   "output": "{\"result\":5.718823529411765}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 1
+   },
+   "output": "{\"ok\":true,\"warnings\":[]}"
+  }
+ ]
+}

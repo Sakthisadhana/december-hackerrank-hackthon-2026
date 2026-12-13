@@ -1,0 +1,145 @@
+{
+ "case_id": "case_398",
+ "model": "gemini-3.1-flash-lite",
+ "model_calls": [
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 4221,
+   "output": 24,
+   "cache_read": 4069,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 2250,
+   "output": 23,
+   "cache_read": 6097,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 2303,
+   "output": 796,
+   "cache_read": 6090,
+   "cache_write": 0
+  }
+ ],
+ "validation_rounds": [
+  {
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "plan": {
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_135",
+    "scope": {
+     "scope_id": "scope_900"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_135",
+    "scope": {
+     "scope_id": "scope_900"
+    },
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.06,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_exercise_test_failure_rate",
+     "value": 9.72,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_136",
+    "scope": {
+     "scope_id": "scope_901"
+    },
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.59,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_exercise_test_failure_rate",
+     "value": 10.34,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "delivery_1696",
+    "detail": "Ad 135 in scope 900 had 110 outcomes at $4.06 cost per outcome and 9.72% failure rate."
+   },
+   {
+    "source_id": "delivery_1697",
+    "detail": "Ad 136 in scope 901 had 80 outcomes at $5.59 cost per outcome and 10.34% failure rate."
+   },
+   {
+    "source_id": "ad-limit_321",
+    "detail": "Ad 135 in scope 900 has an effective limit of $125."
+   },
+   {
+    "source_id": "ad-limit_323",
+    "detail": "Ad 136 in scope 901 has an effective limit of $62."
+   }
+  ],
+  "rationale": "Ad 135 in scope 900 is the most cost-effective option ($4.06 per outcome) and meets the secondary failure rate limit of 12%. I have allocated the full $125 budget to this ad, which matches its effective ad limit for the current period. Ad 136 is less efficient and its scope has a lower spend cap."
+ },
+ "calls": [
+  {
+   "tool": "read_brief",
+   "input": {
+    "campaign_id": "campaign_29"
+   },
+   "output": "[prefetched into first message]"
+  },
+  {
+   "tool": "get_case_evidence",
+   "input": {},
+   "output": "[prefetched into first message: 7213 chars]"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "446.95 / 110"
+   },
+   "output": "{\"result\":4.0631818181818184}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "446.95 / 80"
+   },
+   "output": "{\"result\":5.586875}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 1
+   },
+   "output": "{\"ok\":true,\"warnings\":[]}"
+  }
+ ]
+}

@@ -1,0 +1,198 @@
+{
+ "case_id": "case_86",
+ "model": "gemini-3.5-flash-lite",
+ "model_calls": [
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 9902,
+   "output": 34,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 6240,
+   "output": 1567,
+   "cache_read": 8144,
+   "cache_write": 0
+  }
+ ],
+ "validation_rounds": [
+  {
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "plan": {
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_208",
+    "scope": {
+     "scope_id": "scope_1106"
+    },
+    "allocation_usd": 160.0
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_208",
+    "scope": {
+     "scope_id": "scope_1106"
+    },
+    "spend_usd": 791.44,
+    "qualifying_outcomes": 101,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.84,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "featured_bar_substitution_rate",
+     "value": 6.52,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_209",
+    "scope": {
+     "scope_id": "scope_1106"
+    },
+    "spend_usd": 791.44,
+    "qualifying_outcomes": 75,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 10.55,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "featured_bar_substitution_rate",
+     "value": 7.41,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_208",
+    "element": "video opening",
+    "proposed_change": "Open with the close-up product bite/sniff shot from 00:02-00:03 instead of the commuter bag pull.",
+    "reference": "00:02-00:03",
+    "reason": "Segment engagement and conversion metrics indicate higher interest when the product texture/scent feature is highlighted early.",
+    "source_id": "video-segment_607"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_86",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "video asset length and opening footage (ad_209 6s pack shot vs ad_208 15s train rider holding bar)"
+    ],
+    "held_fixed": [
+     "audience (Northeast 55+ iOS YouTube)",
+     "placement",
+     "offer",
+     "destination",
+     "CTA"
+    ],
+    "finding": "ad_208 achieved a lower cost per outcome ($7.84 per retained order with featured creme bar, vs $10.55 for ad_209) while both variants met the 10% substitution rate limit (6.52% vs 7.41%)."
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "current opening (ad_208 commuter bag pull)",
+     "product-forward opening (craveable bite/scent shot at 00:02)"
+    ],
+    "varied": [
+     "opening scene timestamp 00:00-00:02 vs 00:02-00:03"
+    ],
+    "held_fixed": [
+     "audience",
+     "placement",
+     "offer",
+     "destination",
+     "CTA",
+     "remaining 15s ad_208 footage"
+    ],
+    "decision_rule": "Switch if the product-forward opening further lowers cost per retained order with featured creme bar while keeping the featured bar substitution rate at or below 10%."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "scope_1106",
+    "detail": "Eligible Northeast mobile iOS 55+ YouTube scope for campaign_27."
+   },
+   {
+    "source_id": "ad-limit_867",
+    "detail": "Ad limit and trafficking handoff for ad_208 in scope_1106 requiring the commuter-story placement where train rider visibly holds the bar."
+   },
+   {
+    "source_id": "delivery_1995",
+    "detail": "Delivery record for ad_208 showing 101 qualifying outcomes, spend of $791.44, and confirmed secondary substitution rate of 6.52%."
+   },
+   {
+    "source_id": "delivery_1996",
+    "detail": "Delivery record for ad_209 showing 75 qualifying outcomes, spend of $791.44, and confirmed secondary substitution rate of 7.41%."
+   },
+   {
+    "source_id": "ab-test_86",
+    "detail": "Completed A/B test comparing ad_208 and ad_209."
+   },
+   {
+    "source_id": "video-segment_607",
+    "detail": "Video segment metrics for ad_208 during the 1000ms-2219ms playback window."
+   }
+  ],
+  "rationale": "Ad_208 outperformed ad_209 in the Northeast retail placement by delivering a lower cost per retained order with a featured creme bar ($7.84 vs $10.55), while successfully meeting the secondary substitution rate limit of <=10% (6.52%). We allocate the full $160 budget to ad_208 in scope_1106, adhering to the trafficking handoff and ad limits. A follow-up A/B test is proposed to evaluate an earlier product-forward opening on ad_208."
+ },
+ "calls": [
+  {
+   "tool": "read_brief",
+   "input": {
+    "campaign_id": "campaign_27"
+   },
+   "output": "[prefetched into first message]"
+  },
+  {
+   "tool": "get_case_evidence",
+   "input": {},
+   "output": "[prefetched into first message: 11950 chars]"
+  },
+  {
+   "tool": "inspect_creative",
+   "input": {
+    "at_seconds": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "ad_id": "ad_208"
+   },
+   "output": "{\"ad_id\":\"ad_208\",\"ad_source\":\"campaign\",\"brand\":\"Hershey’s\",\"cta\":\"Shop Now\",\"ad_copy\":\"Check which featured HERSHEY’S Creme Bars are available at a participating retailer.\",\"media_path\":\"media/hersheys/creme-bars-15s-1419606686685883.mp4\",\"duration_s\":15.0,\"media\":\"video frames shown at seconds [0, 1, 2, 3]\"}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 1
+   },
+   "output": "{\"ok\":true,\"warnings\":[]}"
+  }
+ ]
+}

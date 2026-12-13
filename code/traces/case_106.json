@@ -1,0 +1,176 @@
+{
+ "case_id": "case_106",
+ "model": "gemini-3.5-flash-lite",
+ "model_calls": [
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 5361,
+   "output": 22,
+   "cache_read": 5526,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 3309,
+   "output": 1381,
+   "cache_read": 8830,
+   "cache_write": 0
+  }
+ ],
+ "validation_rounds": [
+  {
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "plan": {
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_117",
+    "scope": {
+     "scope_id": "scope_1118"
+    },
+    "allocation_usd": 150
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_117",
+    "scope": {
+     "scope_id": "scope_1118"
+    },
+    "spend_usd": 1003.99,
+    "qualifying_outcomes": 195,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.15,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_soundgear_clips_return_rate",
+     "value": 8.33,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_118",
+    "scope": {
+     "scope_id": "scope_1118"
+    },
+    "spend_usd": 1003.99,
+    "qualifying_outcomes": 143,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.02,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_soundgear_clips_return_rate",
+     "value": 7.14,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": null,
+    "element": "reviewer/influencer product demonstration and close-up product callout",
+    "proposed_change": "Incorporate a reviewer or creator holding up the product close to the camera in the opening frame, inspired by the Anker soundcore peer ad format.",
+    "reference": "media/anker-soundcore/aeroclip-reviewer-call-clarity-preview-2595000334340609.jpg",
+    "reason": "Peer ad ad_122 utilizes an influencer-led reviewer close-up holding the clip-on earbud to immediately establish clarity and form factor, which can be tested as an engagement target.",
+    "source_id": "delivery_2014"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "current get-away opening",
+     "reviewer close-up product demonstration opening"
+    ],
+    "varied": [
+     "video opening scene"
+    ],
+    "held_fixed": [
+     "California audience (scope_1118)",
+     "copy",
+     "CTA",
+     "offer",
+     "placement"
+    ],
+    "decision_rule": "Adopt the reviewer close-up opening if it improves engagement rate (clicks/impressions or interactions/impressions) compared to baseline while keeping the return rate at or below 10%."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_106",
+    "detail": "Case ID and request parameters including budget of $150 and objective of cost_per_outcome for retained eligible Soundgear Clips orders."
+   },
+   {
+    "source_id": "campaign_25",
+    "detail": "Campaign brief for JBL Soundgear Clips specifying California and Florida targeting and success criteria."
+   },
+   {
+    "source_id": "scope_1118",
+    "detail": "Eligible scope in California with a max spend of $150."
+   },
+   {
+    "source_id": "scope_1119",
+    "detail": "Ineligible scope in Florida (eligible = 0)."
+   },
+   {
+    "source_id": "delivery_2011",
+    "detail": "Ad ad_117 performance in scope_1118: $5.15 cost per outcome with an 8.33% return rate (meets 10% limit)."
+   },
+   {
+    "source_id": "delivery_2012",
+    "detail": "Ad ad_118 performance in scope_1118: $7.02 cost per outcome with a 7.14% return rate (meets 10% limit)."
+   },
+   {
+    "source_id": "delivery_2014",
+    "detail": "Peer reference extract for Anker soundcore ad ad_122 demonstrating reviewer-led product presentation."
+   }
+  ],
+  "rationale": "In California (scope_1118), ad_117 achieves a lower cost per retained Soundgear Clips order ($5.15) than ad_118 ($7.02) while successfully meeting the secondary return rate limit of 10% (8.33%). The full $150 budget is allocated to ad_117 within scope_1118. Anker soundcore's peer ad (ad_122) provides a clear benchmark for testing an influencer reviewer close-up opening to set future engagement targets."
+ },
+ "calls": [
+  {
+   "tool": "read_brief",
+   "input": {
+    "campaign_id": "campaign_25"
+   },
+   "output": "[prefetched into first message]"
+  },
+  {
+   "tool": "get_case_evidence",
+   "input": {},
+   "output": "[prefetched into first message: 15262 chars]"
+  },
+  {
+   "tool": "inspect_creative",
+   "input": {
+    "ad_id": "ad_122"
+   },
+   "output": "{\"ad_id\":\"ad_122\",\"ad_source\":\"peer\",\"brand\":\"Anker soundcore\",\"cta\":\"Shop now\",\"ad_copy\":\"The world's clearest open-ear clip-on earbuds for calls, Mrwhosetheboss Tested. Anker soundcore AeroClip 2 Clear calls, open ears.\",\"media_path\":\"media/anker-soundcore/aeroclip-reviewer-call-clarity-preview-2595000334340609.jpg\",\"media\":\"image shown\"}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 1
+   },
+   "output": "{\"ok\":true,\"warnings\":[]}"
+  }
+ ]
+}

@@ -1,0 +1,140 @@
+{
+ "case_id": "case_293",
+ "model": "gemini-3.1-flash-lite",
+ "model_calls": [
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 6660,
+   "output": 28,
+   "cache_read": 4075,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 10781,
+   "output": 28,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 6775,
+   "output": 688,
+   "cache_read": 4068,
+   "cache_write": 0
+  }
+ ],
+ "validation_rounds": [
+  {
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "plan": {
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_13",
+    "scope": {
+     "scope_id": "scope_291"
+    },
+    "allocation_usd": 42
+   },
+   {
+    "ad_variant_id": "ad_12",
+    "scope": {
+     "scope_id": "scope_292"
+    },
+    "allocation_usd": 58
+   }
+  ],
+  "unallocated_budget_usd": 20,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_13",
+    "scope": {
+     "scope_id": "scope_291"
+    },
+    "primary": {
+     "name": "max_confirmed_outcomes",
+     "value": 10,
+     "unit": "count",
+     "status": "projected"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "value": 8.33,
+     "unit": "percent",
+     "status": "projected",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_12",
+    "scope": {
+     "scope_id": "scope_292"
+    },
+    "primary": {
+     "name": "max_confirmed_outcomes",
+     "value": 7,
+     "unit": "count",
+     "status": "projected"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "value": 5.56,
+     "unit": "percent",
+     "status": "projected",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_293",
+    "detail": "The two-market bundle provides 17 total projected qualifying orders with a combined projected uninstall rate of 6.67% (2 uninstalls from 30 installs), which meets the 10% limit."
+   }
+  ],
+  "rationale": "The two-market bundle is the most efficient option, projecting 17 total qualifying orders while maintaining a combined uninstall rate of 6.67%, well within the 10% limit. This option uses $100 of the $120 budget, leaving $20 unallocated as no other eligible, passing options are available to absorb the remaining funds."
+ },
+ "calls": [
+  {
+   "tool": "read_brief",
+   "input": {
+    "campaign_id": "campaign_03"
+   },
+   "output": "[prefetched into first message]"
+  },
+  {
+   "tool": "get_case_evidence",
+   "input": {},
+   "output": "[prefetched into first message: 13966 chars]"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "(3 + 1) / (20 + 20)"
+   },
+   "output": "{\"result\":0.1}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "(1 + 1) / (12 + 18)"
+   },
+   "output": "{\"result\":0.06666666666666667}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 1
+   },
+   "output": "{\"ok\":true,\"warnings\":[]}"
+  }
+ ]
+}

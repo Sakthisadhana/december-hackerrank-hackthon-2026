@@ -1,0 +1,160 @@
+{
+ "case_id": "case_128",
+ "model": "gemini-3.5-flash-lite",
+ "model_calls": [
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 10388,
+   "output": 22,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 15318,
+   "output": 1116,
+   "cache_read": 10213,
+   "cache_write": 0
+  }
+ ],
+ "validation_rounds": [
+  {
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "plan": {
+  "allocations_json": [],
+  "unallocated_budget_usd": 125,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_09",
+    "scope": {
+     "scope_id": "scope_133"
+    },
+    "spend_usd": 814.87,
+    "qualifying_outcomes": 91,
+    "primary": {
+     "name": "max_confirmed_outcomes",
+     "value": 91,
+     "unit": "count",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_fulfillment_rate",
+     "value": 5.49,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 6,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_145",
+    "scope": {
+     "scope_id": "scope_133"
+    },
+    "spend_usd": 814.87,
+    "qualifying_outcomes": 154,
+    "primary": {
+     "name": "max_confirmed_outcomes",
+     "value": 154,
+     "unit": "count",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_fulfillment_rate",
+     "value": null,
+     "unit": "percent",
+     "status": "pending",
+     "operator": "<=",
+     "limit": 6,
+     "meets_limit": null
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_145",
+    "element": "caption opening line",
+    "proposed_change": "Keep the proposed creative edit (“Check holiday pickup availability for this Apple Watch before you order.”), but do not apply it officially in Twin Cities until the secondary late gift fulfillment rate report settles.",
+    "reference": "ad_145 ad_copy",
+    "reason": "Arm B generated 154 confirmed outcomes compared to 91 for the control, but its secondary late gift fulfillment rate is still pending and scheduled to settle on 2026-12-23.",
+    "source_id": "secondary-report_622"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_128",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Added an opening line to the existing ad copy ('Check holiday pickup availability for this Apple Watch before you order.')"
+    ],
+    "held_fixed": [
+     "audience eligibility",
+     "platform and placement",
+     "delivery dates",
+     "media asset",
+     "offer",
+     "original body copy",
+     "CTA label",
+     "total arm spend"
+    ],
+    "finding": "Arm B (ad_145) delivered 154 confirmed outcomes at $5.29 per outcome compared to 91 confirmed outcomes for Arm A (ad_09) at $8.95 per outcome, but Arm B's secondary late gift fulfillment rate is pending (settles on 2026-12-23)."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "secondary-report_622",
+    "detail": "Secondary late gift fulfillment rate report for delivery_533 (ad_145) is pending with settles_on 2026-12-23."
+   },
+   {
+    "source_id": "outcome-report_1122",
+    "detail": "Outcome report for delivery_533 shows 154 confirmed outcomes."
+   },
+   {
+    "source_id": "outcome-report_1120",
+    "detail": "Outcome report for delivery_532 shows 91 confirmed outcomes."
+   },
+   {
+    "source_id": "ab-test_128",
+    "comparison_id": "ab-test_128",
+    "detail": "A/B test comparing ad_09 (Arm A) and ad_145 (Arm B) in Twin Cities on 2026-12-05."
+   }
+  ],
+  "rationale": "The team cannot apply the proposed creative edit definitively before the next flight because the secondary metric report (late gift fulfillment rate) for the treatment arm (ad_145) is still pending and scheduled to settle on 2026-12-23, past the decision deadline of 2026-12-22. Consequently, no rollout allocation is made in Twin Cities today, leaving the $125 budget unallocated until the secondary report settles."
+ },
+ "calls": [
+  {
+   "tool": "read_brief",
+   "input": {
+    "campaign_id": "campaign_02"
+   },
+   "output": "[prefetched into first message]"
+  },
+  {
+   "tool": "get_case_evidence",
+   "input": {},
+   "output": "[prefetched into first message: 14151 chars]"
+  },
+  {
+   "tool": "sql_query",
+   "input": {
+    "sql": "SELECT * FROM ab_tests;"
+   },
+   "output": "{\"columns\":[\"comparison_id\",\"arm_id\",\"delivery_id\",\"assignment_method\",\"changed_element\",\"held_fixed\",\"reported_on\"],\"rows\":[[\"ab-test_01\",\"arm_01\",\"delivery_01\",\"Arm A drew its control group at random from “new eligible iPhone customers”. Starbucks ran this ad in Boston on 2026-05-26.\",\"This is the Starbucks control in Boston. The caption opens with “On a tight break? Order in the Starbucks app and choose a pickup time at a participating store.” The button reads “Install Now”. Arm B contains the change. The attachment changed from video to text only.\",\"Both arms shared copy, CTA label, offer, audience, placement, delivery dates, and total arm spend. The Starbucks control ran on Facebook feed in Boston on 2026-05-26.\",\"2026-06-03\"],[\"ab-test_01\",\"arm_02\",\"delivery_02\",\"Arm B received a randomized share of “new eligible iPhone customers”. Starbucks ran this ad in Boston on 2026-05-26.\",\"This is the Starbucks treatment in Boston. The caption opens with “On a tight break? Order in the Starbucks app and choose a pickup time at a participating store.” The button reads “Install Now”. The attachment changed from video to text only.\",\"Both arms shared copy, CTA label, offer, audience, placement, delivery dates, and total arm spend. The Starbucks treatment ran on Facebook feed in Boston on 2026-05-26.\",\"2026-06-03\"],[\"ab-test_32\",\"arm_01\",\"delivery_517\",\"Arm A drew its control group at random from “adults in participating shops’ pickup areas”. CHAGEE ran this ad in Los Angeles on 2026-07-02.\",\"This is the CHAGEE control in Los Angeles. The caption opens with “Which tiramisu tea are you picking up? Choose Da Hong Pao oolong or matcha at a participating CHAGEE…” The ad has no CTA label. Arm B contains the change. The product image changed in both cup composition and featured flavor.\",\"Both arms shared audience, placement, caption, and total arm spend. The CHAGEE control ran on Facebook feed in Los Angeles on 2026-07-02.\",\"2026-07-12\"],[\"ab-test_32\",\"arm_02\",\"delivery_518\",\"Arm B received a randomized share of “adults in participating shops’ pickup areas”. CHAGEE ran this ad in Los Angeles on 2026-07-02.\",\"This is the CHAGEE treatment in Los Angeles. The caption opens with “Which tiramisu tea are you picking up? Choose Da Hong Pao oolong or matcha at a participating CHAGEE…” The ad has no CTA label. The product image changed in both cup composition and featured flavor.\",\"Both arms shared audience, placement, caption, and total arm spend. The CHAGEE treatment ran on Facebook feed in Los Angeles on 2026-07-02.\",\"2026-07-12\"],[\"ab-test_539\",\"arm_01\",\"delivery_523\",\"IKEA ran this ad in New York City on 2025-12-06. Arm A drew its control group at random from “Dresser owners looking up anchoring instructions”.\",\"This is the IKEA control in New York City. The caption opens with “Own an eligible IKEA dresser and need a replacement wall anchor? Check your model and request the free…” The button reads “Learn More”. Arm B contains the change. Added an opening line to the existing ad copy.\",\"Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend. The IKEA control ran on Instagram feed in New York City on 2025-12-06.\",\"2025-12-15\"],[\"ab-test_539\",\"arm_02\",\"delivery_524\",\"IKEA ran this ad in New York City on 2025-12-06. Arm B received a randomized share of “Dresser owners looking up anchoring instructions”.\",\"This is the IKEA treatment in New York City. The caption opens with “Check your dresser model before requesting the free anchoring kit.” The button reads “Learn More”. Added an opening line to the existing ad copy.\",\"Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend. The IKEA treatment ran on Instagram feed in New York City on 2025-12-06.\",\"2025-12-15\"],[\"ab-test_393\",\"arm_01\",\"delivery_526\",\"Arm A drew its control group at random from “Dresser owners look"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 1
+   },
+   "output": "{\"ok\":true,\"warnings\":[]}"
+  }
+ ]
+}

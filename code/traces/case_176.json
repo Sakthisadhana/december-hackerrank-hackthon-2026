@@ -1,0 +1,162 @@
+{
+ "case_id": "case_176",
+ "model": "gemini-3.5-flash-lite",
+ "model_calls": [
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 5952,
+   "output": 21,
+   "cache_read": 4073,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 3117,
+   "output": 1264,
+   "cache_read": 8135,
+   "cache_write": 0
+  }
+ ],
+ "validation_rounds": [
+  {
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "plan": {
+  "allocations_json": [],
+  "unallocated_budget_usd": 160,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_41",
+    "scope": {
+     "scope_id": "scope_1154"
+    },
+    "spend_usd": 1205.36,
+    "qualifying_outcomes": 195,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.18,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_fold8_return_rate",
+     "value": 7.69,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_42",
+    "scope": {
+     "scope_id": "scope_1154"
+    },
+    "spend_usd": 1205.36,
+    "qualifying_outcomes": 143,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 8.43,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_fold8_return_rate",
+     "value": 7.94,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": null,
+    "element": "messaging feature demo and glow notification",
+    "proposed_change": "Incorporate a glowing notification preview element highlighting seamless group chat and messaging continuity across apps, inspired by the Google Pixel peer creative.",
+    "reference": "Image detail showing a glowing message bubble 'You're glowing' with app integration in ad_44",
+    "reason": "Peer ad ad_44 demonstrated strong engagement (delivery_2064 with 6,210 interactions and 120 completed messaging feature demos); adapting this visual notification cue can drive higher initial engagement in future creative tests.",
+    "source_id": "delivery_2064"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "current group chat copy",
+     "peer-inspired glowing notification demo"
+    ],
+    "varied": [
+     "visual opening / messaging feature preview"
+    ],
+    "held_fixed": [
+     "California iOS audience",
+     "placement",
+     "offer"
+    ],
+    "decision_rule": "Set an engagement target based on Google Pixel's demo completion rate (e.g., targeting >4% engagement rate) and switch if the new creative lowers the cost per retained Fold8 switcher order while keeping the return rate at or below 10%."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "scope_1154",
+    "detail": "Client scope for California iOS audience with max spend USD 160."
+   },
+   {
+    "source_id": "scope_1155",
+    "detail": "Texas Android scope is ineligible (eligible = 0)."
+   },
+   {
+    "source_id": "delivery_2061",
+    "detail": "Ad ad_41 delivery in scope_1154 with 195 outcomes at $6.18 CPO and 7.69% return rate."
+   },
+   {
+    "source_id": "delivery_2062",
+    "detail": "Ad ad_42 delivery in scope_1154 with 143 outcomes at $8.43 CPO and 7.94% return rate."
+   },
+   {
+    "source_id": "delivery_2064",
+    "detail": "Google Pixel peer delivery reference extract showing 6,210 interactions and 120 completed feature demos."
+   },
+   {
+    "source_id": "ad_44",
+    "detail": "Google Pixel peer ad showing HiLight messaging feature preview image and copy."
+   }
+  ],
+  "rationale": "No budget is allocated today because the only eligible scope (scope_1154) has no active campaign spend recommended beyond existing historical data, and the request asks whether Google Pixel can set an engagement target for future creative tests and which client spend makes sense. Ad ad_41 performed best in scope_1154 with a confirmed cost per retained Fold8 switcher order of $6.18 and a return rate of 7.69% (meeting the 10% limit). Google Pixel peer data (delivery_2064) provides a benchmark of 6,210 interactions and 120 completed feature demos, which can be used to set an engagement target for upcoming creative tests."
+ },
+ "calls": [
+  {
+   "tool": "read_brief",
+   "input": {
+    "campaign_id": "campaign_09"
+   },
+   "output": "[prefetched into first message]"
+  },
+  {
+   "tool": "get_case_evidence",
+   "input": {},
+   "output": "[prefetched into first message: 12565 chars]"
+  },
+  {
+   "tool": "inspect_creative",
+   "input": {
+    "ad_id": "ad_44"
+   },
+   "output": "{\"ad_id\":\"ad_44\",\"ad_source\":\"peer\",\"brand\":\"Google Pixel\",\"cta\":\"Learn more\",\"ad_copy\":\"Your inner circle just got brighter. HiLight now glows with Google Messages and @WhatsApp 🔦\",\"media_path\":\"media/google-pixel/hilight-messaging-feature-preview-1961730711459941.jpg\",\"media\":\"image shown\"}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 1
+   },
+   "output": "{\"ok\":true,\"warnings\":[]}"
+  }
+ ]
+}

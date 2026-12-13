@@ -1,0 +1,158 @@
+{
+ "case_id": "case_162",
+ "model": "gemini-3.5-flash-lite",
+ "model_calls": [
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 10488,
+   "output": 22,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 2405,
+   "output": 23,
+   "cache_read": 8141,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 2468,
+   "output": 999,
+   "cache_read": 8133,
+   "cache_write": 0
+  }
+ ],
+ "validation_rounds": [
+  {
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "plan": {
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_75",
+    "scope": {
+     "scope_id": "scope_1146"
+    },
+    "allocation_usd": 155.0
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_75",
+    "scope": {
+     "scope_id": "scope_1146"
+    },
+    "spend_usd": 455.64,
+    "qualifying_outcomes": 72,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.33,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "dealer_no_show_rate",
+     "value": 14.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 18,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_76",
+    "scope": {
+     "scope_id": "scope_1146"
+    },
+    "spend_usd": 455.64,
+    "qualifying_outcomes": 72,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.33,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "dealer_no_show_rate",
+     "value": 14.29,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 18,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_75",
+    "element": "caption and button",
+    "proposed_change": "Retain the Learn More button and the caption asking how the exact electric trim fits a route.",
+    "reference": "ad-limit_686",
+    "reason": "Meets destination conditions and signed creative limits for the Greater London consideration slot.",
+    "source_id": "ad-limit_686"
+   }
+  ],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "scope_1146",
+    "detail": "Eligible scope in Greater London for Mobile iOS with max spend of USD 155."
+   },
+   {
+    "source_id": "ad-limit_686",
+    "detail": "Ad limit for ad_75 in scope_1146 specifying consideration page uses Learn More and caption asking how the exact electric trim fits a route."
+   },
+   {
+    "source_id": "ad-limit_689",
+    "detail": "Ad limit for ad_76 in scope_1146 noting Book Now CTA / different destination condition."
+   },
+   {
+    "source_id": "delivery_2051",
+    "detail": "Historical delivery for ad_75 in scope_1146 showing confirmed outcomes and secondary rate meeting the limit."
+   }
+  ],
+  "rationale": "Ad_75 is selected for the Greater London consideration slot (scope_1146) because its signed creative and destination conditions match the ad limit requirements (using 'Learn More' and asking how the exact electric trim fits a route). Both ad_75 and ad_76 meet the secondary dealer no-show rate limit of <=18% (14.0% vs 14.29%), and ad_75 matches the required consideration page conditions. The full budget of USD 155 is allocated to ad_75 within scope_1146, leaving USD 0 unallocated."
+ },
+ "calls": [
+  {
+   "tool": "read_brief",
+   "input": {
+    "campaign_id": "campaign_17"
+   },
+   "output": "[prefetched into first message]"
+  },
+  {
+   "tool": "get_case_evidence",
+   "input": {},
+   "output": "[prefetched into first message: 14297 chars]"
+  },
+  {
+   "tool": "sql_query",
+   "input": {
+    "sql": "SELECT * FROM sqlite_master;"
+   },
+   "output": "{\"columns\":[\"type\",\"name\",\"tbl_name\",\"rootpage\",\"sql\"],\"rows\":[],\"truncated\":false}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "455.64 / 72"
+   },
+   "output": "{\"result\":6.328333333333333}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 1
+   },
+   "output": "{\"ok\":true,\"warnings\":[]}"
+  }
+ ]
+}

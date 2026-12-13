@@ -1,0 +1,214 @@
+{
+ "case_id": "case_208",
+ "model": "gemini-3.5-flash-lite",
+ "model_calls": [
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 9692,
+   "output": 32,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 9951,
+   "output": 40,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 2361,
+   "output": 81,
+   "cache_read": 7908,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 2378,
+   "output": 66,
+   "cache_read": 8228,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 2343,
+   "output": 1275,
+   "cache_read": 8566,
+   "cache_write": 0
+  }
+ ],
+ "validation_rounds": [
+  {
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "plan": {
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_28",
+    "scope": {
+     "scope_id": "scope_766"
+    },
+    "allocation_usd": 145.0
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_28",
+    "scope": {
+     "scope_id": "scope_766"
+    },
+    "spend_usd": 737.16,
+    "qualifying_outcomes": 132,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.58,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "number_transfer_failure_rate",
+     "value": 5.71,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_29",
+    "scope": {
+     "scope_id": "scope_766"
+    },
+    "spend_usd": 737.16,
+    "qualifying_outcomes": 84,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 8.78,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "number_transfer_failure_rate",
+     "value": 7.25,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "ad_28",
+     "ad_29"
+    ],
+    "varied": [
+     "creative and copy (still image with Shop Now CTA vs. video with Learn More CTA)"
+    ],
+    "held_fixed": [
+     "audience (Dallas–Fort Worth, mobile iOS)",
+     "offer"
+    ],
+    "decision_rule": "Test whether ad_29 can outperform ad_28 in scope_766 when matching the mobile iOS demographic performance seen elsewhere, while maintaining a transfer failure rate <= 10%."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "scope_766",
+    "detail": "Eligible scope in Dallas-Fort Worth for mobile iOS with max spend of USD 145."
+   },
+   {
+    "source_id": "scope_767",
+    "detail": "Eligible scope in Dallas-Fort Worth for desktop web with max spend of USD 0."
+   },
+   {
+    "source_id": "scope_768",
+    "detail": "Ineligible scope in Houston (eligible=0)."
+   },
+   {
+    "source_id": "delivery_1484",
+    "detail": "Delivery of ad_28 in scope_766 yielding 132 outcomes at cost per outcome $5.58 and secondary transfer failure rate 5.71%."
+   },
+   {
+    "source_id": "delivery_1485",
+    "detail": "Delivery of ad_29 in scope_766 yielding 84 outcomes at cost per outcome $8.78 and secondary transfer failure rate 7.25%."
+   },
+   {
+    "source_id": "outcome-report_3123",
+    "detail": "Confirmed outcome count of 132 for delivery_1484."
+   },
+   {
+    "source_id": "outcome-report_3125",
+    "detail": "Confirmed outcome count of 84 for delivery_1485."
+   },
+   {
+    "source_id": "secondary-report_1553",
+    "detail": "Confirmed transfer failure rate numerator 10 and denominator 175 (5.71%) for delivery_1484."
+   },
+   {
+    "source_id": "secondary-report_1554",
+    "detail": "Confirmed transfer failure rate numerator 25 and denominator 345 (7.25%) for delivery_1485."
+   }
+  ],
+  "rationale": "Allocating the full $145 budget to ad_28 in scope_766 (mobile iOS in Dallas–Fort Worth) yields the most efficient confirmed cost per outcome ($5.58) while fully respecting the secondary transfer failure rate limit of <=10% (actual 5.71%). Scope_767 has a max spend cap of $0 and scope_768 is ineligible. Ad_28 outperforms ad_29 within scope_766."
+ },
+ "calls": [
+  {
+   "tool": "read_brief",
+   "input": {
+    "campaign_id": "campaign_06"
+   },
+   "output": "[prefetched into first message]"
+  },
+  {
+   "tool": "get_case_evidence",
+   "input": {},
+   "output": "[prefetched into first message: 11004 chars]"
+  },
+  {
+   "tool": "sql_query",
+   "input": {
+    "sql": "SELECT * FROM case_scopes WHERE case_id='case_208';"
+   },
+   "output": "{\"columns\":[\"scope_id\",\"case_id\",\"country\",\"region\",\"audience\",\"platform\",\"channel\",\"device\",\"os\",\"language\",\"age_band\",\"eligible\",\"max_spend_usd\"],\"rows\":[[\"scope_766\",\"case_208\",\"US\",\"Dallas–Fort Worth\",\"Households pricing a switch while keeping their four phones\",\"Facebook\",\"facebook_feed\",\"mobile\",\"iOS\",\"en-US\",\"45-54\",1,145.0],[\"scope_767\",\"case_208\",\"US\",\"Dallas–Fort Worth\",\"Households pricing a switch while keeping their four phones\",\"Facebook\",\"facebook_feed\",\"desktop\",\"web\",\"en-US\",\"45-54\",1,0.0],[\"scope_768\",\"case_208\",\"US\",\"Houston\",\"Households pricing a switch while keeping their four phones\",\"Facebook\",\"facebook_feed\",\"mobile\",\"Android\",\"en-US\",\"45-54\",0,null]],\"truncated\":false}"
+  },
+  {
+   "tool": "sql_query",
+   "input": {
+    "sql": "SELECT * FROM delivery_report WHERE scope_id IN ('scope_766', 'scope_767');"
+   },
+   "output": "{\"columns\":[\"delivery_id\",\"scope_id\",\"delivery_date\",\"impressions\",\"clicks\",\"interactions\",\"video_starts\",\"spend_usd\",\"ad_id\"],\"rows\":[[\"delivery_1484\",\"scope_766\",\"2025-10-04\",33601,546,949,null,737.16,\"ad_28\"],[\"delivery_1485\",\"scope_766\",\"2025-10-04\",57677,1435,1966,16518,737.16,\"ad_29\"],[\"delivery_1486\",\"scope_767\",\"2025-10-04\",30672,590,903,null,737.16,\"ad_28\"],[\"delivery_1487\",\"scope_767\",\"2025-10-04\",60764,2231,3152,19914,737.16,\"ad_29\"]],\"truncated\":false}"
+  },
+  {
+   "tool": "sql_query",
+   "input": {
+    "sql": "SELECT * FROM outcome_reports WHERE report_id LIKE 'outcome-report_3123' OR report_id LIKE 'outcome-report_3125' OR report_id LIKE 'outcome-report_3127' OR report_id LIKE 'outcome-report_3129';"
+   },
+   "output": "{\"columns\":[\"report_id\",\"delivery_id\",\"event\",\"stage\",\"count\",\"reported_on\",\"settles_on\",\"measurement_definition\"],\"rows\":[[\"outcome-report_3123\",\"delivery_1484\",\"four_distinct_lines_active_and_ports_complete\",\"outcome\",132,\"2025-10-12\",null,null],[\"outcome-report_3125\",\"delivery_1485\",\"four_distinct_lines_active_and_ports_complete\",\"outcome\",84,\"2025-10-12\",null,null],[\"outcome-report_3127\",\"delivery_1486\",\"four_distinct_lines_active_and_ports_complete\",\"outcome\",78,\"2025-10-12\",null,null],[\"outcome-report_3129\",\"delivery_1487\",\"four_distinct_lines_active_and_ports_complete\",\"outcome\",156,\"2025-10-12\",null,null]],\"truncated\":false}"
+  },
+  {
+   "tool": "sql_query",
+   "input": {
+    "sql": "SELECT * FROM secondary_reports WHERE report_id IN ('secondary-report_1553', 'secondary-report_1554', 'secondary-report_1555', 'secondary-report_1556');"
+   },
+   "output": "{\"columns\":[\"report_id\",\"delivery_id\",\"metric\",\"numerator\",\"denominator\",\"window_days\",\"reported_on\",\"settles_on\"],\"rows\":[[\"secondary-report_1553\",\"delivery_1484\",\"number_transfer_failure_rate\",10,175,3,\"2025-10-07\",null],[\"secondary-report_1554\",\"delivery_1485\",\"number_transfer_failure_rate\",25,345,3,\"2025-10-08\",null],[\"secondary-report_1555\",\"delivery_1486\",\"number_transfer_failure_rate\",9,135,3,\"2025-10-08\",null],[\"secondary-report_1556\",\"delivery_1487\",\"number_transfer_failure_rate\",39,522,3,\"2025-10-07\",null]],\"truncated\":false}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 1
+   },
+   "output": "{\"ok\":true,\"warnings\":[]}"
+  }
+ ]
+}

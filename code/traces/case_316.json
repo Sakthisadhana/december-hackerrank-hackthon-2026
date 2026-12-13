@@ -1,0 +1,156 @@
+{
+ "case_id": "case_316",
+ "model": "gemini-3.1-flash-lite",
+ "model_calls": [
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 4848,
+   "output": 94,
+   "cache_read": 4071,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 3039,
+   "output": 778,
+   "cache_read": 6085,
+   "cache_write": 0
+  }
+ ],
+ "validation_rounds": [
+  {
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "plan": {
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_25",
+    "scope": {
+     "scope_id": "scope_843"
+    },
+    "allocation_usd": 140
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_25",
+    "scope": {
+     "scope_id": "scope_843"
+    },
+    "spend_usd": 269.55,
+    "qualifying_outcomes": 105,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 2.57,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "value": 5.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_24",
+    "scope": {
+     "scope_id": "scope_841"
+    },
+    "spend_usd": 269.55,
+    "qualifying_outcomes": 75,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.59,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "value": 5.56,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "scope_843",
+    "detail": "Eligible scope for Canada desktop users."
+   },
+   {
+    "source_id": "delivery_1607",
+    "detail": "Performance data for ad_25 in scope_843."
+   },
+   {
+    "source_id": "outcome-report_3379",
+    "detail": "Confirmed outcomes for ad_25 in scope_843."
+   },
+   {
+    "source_id": "secondary-report_1676",
+    "detail": "Confirmed secondary metric for ad_25 in scope_843."
+   }
+  ],
+  "rationale": "The campaign objective is to minimize cost per unique confirmed guide download. Among eligible scopes with remaining budget, scope_843 (Canada desktop) using ad_25 shows the most efficient performance ($2.57 per outcome) while maintaining a failed delivery rate of 5.0%, well within the 8% limit. Other eligible scopes are either exhausted or less efficient."
+ },
+ "calls": [
+  {
+   "tool": "read_brief",
+   "input": {
+    "campaign_id": "campaign_05"
+   },
+   "output": "[prefetched into first message]"
+  },
+  {
+   "tool": "get_case_evidence",
+   "input": {},
+   "output": "[prefetched into first message: 9120 chars]"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "269.55 / 115"
+   },
+   "output": "{\"result\":2.343913043478261}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "269.55 / 75"
+   },
+   "output": "{\"result\":3.5940000000000003}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "269.55 / 90"
+   },
+   "output": "{\"result\":2.995}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "269.55 / 105"
+   },
+   "output": "{\"result\":2.567142857142857}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 1
+   },
+   "output": "{\"ok\":true,\"warnings\":[]}"
+  }
+ ]
+}

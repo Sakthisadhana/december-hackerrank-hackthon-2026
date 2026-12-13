@@ -1,0 +1,159 @@
+{
+ "case_id": "case_175",
+ "model": "gemini-3.5-flash-lite",
+ "model_calls": [
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 9514,
+   "output": 43,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 3527,
+   "output": 22,
+   "cache_read": 6102,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 3587,
+   "output": 23,
+   "cache_read": 6096,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 3649,
+   "output": 847,
+   "cache_read": 6090,
+   "cache_write": 0
+  }
+ ],
+ "validation_rounds": [
+  {
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "plan": {
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_140",
+    "scope": {
+     "scope_id": "scope_742"
+    },
+    "allocation_usd": 130.0
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_140",
+    "scope": {
+     "scope_id": "scope_742"
+    },
+    "spend_usd": 604.1,
+    "qualifying_outcomes": 182,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.32,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "workflow_verification_failure_rate",
+     "value": 10.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_139",
+    "scope": {
+     "scope_id": "scope_742"
+    },
+    "spend_usd": 604.1,
+    "qualifying_outcomes": 91,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.64,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "workflow_verification_failure_rate",
+     "value": 10.08,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "delivery_1449",
+    "detail": "Ad 140 in eligible scope_742 achieved 182 qualifying outcomes at $3.32 per outcome with a 10.0% secondary failure rate."
+   },
+   {
+    "source_id": "delivery_1448",
+    "detail": "Ad 139 in eligible scope_742 achieved 91 qualifying outcomes at $6.64 per outcome with a 10.08% secondary failure rate."
+   },
+   {
+    "source_id": "scope_742",
+    "detail": "Scope 742 is the only eligible scope for case_175 with a max spend of $130.0."
+   }
+  ],
+  "rationale": "Only scope_742 is eligible for case_175, with a max spend cap of $130.0. Within scope_742, ad_140 achieves the most efficient cost per confirmed qualifying outcome ($3.32 vs $6.64 for ad_139) while comfortably meeting the secondary workflow verification failure rate limit of 12% (at 10.0%). The entire $130 budget is therefore allocated to ad_140 in scope_742."
+ },
+ "calls": [
+  {
+   "tool": "read_brief",
+   "input": {
+    "campaign_id": "campaign_30"
+   },
+   "output": "[prefetched into first message]"
+  },
+  {
+   "tool": "get_case_evidence",
+   "input": {},
+   "output": "[prefetched into first message: 10654 chars]"
+  },
+  {
+   "tool": "sql_query",
+   "input": {
+    "sql": "SELECT scope_id, eligible, max_spend_usd FROM case_scopes WHERE case_id = 'case_175';"
+   },
+   "output": "{\"columns\":[\"scope_id\",\"eligible\",\"max_spend_usd\"],\"rows\":[[\"scope_741\",0,null],[\"scope_742\",1,130.0],[\"scope_743\",0,null]],\"truncated\":false}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "604.1 / 91"
+   },
+   "output": "{\"result\":6.638461538461539}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "604.1 / 182"
+   },
+   "output": "{\"result\":3.3192307692307694}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 1
+   },
+   "output": "{\"ok\":true,\"warnings\":[]}"
+  }
+ ]
+}

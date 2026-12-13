@@ -1,0 +1,155 @@
+{
+ "case_id": "case_354",
+ "model": "gemini-3.1-flash-lite",
+ "model_calls": [
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 4564,
+   "output": 22,
+   "cache_read": 4070,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 2576,
+   "output": 22,
+   "cache_read": 6099,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 2626,
+   "output": 24,
+   "cache_read": 6092,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 2677,
+   "output": 751,
+   "cache_read": 6085,
+   "cache_write": 0
+  }
+ ],
+ "validation_rounds": [
+  {
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "plan": {
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_54",
+    "scope": {
+     "scope_id": "scope_1252"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_54",
+    "scope": {
+     "scope_id": "scope_1252"
+    },
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.93,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "qualified_demo_no_show_rate",
+     "value": 18.42,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 20,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_55",
+    "scope": {
+     "scope_id": "scope_1252"
+    },
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.16,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "qualified_demo_no_show_rate",
+     "value": 15.69,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 20,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "delivery_2196",
+    "detail": "Ad 54 performance in scope 1252: 80 outcomes at $4.93 cost per outcome, 18.42% no-show rate."
+   },
+   {
+    "source_id": "delivery_2197",
+    "detail": "Ad 55 performance in scope 1252: 64 outcomes at $6.16 cost per outcome, 15.69% no-show rate."
+   },
+   {
+    "source_id": "scope_1252",
+    "detail": "Scope 1252 is the only eligible scope for this campaign."
+   }
+  ],
+  "rationale": "Scope 1252 is the only eligible scope for this campaign. Within this scope, ad_54 has a lower cost per outcome ($4.93) compared to ad_55 ($6.16), while both meet the secondary limit of 20% no-show rate. Therefore, the entire budget is allocated to ad_54 in scope 1252."
+ },
+ "calls": [
+  {
+   "tool": "read_brief",
+   "input": {
+    "campaign_id": "campaign_12"
+   },
+   "output": "[prefetched into first message]"
+  },
+  {
+   "tool": "get_case_evidence",
+   "input": {},
+   "output": "[prefetched into first message: 8290 chars]"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "394.4 / 80"
+   },
+   "output": "{\"result\":4.93}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "394.4 / 64"
+   },
+   "output": "{\"result\":6.1625}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "464.52 / 120"
+   },
+   "output": "{\"result\":3.871}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 1
+   },
+   "output": "{\"ok\":true,\"warnings\":[]}"
+  }
+ ]
+}

@@ -1,0 +1,151 @@
+{
+ "case_id": "case_198",
+ "model": "gemini-3.5-flash-lite",
+ "model_calls": [
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 8783,
+   "output": 21,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 2722,
+   "output": 853,
+   "cache_read": 6098,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 3627,
+   "output": 856,
+   "cache_read": 6096,
+   "cache_write": 0
+  }
+ ],
+ "validation_rounds": [
+  {
+   "errors": [
+    "plan_json is not valid JSON: Expecting property name enclosed in double quotes: line 33 column 9 (char 721)"
+   ],
+   "warnings": []
+  },
+  {
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "plan": {
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_81",
+    "scope": {
+     "scope_id": "scope_1167"
+    },
+    "allocation_usd": 160.0
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_81",
+    "scope": {
+     "scope_id": "scope_1167"
+    },
+    "spend_usd": 1255.65,
+    "qualifying_outcomes": 315,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.99,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "substitution_rate",
+     "value": 6.25,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_82",
+    "scope": {
+     "scope_id": "scope_1167"
+    },
+    "spend_usd": 1255.65,
+    "qualifying_outcomes": 255,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.92,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "substitution_rate",
+     "value": 7.94,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "delivery_2082",
+    "detail": "Reference extract delivery_2082 in scope_1166 (Atlanta, ineligible) has null outcome and secondary reports, so it cannot serve as a confirmed performance benchmark for this client."
+   },
+   {
+    "source_id": "scope_1167",
+    "detail": "Atlanta scope scope_1167 is eligible with max spend $160.0 and runs ad_81 with a confirmed cost per fulfilled first grocery order of $3.99 and 6.25% substitution rate."
+   },
+   {
+    "source_id": "delivery_2079",
+    "detail": "Delivery of ad_81 in scope_1167 yielded 315 confirmed qualifying outcomes at $3.99 per outcome, well below the 10% substitution rate limit."
+   }
+  ],
+  "rationale": "Reference extract delivery_2082 (scope_1166) has no confirmed outcome or secondary report by the cutoff, so it does not provide a usable performance benchmark. Therefore, we allocate the full $160 budget to eligible scope scope_1167 using ad_81, which achieved a confirmed cost per outcome of $3.99 and a substitution rate of 6.25% (meeting the <=10% limit)."
+ },
+ "calls": [
+  {
+   "tool": "read_brief",
+   "input": {
+    "campaign_id": "campaign_18"
+   },
+   "output": "[prefetched into first message]"
+  },
+  {
+   "tool": "get_case_evidence",
+   "input": {},
+   "output": "[prefetched into first message: 8656 chars]"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "160 - 160"
+   },
+   "output": "{\"result\":0}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 1
+   },
+   "output": "{\"validation_errors\":[\"plan_json is not valid JSON: Expecting property name enclosed in double quotes: line 33 column 9 (char 721)\"]}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 2
+   },
+   "output": "{\"ok\":true,\"warnings\":[]}"
+  }
+ ]
+}

@@ -1,0 +1,198 @@
+{
+ "case_id": "case_184",
+ "model": "gemini-3.5-flash-lite",
+ "model_calls": [
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 10800,
+   "output": 21,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 2715,
+   "output": 41,
+   "cache_read": 8142,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 2931,
+   "output": 41,
+   "cache_read": 8136,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 3161,
+   "output": 1261,
+   "cache_read": 8130,
+   "cache_write": 0
+  }
+ ],
+ "validation_rounds": [
+  {
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "plan": {
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_169",
+    "scope": {
+     "scope_id": "scope_196"
+    },
+    "allocation_usd": 155.0
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_169",
+    "scope": {
+     "scope_id": "scope_196"
+    },
+    "spend_usd": 734.34,
+    "qualifying_outcomes": 156,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.71,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "dealer_no_show_rate",
+     "value": 17.36,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 18,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_75",
+    "scope": {
+     "scope_id": "scope_196",
+     "eligible": 1
+    },
+    "spend_usd": 734.34,
+    "qualifying_outcomes": 72,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 10.2,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "dealer_no_show_rate",
+     "value": 16.67,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 18,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_169",
+    "element": "copy and CTA",
+    "proposed_change": "Keep the opening line 'Ask a participating dealer to book a Kangoo E-Tech electric test drive.' and CTA 'See Details' as established by the completed A/B test in Greater London.",
+    "reference": "ab-test_184",
+    "reason": "Lowered cost per attended test drive to $4.71 while keeping the dealer no-show rate at 17.36% (below the 18% limit).",
+    "source_id": "ab-test_184"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_184",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Added opening line to caption ('Ask a participating dealer to book a Kangoo E-Tech electric test drive.')",
+     "CTA changed from 'Learn More' to 'See Details'"
+    ],
+    "held_fixed": [
+     "Audience eligibility (Greater London small fleet buyers)",
+     "Platform and placement (Instagram feed)",
+     "Delivery dates",
+     "Media asset",
+     "Offer",
+     "Original body copy",
+     "Total arm spend ($734.34 each)"
+    ],
+    "finding": "Arm B (ad_169) achieved 156 outcomes at $4.71 per outcome with a 17.36% dealer no-show rate, outperforming Arm A (ad_75, 72 outcomes at $10.20 per outcome, 16.67% no-show rate). Both met the 18% secondary limit."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "ab-test_184",
+    "detail": "Completed A/B test comparing ad_75 (control) and ad_169 (treatment) in Greater London on Instagram feed."
+   },
+   {
+    "source_id": "scope_196",
+    "detail": "Eligible scope in Greater London with max spend USD 155.0."
+   },
+   {
+    "source_id": "delivery_629",
+    "detail": "Delivery record for ad_169 in scope_196 showing 156 confirmed outcomes and 17.36% secondary no-show rate."
+   }
+  ],
+  "rationale": "We allocate the full $155 budget to ad_169 in eligible scope_196 (Greater London), as supported by completed A/B test ab-test_184 where ad_169 achieved a superior cost per outcome of $4.71 while successfully meeting the dealer no-show rate limit of 17.36% <= 18%. Scope_197 is ineligible (eligible=0), and peer ads are excluded. No further test is required as the creative edit is validated."
+ },
+ "calls": [
+  {
+   "tool": "read_brief",
+   "input": {
+    "campaign_id": "campaign_17"
+   },
+   "output": "[prefetched into first message]"
+  },
+  {
+   "tool": "get_case_evidence",
+   "input": {},
+   "output": "[prefetched into first message: 15555 chars]"
+  },
+  {
+   "tool": "sql_query",
+   "input": {
+    "sql": "SELECT * FROM sqlite_master"
+   },
+   "output": "{\"columns\":[\"type\",\"name\",\"tbl_name\",\"rootpage\",\"sql\"],\"rows\":[],\"truncated\":false}"
+  },
+  {
+   "tool": "compare_rates",
+   "input": {
+    "n_a": 480,
+    "n_b": 605,
+    "success_b": 156,
+    "success_a": 72
+   },
+   "output": "{\"rate_a\":0.15,\"rate_b\":0.2578512396694215,\"diff\":-0.10785123966942148,\"ci95\":[-0.15513272456427712,-0.060569754774565825],\"p_value\":1.484854721107388e-05,\"supports_difference\":true,\"note\":\"Small samples rarely support a winner; say so and propose a test instead of over-claiming.\"}"
+  },
+  {
+   "tool": "compare_rates",
+   "input": {
+    "success_b": 105,
+    "success_a": 80,
+    "n_b": 605,
+    "n_a": 480
+   },
+   "output": "{\"rate_a\":0.16666666666666666,\"rate_b\":0.17355371900826447,\"diff\":-0.00688705234159781,\"ci95\":[-0.051857453217571806,0.038083348534376185],\"p_value\":0.7644835310064245,\"supports_difference\":false,\"note\":\"Small samples rarely support a winner; say so and propose a test instead of over-claiming.\"}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 1
+   },
+   "output": "{\"ok\":true,\"warnings\":[]}"
+  }
+ ]
+}

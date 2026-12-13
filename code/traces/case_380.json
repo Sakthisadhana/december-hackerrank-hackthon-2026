@@ -1,0 +1,141 @@
+{
+ "case_id": "case_380",
+ "model": "gemini-3.1-flash-lite",
+ "model_calls": [
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 6011,
+   "output": 23,
+   "cache_read": 4074,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 4035,
+   "output": 23,
+   "cache_read": 6105,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 2053,
+   "output": 720,
+   "cache_read": 8132,
+   "cache_write": 0
+  }
+ ],
+ "validation_rounds": [
+  {
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "plan": {
+  "allocations_json": [],
+  "unallocated_budget_usd": 135,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_21",
+    "scope": {
+     "scope_id": "scope_521"
+    },
+    "spend_usd": 538.79,
+    "qualifying_outcomes": 56,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 9.62,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "approved_poster_share_of_qr_entries",
+     "value": 88.33,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": ">=",
+     "limit": 85,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_23",
+    "scope": {
+     "scope_id": "scope_521"
+    },
+    "spend_usd": 538.79,
+    "qualifying_outcomes": 84,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.41,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "approved_poster_share_of_qr_entries",
+     "value": 81.67,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": ">=",
+     "limit": 85,
+     "meets_limit": false
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "delivery_1107",
+    "detail": "Ad 21 in scope 521 performance and secondary metric."
+   },
+   {
+    "source_id": "delivery_1108",
+    "detail": "Ad 23 in scope 521 performance and secondary metric."
+   },
+   {
+    "source_id": "secondary-report_2513",
+    "detail": "Secondary metric for ad 21."
+   },
+   {
+    "source_id": "secondary-report_2514",
+    "detail": "Secondary metric for ad 23."
+   }
+  ],
+  "rationale": "Ad 23 has a lower cost per outcome but fails the secondary metric limit (81.67% < 85%). Ad 21 passes the secondary metric limit but has a higher cost per outcome. Since no eligible ad meets both the cost objective and the secondary metric limit, the budget is left unallocated."
+ },
+ "calls": [
+  {
+   "tool": "read_brief",
+   "input": {
+    "campaign_id": "campaign_04"
+   },
+   "output": "[prefetched into first message]"
+  },
+  {
+   "tool": "get_case_evidence",
+   "input": {},
+   "output": "[prefetched into first message: 12750 chars]"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "538.79 / 84"
+   },
+   "output": "{\"result\":6.414166666666667}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "538.79 / 56"
+   },
+   "output": "{\"result\":9.62125}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 1
+   },
+   "output": "{\"ok\":true,\"warnings\":[]}"
+  }
+ ]
+}

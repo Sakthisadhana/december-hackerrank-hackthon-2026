@@ -1,0 +1,169 @@
+{
+ "case_id": "case_331",
+ "model": "gemini-3.1-flash-lite",
+ "model_calls": [
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 7269,
+   "output": 21,
+   "cache_read": 4076,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 2403,
+   "output": 21,
+   "cache_read": 10185,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 9735,
+   "output": 1022,
+   "cache_read": 4072,
+   "cache_write": 0
+  }
+ ],
+ "validation_rounds": [
+  {
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "plan": {
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_85",
+    "scope": {
+     "scope_id": "scope_1243"
+    },
+    "allocation_usd": 120
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_85",
+    "scope": {
+     "scope_id": "scope_1243"
+    },
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.3,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_order_delivery_failure_rate",
+     "value": 6.25,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_86",
+    "scope": {
+     "scope_id": "scope_1243"
+    },
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.54,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_order_delivery_failure_rate",
+     "value": 6.9,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_85",
+    "element": "ad_copy",
+    "proposed_change": "Incorporate a clear, benefit-driven offer similar to the peer ad (ad_91), such as 'Get up to 35% off on your first order! Enjoy Free Delivery and Easy Returns.'",
+    "reference": "ad_91 copy: 'Get up to 35% off on your first order! Also enjoy 🚚 Free Delivery 💸 Cash-on-delivery ↩️ Easy returns'",
+    "reason": "The peer ad (ad_91) uses specific, high-value incentives that likely drive better engagement and conversion.",
+    "source_id": "ad_91"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "current_ad_85",
+     "new_offer_ad_85"
+    ],
+    "varied": [
+     "ad_copy"
+    ],
+    "held_fixed": [
+     "media",
+     "audience",
+     "placement",
+     "offer"
+    ],
+    "decision_rule": "Switch to the new copy if it lowers the cost per first paid delivered eligible app order while keeping the first_order_delivery_failure_rate at or below 10%."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "delivery_2184",
+    "detail": "Ad 85 performance in scope 1243: $5.30 cost per outcome, 6.25% failure rate."
+   },
+   {
+    "source_id": "delivery_2187",
+    "detail": "Peer ad 91 performance in Hyderabad: $9.97 cost per outcome."
+   },
+   {
+    "source_id": "ad_91",
+    "detail": "Peer ad 91 copy provides a clear, benefit-driven incentive structure."
+   }
+  ],
+  "rationale": "Ad 85 is the most cost-effective option in the eligible scope (scope_1243) with a confirmed cost per outcome of $5.30 and a failure rate well within the 10% limit. The entire $120 budget is allocated to this ad to maximize outcomes. A creative test is proposed to incorporate clearer, benefit-driven copy inspired by peer ad 91 to potentially further improve conversion."
+ },
+ "calls": [
+  {
+   "tool": "read_brief",
+   "input": {
+    "campaign_id": "campaign_19"
+   },
+   "output": "[prefetched into first message]"
+  },
+  {
+   "tool": "get_case_evidence",
+   "input": {},
+   "output": "[prefetched into first message: 16469 chars]"
+  },
+  {
+   "tool": "inspect_creative",
+   "input": {
+    "ad_id": "ad_91"
+   },
+   "output": "{\"ad_id\":\"ad_91\",\"ad_source\":\"peer\",\"brand\":\"Meesho\",\"cta\":\"Shop Now\",\"ad_copy\":\"Another reason to try Meesho? 🤩 Get up to 35% off on your first order! Also enjoy 🚚 Free Delivery 💸 Cash-on-delivery ↩️ Easy returns\",\"media_path\":\"media/meesho/first-order-offer-953573607005202.jpg\",\"media\":\"image shown\"}"
+  },
+  {
+   "tool": "inspect_creative",
+   "input": {
+    "ad_id": "ad_85"
+   },
+   "output": "{\"ad_id\":\"ad_85\",\"ad_source\":\"campaign\",\"brand\":\"Flipkart\",\"cta\":\"Shop Now\",\"ad_copy\":\"New to Flipkart? Check the first-order offer in the app and shop styles that can be delivered to your PIN code.\",\"media_path\":\"media/flipkart/apparel-first-order-2747340085716616.jpg\",\"media\":\"image shown\"}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 1
+   },
+   "output": "{\"ok\":true,\"warnings\":[]}"
+  }
+ ]
+}

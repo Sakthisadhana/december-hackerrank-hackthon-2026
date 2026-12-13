@@ -1,0 +1,148 @@
+{
+ "case_id": "case_147",
+ "model": "gemini-3.5-flash-lite",
+ "model_calls": [
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 8172,
+   "output": 23,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 2119,
+   "output": 40,
+   "cache_read": 6095,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 2299,
+   "output": 793,
+   "cache_read": 6088,
+   "cache_write": 0
+  }
+ ],
+ "validation_rounds": [
+  {
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "plan": {
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_55",
+    "scope": {
+     "scope_id": "scope_391"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_55",
+    "scope": {
+     "scope_id": "scope_391"
+    },
+    "spend_usd": 307.44,
+    "qualifying_outcomes": 56,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.49,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "qualified_demo_no_show_rate",
+     "value": 18,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 20,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_54",
+    "scope": {
+     "scope_id": "scope_391"
+    },
+    "spend_usd": 307.44,
+    "qualifying_outcomes": 76,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.05,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "qualified_demo_no_show_rate",
+     "value": 21,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 20,
+     "meets_limit": false
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "delivery_910",
+    "detail": "ad_55 in scope_391 achieved 56 confirmed qualifying outcomes with a cost per outcome of $5.49 and an 18% no-show rate."
+   },
+   {
+    "source_id": "delivery_909",
+    "detail": "ad_54 in scope_391 achieved 76 outcomes at $4.05 but failed the secondary limit with a 21% no-show rate."
+   },
+   {
+    "source_id": "scope_391",
+    "detail": "scope_391 is eligible (eligible=1) with a max spend of USD 130."
+   }
+  ],
+  "rationale": "Ad_55 in scope_391 is the only eligible option that meets the secondary limit of a <=20% no-show rate (achieving 18%), whereas ad_54 fails at 21%. The full USD 130 budget is allocated to ad_55 to optimize cost per attended qualified demo within the scope limit."
+ },
+ "calls": [
+  {
+   "tool": "read_brief",
+   "input": {
+    "campaign_id": "campaign_12"
+   },
+   "output": "[prefetched into first message]"
+  },
+  {
+   "tool": "get_case_evidence",
+   "input": {},
+   "output": "[prefetched into first message: 6880 chars]"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "307.44 / 56"
+   },
+   "output": "{\"result\":5.49}"
+  },
+  {
+   "tool": "compare_rates",
+   "input": {
+    "success_a": 42,
+    "success_b": 18,
+    "n_a": 200,
+    "n_b": 100
+   },
+   "output": "{\"rate_a\":0.21,\"rate_b\":0.18,\"diff\":0.03,\"ci95\":[-0.06411062001708416,0.12411062001708416],\"p_value\":0.54029137460742,\"supports_difference\":false,\"note\":\"Small samples rarely support a winner; say so and propose a test instead of over-claiming.\"}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 1
+   },
+   "output": "{\"ok\":true,\"warnings\":[]}"
+  }
+ ]
+}

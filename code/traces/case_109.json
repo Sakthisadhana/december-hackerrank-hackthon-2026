@@ -1,0 +1,186 @@
+{
+ "case_id": "case_109",
+ "model": "gemini-3.5-flash-lite",
+ "model_calls": [
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 2648,
+   "output": 20,
+   "cache_read": 5517,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 2103,
+   "output": 20,
+   "cache_read": 6116,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 2095,
+   "output": 23,
+   "cache_read": 6178,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 2094,
+   "output": 21,
+   "cache_read": 6234,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 2094,
+   "output": 1037,
+   "cache_read": 6291,
+   "cache_write": 0
+  }
+ ],
+ "validation_rounds": [
+  {
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "plan": {
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_61",
+    "scope": {
+     "scope_id": "scope_366"
+    },
+    "allocation_usd": 67.0
+   }
+  ],
+  "unallocated_budget_usd": 68.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_61",
+    "scope": {
+     "scope_id": "scope_366"
+    },
+    "spend_usd": 322.44,
+    "qualifying_outcomes": 44,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.33,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "two_channel_publication_failure_rate",
+     "value": 10.11,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_58",
+    "scope": {
+     "scope_id": "scope_366"
+    },
+    "spend_usd": 271.52,
+    "qualifying_outcomes": 0,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": null,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "two_channel_publication_failure_rate",
+     "value": 10.32,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_58",
+    "element": "copy and layout",
+    "proposed_change": "Incorporate scheduled post preview and scheduling checklist elements similar to ad_61 to improve first cross-post conversion outcomes.",
+    "reference": "ad_61 copy: Open on the scheduled post preview \n Scheduling checklist",
+    "reason": "ad_58 yielded zero qualifying outcomes in scope_366, whereas ad_61 yielded 44 confirmed qualifying outcomes at a strong cost per outcome of $7.33, passing the failure rate limit.",
+    "source_id": "delivery_871"
+   }
+  ],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "delivery_871",
+    "detail": "ad_58 in scope_366 recorded 0 qualifying outcomes and a 10.32% failure rate."
+   },
+   {
+    "source_id": "delivery_872",
+    "detail": "ad_61 in scope_366 recorded 44 qualifying outcomes, $322.44 spend ($7.33 cost per outcome), and a 10.11% failure rate."
+   },
+   {
+    "source_id": "ad-limit_79",
+    "detail": "Effective ad limit for ad_61 in scope_366 is max_spend_usd 67.0."
+   },
+   {
+    "source_id": "scope_366",
+    "detail": "scope_366 is eligible for delivery (eligible=1)."
+   }
+  ],
+  "rationale": "Ad_61 in scope_366 is funded up to its effective ad limit of $67.00, delivering a confirmed cost per outcome of $7.33 while keeping the publication failure rate at 10.11% (below the 12% limit). Ad_58 recorded zero confirmed outcomes in scope_366, triggering the account note recommendation to propose a follow-up creative test incorporating preview elements. The remaining budget of $68.00 is left unallocated because no other eligible, passing ad variants are available."
+ },
+ "calls": [
+  {
+   "tool": "read_brief",
+   "input": {
+    "campaign_id": "campaign_13"
+   },
+   "output": "[prefetched into first message]"
+  },
+  {
+   "tool": "get_case_evidence",
+   "input": {},
+   "output": "[prefetched into first message: 7043 chars]"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "39 / 378"
+   },
+   "output": "{\"result\":0.10317460317460317}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "36 / 356"
+   },
+   "output": "{\"result\":0.10112359550561797}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "322.44 / 44"
+   },
+   "output": "{\"result\":7.328181818181818}"
+  },
+  {
+   "tool": "sql_query",
+   "input": {
+    "sql": "SELECT * FROM sqlite_master"
+   },
+   "output": "{\"columns\":[\"type\",\"name\",\"tbl_name\",\"rootpage\",\"sql\"],\"rows\":[],\"truncated\":false}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 1
+   },
+   "output": "{\"ok\":true,\"warnings\":[]}"
+  }
+ ]
+}

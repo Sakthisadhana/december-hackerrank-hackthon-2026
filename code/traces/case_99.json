@@ -1,0 +1,231 @@
+{
+ "case_id": "case_99",
+ "model": "gemini-3.5-flash-lite",
+ "model_calls": [
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 8621,
+   "output": 32,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 2578,
+   "output": 26,
+   "cache_read": 6097,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 2636,
+   "output": 25,
+   "cache_read": 6090,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 2699,
+   "output": 25,
+   "cache_read": 6084,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 2763,
+   "output": 40,
+   "cache_read": 6077,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 2993,
+   "output": 1194,
+   "cache_read": 6072,
+   "cache_write": 0
+  }
+ ],
+ "validation_rounds": [
+  {
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "plan": {
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_67",
+    "scope": {
+     "scope_id": "scope_1111"
+    },
+    "allocation_usd": 145.0
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_67",
+    "scope": {
+     "scope_id": "scope_1111"
+    },
+    "spend_usd": 1406.72,
+    "qualifying_outcomes": 252,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.58,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "stock_related_cancellation_rate",
+     "value": 4.44,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_68",
+    "scope": {
+     "scope_id": "scope_1111"
+    },
+    "spend_usd": 1406.72,
+    "qualifying_outcomes": 196,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.18,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "stock_related_cancellation_rate",
+     "value": 6.38,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_67",
+    "scope": {
+     "scope_id": "scope_1110"
+    },
+    "spend_usd": 1328.46,
+    "qualifying_outcomes": null,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": null,
+     "unit": "USD",
+     "status": "unavailable"
+    },
+    "secondary": {
+     "name": "stock_related_cancellation_rate",
+     "value": null,
+     "unit": "percent",
+     "status": "unavailable",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": null
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "ad_67 (Greater London)",
+     "ad_68 (Greater London)"
+    ],
+    "varied": [
+     "ad copy and video asset"
+    ],
+    "held_fixed": [
+     "Greater London audience",
+     "Facebook feed placement",
+     "budget and attribution window"
+    ],
+    "decision_rule": "Switch or reallocate budget if a direct A/B test confirms lower cost per fulfilled multipack order while keeping stock-related cancellation rate at or below 8%."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "delivery_2004",
+    "detail": "Reference extract delivery_2004 in scope_1110 shows incomplete outcome reporting and cannot serve as a reliable performance benchmark."
+   },
+   {
+    "source_id": "delivery_2001",
+    "detail": "ad_67 in scope_1111 achieved confirmed cost per outcome of $5.58 and stock-related cancellation rate of 4.44% (meeting the <= 8% limit)."
+   },
+   {
+    "source_id": "delivery_2002",
+    "detail": "ad_68 in scope_1111 achieved confirmed cost per outcome of $7.18 and stock-related cancellation rate of 6.38% (meeting the <= 8% limit)."
+   }
+  ],
+  "rationale": "delivery_2004 is incomplete and cannot serve as a reliable benchmark or support spending in scope_1110. In eligible scope_1111, ad_67 outperforms ad_68 with a lower cost per fulfilled multipack order ($5.58 vs $7.18) while safely meeting the 8% stock-related cancellation limit. Therefore, the entire $145 budget is allocated to ad_67 in scope_1111."
+ },
+ "calls": [
+  {
+   "tool": "read_brief",
+   "input": {
+    "campaign_id": "campaign_15"
+   },
+   "output": "[prefetched into first message]"
+  },
+  {
+   "tool": "get_case_evidence",
+   "input": {},
+   "output": "[prefetched into first message: 8117 chars]"
+  },
+  {
+   "tool": "sql_query",
+   "input": {
+    "sql": "SELECT * FROM scopes WHERE scope_id = 'scope_1110';"
+   },
+   "output": "{\"error\":\"no such table: scopes\"}"
+  },
+  {
+   "tool": "sql_query",
+   "input": {
+    "sql": "SELECT sql FROM sqlite_master WHERE type='table';"
+   },
+   "output": "{\"columns\":[\"sql\"],\"rows\":[],\"truncated\":false}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "1406.72 / 252"
+   },
+   "output": "{\"result\":5.582222222222223}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "1406.72 / 196"
+   },
+   "output": "{\"result\":7.177142857142857}"
+  },
+  {
+   "tool": "compare_rates",
+   "input": {
+    "n_a": 630,
+    "success_a": 28,
+    "n_b": 658,
+    "success_b": 42
+   },
+   "output": "{\"rate_a\":0.044444444444444446,\"rate_b\":0.06382978723404255,\"diff\":-0.019385342789598102,\"ci95\":[-0.0440397141396408,0.0052690285604445955],\"p_value\":0.12501521600604548,\"supports_difference\":false,\"note\":\"Small samples rarely support a winner; say so and propose a test instead of over-claiming.\"}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 1
+   },
+   "output": "{\"ok\":true,\"warnings\":[]}"
+  }
+ ]
+}

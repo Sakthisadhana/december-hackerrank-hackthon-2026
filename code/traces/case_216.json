@@ -1,0 +1,187 @@
+{
+ "case_id": "case_216",
+ "model": "gemini-3.5-flash-lite",
+ "model_calls": [
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 5946,
+   "output": 40,
+   "cache_read": 5528,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 6645,
+   "output": 1424,
+   "cache_read": 11474,
+   "cache_write": 0
+  }
+ ],
+ "validation_rounds": [
+  {
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "plan": {
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_195",
+    "scope": {
+     "scope_id": "scope_1169"
+    },
+    "allocation_usd": 160.0
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_195",
+    "scope": {
+     "scope_id": "scope_1169"
+    },
+    "spend_usd": 775.44,
+    "qualifying_outcomes": 93,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 8.34,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_fold8_return_rate",
+     "value": 6.56,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_194",
+    "scope": {
+     "scope_id": "scope_1169"
+    },
+    "spend_usd": 775.44,
+    "qualifying_outcomes": 69,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 11.24,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_fold8_return_rate",
+     "value": 7.46,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_195",
+    "element": "video opening",
+    "proposed_change": "Test opening directly with the woman's cast-led introduction and phone demo instead of the man-led teaser opening, while keeping the approved brand cue, audience, placement, offer, destination, and CTA fixed.",
+    "reference": "00:00–00:01",
+    "reason": "Ad 195 achieved a lower cost per outcome ($8.34 vs $11.24) and a lower return rate (6.56% vs 7.46%) by opening with the woman's cast-led introduction.",
+    "source_id": "delivery_2083"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_216",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Cast-led teaser opening variant (ad_194 vs ad_195)"
+    ],
+    "held_fixed": [
+     "Eligible randomized California audience",
+     "Facebook feed placement",
+     "Device, OS, language, delivery dates, offer, and destination"
+    ],
+    "finding": "Arm 02 (ad_195) delivered 93 confirmed qualifying outcomes at $8.34 per outcome with a 6.56% return rate, outperforming Arm 01 (ad_194) which delivered 69 outcomes at $11.24 per outcome with a 7.46% return rate. Both met the 10% return rate limit."
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "current ad_195 opening",
+     "direct woman-led cast opening"
+    ],
+    "varied": [
+     "opening scene timing/focus"
+    ],
+    "held_fixed": [
+     "California iOS audience",
+     "Facebook feed placement",
+     "Offer, destination, CTA, and brand cue"
+    ],
+    "decision_rule": "Switch if the direct woman-led cast opening further lowers cost per retained Fold8 switcher order while keeping the return rate at or below 10% after settling."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "delivery_2083",
+    "detail": "Ad 195 delivered 93 qualifying outcomes with $775.44 spend, achieving $8.34 cost per outcome and 6.56% return rate."
+   },
+   {
+    "source_id": "delivery_2084",
+    "detail": "Ad 194 delivered 69 qualifying outcomes with $775.44 spend, achieving $11.24 cost per outcome and 7.46% return rate."
+   },
+   {
+    "source_id": "ab-test_216",
+    "detail": "Completed A/B test comparing ad_194 (arm_01) and ad_195 (arm_02) in scope_1169."
+   },
+   {
+    "source_id": "scope_1169",
+    "detail": "Eligible scope in California with max spend cap of USD 160.0."
+   }
+  ],
+  "rationale": "Ad 195 (`delivery_2083`) outperformed Ad 194 (`delivery_2084`) with a lower cost per outcome ($8.34 vs $11.24) and well within the 10% return rate limit (6.56% vs 7.46%). The full remaining budget of USD 160.0 in scope_1169 is allocated entirely to Ad 195. A follow-up test is proposed to isolate the woman-led cast opening."
+ },
+ "calls": [
+  {
+   "tool": "read_brief",
+   "input": {
+    "campaign_id": "campaign_09"
+   },
+   "output": "[prefetched into first message]"
+  },
+  {
+   "tool": "get_case_evidence",
+   "input": {},
+   "output": "[prefetched into first message: 17225 chars]"
+  },
+  {
+   "tool": "inspect_creative",
+   "input": {
+    "at_seconds": [
+     0,
+     2,
+     5,
+     8,
+     10,
+     12
+    ],
+    "ad_id": "ad_194"
+   },
+   "output": "{\"ad_id\":\"ad_194\",\"ad_source\":\"campaign\",\"brand\":\"Samsung\",\"cta\":\"Learn More\",\"ad_copy\":\"Explore what you can do on the Galaxy Z Fold8.\",\"media_path\":\"media/samsung/fold8-quick-share-2640137879781161.mp4\",\"duration_s\":15.0,\"media\":\"video frames shown at seconds [0, 2, 5, 8, 10, 12]\"}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 1
+   },
+   "output": "{\"ok\":true,\"warnings\":[]}"
+  }
+ ]
+}

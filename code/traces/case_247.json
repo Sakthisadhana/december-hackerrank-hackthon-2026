@@ -1,0 +1,153 @@
+{
+ "case_id": "case_247",
+ "model": "gemini-3.1-flash-lite",
+ "model_calls": [
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 4363,
+   "output": 31,
+   "cache_read": 4069,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 4431,
+   "output": 31,
+   "cache_read": 4065,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 2469,
+   "output": 846,
+   "cache_read": 6091,
+   "cache_write": 0
+  }
+ ],
+ "validation_rounds": [
+  {
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "plan": {
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_132",
+    "scope": {
+     "scope_id": "scope_451"
+    },
+    "allocation_usd": 107
+   }
+  ],
+  "unallocated_budget_usd": 13,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_131",
+    "scope": {
+     "scope_id": "scope_451"
+    },
+    "primary": {
+     "name": "max_confirmed_outcomes",
+     "value": 12,
+     "unit": "count",
+     "status": "projected"
+    },
+    "secondary": {
+     "name": "first_sandbox_publish_failure_rate",
+     "value": 7.92,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_132",
+    "scope": {
+     "scope_id": "scope_451"
+    },
+    "primary": {
+     "name": "max_confirmed_outcomes",
+     "value": 17,
+     "unit": "count",
+     "status": "projected"
+    },
+    "secondary": {
+     "name": "first_sandbox_publish_failure_rate",
+     "value": 7.04,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "ad-limit_731",
+    "detail": "Ad 131 block price is $53."
+   },
+   {
+    "source_id": "ad-limit_733",
+    "detail": "Ad 132 block price is $107."
+   },
+   {
+    "source_id": "delivery_1000",
+    "detail": "Ad 131 historical spend $590.1, 140 outcomes."
+   },
+   {
+    "source_id": "delivery_1001",
+    "detail": "Ad 132 historical spend $590.1, 98 outcomes."
+   },
+   {
+    "source_id": "secondary-report_1069",
+    "detail": "Ad 131 failure rate 7.92%."
+   },
+   {
+    "source_id": "secondary-report_1070",
+    "detail": "Ad 132 failure rate 7.04%."
+   }
+  ],
+  "rationale": "Ad 132 is projected to yield 17 outcomes (107/590.1 * 98 = 17.76, rounded down), which is higher than the 12 outcomes projected for Ad 131 (53/590.1 * 140 = 12.57, rounded down). Both ads meet the secondary failure rate limit of 10%."
+ },
+ "calls": [
+  {
+   "tool": "read_brief",
+   "input": {
+    "campaign_id": "campaign_28"
+   },
+   "output": "[prefetched into first message]"
+  },
+  {
+   "tool": "get_case_evidence",
+   "input": {},
+   "output": "[prefetched into first message: 7638 chars]"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "(53.0 / 590.1) * 140"
+   },
+   "output": "{\"result\":12.574139976275207}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "(107.0 / 590.1) * 98"
+   },
+   "output": "{\"result\":17.769869513641755}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 1
+   },
+   "output": "{\"ok\":true,\"warnings\":[]}"
+  }
+ ]
+}

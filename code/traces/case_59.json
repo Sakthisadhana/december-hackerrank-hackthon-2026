@@ -1,0 +1,234 @@
+{
+ "case_id": "case_59",
+ "model": "gemini-3.5-flash-lite",
+ "model_calls": [
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 3787,
+   "output": 48,
+   "cache_read": 6109,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 3912,
+   "output": 60,
+   "cache_read": 6098,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 4043,
+   "output": 64,
+   "cache_read": 6088,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 2125,
+   "output": 58,
+   "cache_read": 8104,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 2257,
+   "output": 66,
+   "cache_read": 8091,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 2384,
+   "output": 939,
+   "cache_read": 8079,
+   "cache_write": 0
+  }
+ ],
+ "validation_rounds": [
+  {
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "plan": {
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_101",
+    "scope": {
+     "scope_id": "scope_340"
+    },
+    "allocation_usd": 135
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_101",
+    "scope": {
+     "scope_id": "scope_340"
+    },
+    "spend_usd": 1024.2,
+    "qualifying_outcomes": 160,
+    "primary": {
+     "name": "net_value",
+     "value": 46.65,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "paid_pickup_cancellation_rate",
+     "value": 6.19,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_102",
+    "scope": {
+     "scope_id": "scope_340"
+    },
+    "spend_usd": 1024.2,
+    "qualifying_outcomes": 220,
+    "primary": {
+     "name": "net_value",
+     "value": 26.0,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "paid_pickup_cancellation_rate",
+     "value": 5.88,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "ad-limit_737",
+    "detail": "Ad 101 contribution terms: $9.20 per qualifying order before incentives."
+   },
+   {
+    "source_id": "ad-limit_739",
+    "detail": "Ad 102 contribution terms: $6.30 per qualifying order before incentives."
+   },
+   {
+    "source_id": "delivery_832",
+    "detail": "Ad 101 historical delivery in scope_340: spend $1024.2, 160 qualifying outcomes."
+   },
+   {
+    "source_id": "delivery_831",
+    "detail": "Ad 102 historical delivery in scope_340: spend $1024.2, 220 qualifying outcomes."
+   },
+   {
+    "source_id": "secondary-report_901",
+    "detail": "Ad 101 cancellation rate 6.19% (60/970), meeting the <=8% limit."
+   },
+   {
+    "source_id": "secondary-report_900",
+    "detail": "Ad 102 cancellation rate 5.88% (47/799), meeting the <=8% limit."
+   }
+  ],
+  "rationale": "Both ad reservations are fully eligible and meet the <=8% cancellation rate limit. Projecting whole outcomes yields 21 outcomes for ad_101 ($46.65 net value) and 28 outcomes for ad_102 ($26.00 net value). Allocating the full $135 to ad_101 maximizes net value."
+ },
+ "calls": [
+  {
+   "tool": "read_brief",
+   "input": {
+    "campaign_id": "campaign_22"
+   },
+   "output": "[prefetched into first message]"
+  },
+  {
+   "tool": "get_case_evidence",
+   "input": {},
+   "output": "[prefetched into first message: 11564 chars]"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "160 / 1024.2"
+   },
+   "output": "{\"result\":0.15621948838117555}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "220 / 1024.2"
+   },
+   "output": "{\"result\":0.21480179652411638}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "135 * (160 / 1024.2)"
+   },
+   "output": "{\"result\":21.0896309314587}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "135 * (220 / 1024.2)"
+   },
+   "output": "{\"result\":28.99824253075571}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "floor(135 * (160 / 1024.2))"
+   },
+   "output": "{\"error\":\"unsupported expression\"}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "floor(135 * (220 / 1024.2))"
+   },
+   "output": "{\"error\":\"unsupported expression\"}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "135 * 160 / 1024.2"
+   },
+   "output": "{\"result\":21.0896309314587}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "135 * 220 / 1024.2"
+   },
+   "output": "{\"result\":28.99824253075571}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "21 * (9.20 - 0.55) - 135"
+   },
+   "output": "{\"result\":46.64999999999998}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "28 * (6.30 - 0.55) - 135"
+   },
+   "output": "{\"result\":26.0}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 1
+   },
+   "output": "{\"ok\":true,\"warnings\":[]}"
+  }
+ ]
+}

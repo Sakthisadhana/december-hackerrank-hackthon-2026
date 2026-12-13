@@ -1,0 +1,185 @@
+{
+ "case_id": "case_257",
+ "model": "gemini-3.1-flash-lite",
+ "model_calls": [
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 4130,
+   "output": 23,
+   "cache_read": 4069,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 8254,
+   "output": 21,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 5419,
+   "output": 21,
+   "cache_read": 4062,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 2583,
+   "output": 922,
+   "cache_read": 8124,
+   "cache_write": 0
+  }
+ ],
+ "validation_rounds": [
+  {
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "plan": {
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_63",
+    "scope": {
+     "scope_id": "scope_1192"
+    },
+    "allocation_usd": 140
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_63",
+    "scope": {
+     "scope_id": "scope_1192"
+    },
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.75,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "install_eligibility_rejection_rate",
+     "value": 1.67,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 5,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_64",
+    "scope": {
+     "scope_id": "scope_1192"
+    },
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.75,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "install_eligibility_rejection_rate",
+     "value": 2.27,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 5,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_63",
+    "element": "ad_copy",
+    "proposed_change": "Update copy to more explicitly explain the first session using the Battle Royale format, as requested by the placement approval guidelines.",
+    "reference": "ad_copy: 'Want to see how Battle Royale works? Eligible adults can open the DraftKings fantasy app and explore the format.'"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "current copy",
+     "more explicit session explainer"
+    ],
+    "varied": [
+     "ad_copy"
+    ],
+    "held_fixed": [
+     "media",
+     "CTA",
+     "audience",
+     "placement"
+    ],
+    "decision_rule": "Switch if the more explicit session explainer lowers cost per eligible first app open while keeping the install eligibility rejection rate at or below 5%."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "delivery_2116",
+    "detail": "Ad 63 performance in scope 1192."
+   },
+   {
+    "source_id": "delivery_2117",
+    "detail": "Ad 64 performance in scope 1192."
+   },
+   {
+    "source_id": "secondary-report_2164",
+    "detail": "Ad 63 secondary metric performance."
+   },
+   {
+    "source_id": "secondary-report_2165",
+    "detail": "Ad 64 secondary metric performance."
+   }
+  ],
+  "rationale": "Ad 63 is funded because it meets the secondary metric limit and is already using the required Battle Royale creative. While both ad 63 and ad 64 have the same cost per outcome, ad 63 has a lower rejection rate. I recommend testing a more explicit first-session explainer to see if it further improves verified opens."
+ },
+ "calls": [
+  {
+   "tool": "read_brief",
+   "input": {
+    "campaign_id": "campaign_14"
+   },
+   "output": "[prefetched into first message]"
+  },
+  {
+   "tool": "get_case_evidence",
+   "input": {},
+   "output": "[prefetched into first message: 6945 chars]"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "604.38 / 78"
+   },
+   "output": "{\"result\":7.748461538461538}"
+  },
+  {
+   "tool": "inspect_creative",
+   "input": {
+    "ad_id": "ad_63"
+   },
+   "output": "{\"ad_id\":\"ad_63\",\"ad_source\":\"campaign\",\"brand\":\"DraftKings\",\"cta\":\"Install Now\",\"ad_copy\":\"Want to see how Battle Royale works? Eligible adults can open the DraftKings fantasy app and explore the format.\",\"media_path\":\"media/draftkings/battle-royale-app-1697032385453118.jpg\",\"media\":\"image shown\"}"
+  },
+  {
+   "tool": "inspect_creative",
+   "input": {
+    "ad_id": "ad_64"
+   },
+   "output": "{\"ad_id\":\"ad_64\",\"ad_source\":\"campaign\",\"brand\":\"DraftKings\",\"cta\":\"Install Now\",\"ad_copy\":\"New to the DraftKings fantasy app? Eligible adults can download it and see what the first session looks like.\",\"media_path\":\"media/draftkings/football-season-app-1321092556798997.jpg\",\"media\":\"image shown\"}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 1
+   },
+   "output": "{\"ok\":true,\"warnings\":[]}"
+  }
+ ]
+}

@@ -1,0 +1,134 @@
+{
+ "case_id": "case_303",
+ "model": "gemini-3.1-flash-lite",
+ "model_calls": [
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 5205,
+   "output": 22,
+   "cache_read": 4072,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 3229,
+   "output": 779,
+   "cache_read": 6102,
+   "cache_write": 0
+  }
+ ],
+ "validation_rounds": [
+  {
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "plan": {
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_33",
+    "scope": {
+     "scope_id": "scope_1225"
+    },
+    "allocation_usd": 150
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_33",
+    "scope": {
+     "scope_id": "scope_1225"
+    },
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.42,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_case_return_rate",
+     "value": 8.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_34",
+    "scope": {
+     "scope_id": "scope_1225"
+    },
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.42,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_case_return_rate",
+     "value": 7.55,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_33",
+    "element": "gallery",
+    "proposed_change": "Use the full gallery as signed for the placement, starting with the color choices card and ending with the dark-red in-hand frame.",
+    "reference": "ad-limit_668"
+   }
+  ],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "ad-limit_668",
+    "detail": "Specifies that the swipe inventory is signed for the full gallery, requiring a start on the color choices card and a later in-hand frame."
+   },
+   {
+    "source_id": "delivery_2160",
+    "detail": "Performance for ad_33 in Mumbai scope."
+   },
+   {
+    "source_id": "delivery_2161",
+    "detail": "Performance for ad_34 in Mumbai scope."
+   }
+  ],
+  "rationale": "Ad_33 is eligible and uses the full gallery required by the placement sign-off (ad-limit_668), whereas ad_34 is a stand-alone tile and cannot be used. Both ads have identical cost per outcome ($4.42) and meet the return rate limit. I have allocated the full $150 budget to ad_33."
+ },
+ "calls": [
+  {
+   "tool": "read_brief",
+   "input": {
+    "campaign_id": "campaign_07"
+   },
+   "output": "[prefetched into first message]"
+  },
+  {
+   "tool": "get_case_evidence",
+   "input": {},
+   "output": "[prefetched into first message: 9193 chars]"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "150 / 4.42"
+   },
+   "output": "{\"result\":33.93665158371041}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 1
+   },
+   "output": "{\"ok\":true,\"warnings\":[]}"
+  }
+ ]
+}

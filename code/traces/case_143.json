@@ -1,0 +1,224 @@
+{
+ "case_id": "case_143",
+ "model": "gemini-3.5-flash-lite",
+ "model_calls": [
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 8467,
+   "output": 23,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 2414,
+   "output": 23,
+   "cache_read": 6096,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 2476,
+   "output": 23,
+   "cache_read": 6089,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 2536,
+   "output": 40,
+   "cache_read": 6083,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 2763,
+   "output": 1330,
+   "cache_read": 6077,
+   "cache_write": 0
+  }
+ ],
+ "validation_rounds": [
+  {
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "plan": {
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_113",
+    "scope": {
+     "scope_id": "scope_1385"
+    },
+    "allocation_usd": 82.0
+   },
+   {
+    "ad_variant_id": "ad_114",
+    "scope": {
+     "scope_id": "scope_1386"
+    },
+    "allocation_usd": 63.0
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_113",
+    "scope": {
+     "scope_id": "scope_1385"
+    },
+    "spend_usd": 516.95,
+    "qualifying_outcomes": 85,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.08,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "post_publish_verification_failure_rate",
+     "value": 7.69,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_114",
+    "scope": {
+     "scope_id": "scope_1386"
+    },
+    "spend_usd": 516.95,
+    "qualifying_outcomes": 55,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 9.4,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "post_publish_verification_failure_rate",
+     "value": 7.45,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_114",
+    "element": "workflow check timing",
+    "proposed_change": "Test moving the workflow check earlier or later in the ad video to see if it impacts verification failure rates and cost per outcome.",
+    "reference": "ad_114 copy: Start with the example brief and build a working version in Lovable. Check the starter workflow before you publish.",
+    "reason": "The client requested testing for the draft creative question on when the workflow check should appear in the ad.",
+    "source_id": "ad_114"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "current workflow check timing (ad_113 / ad_114)",
+     "alternative workflow check timing variant"
+    ],
+    "varied": [
+     "timing of the workflow check in the ad video"
+    ],
+    "held_fixed": [
+     "audience",
+     "platform",
+     "placement",
+     "offer",
+     "starter brief"
+    ],
+    "decision_rule": "Switch if the alternative timing lowers cost per verified first published working project while keeping the post-publish verification failure rate at or below 10%."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "scope_1385",
+    "detail": "Eligible scope for ad_113 in US Northeast with max spend $110."
+   },
+   {
+    "source_id": "scope_1386",
+    "detail": "Eligible scope for ad_114 in US West Coast with max spend $90."
+   },
+   {
+    "source_id": "ad-limit_498",
+    "detail": "Effective ad limit for ad_113 in scope_1385 of $82.0 on 2026-02-03."
+   },
+   {
+    "source_id": "ad-limit_499",
+    "detail": "Effective ad limit for ad_114 in scope_1386 of $63.0 on 2026-02-03."
+   },
+   {
+    "source_id": "delivery_2381",
+    "detail": "Delivery record for ad_113 showing 85 confirmed outcomes and 7.69% secondary failure rate."
+   },
+   {
+    "source_id": "delivery_2382",
+    "detail": "Delivery record for ad_114 showing 55 confirmed outcomes and 7.45% secondary failure rate."
+   }
+  ],
+  "rationale": "The remaining $145 budget is allocated fully across the eligible placements adhering to effective ad limits ($82.0 for ad_113 in scope_1385 and $63.0 for ad_114 in scope_1386). Both ads meet the secondary limit of 10% verification failure rate. A test comparing workflow check timing is proposed to address the client's creative question."
+ },
+ "calls": [
+  {
+   "tool": "read_brief",
+   "input": {
+    "campaign_id": "campaign_24"
+   },
+   "output": "[prefetched into first message]"
+  },
+  {
+   "tool": "get_case_evidence",
+   "input": {},
+   "output": "[prefetched into first message: 7193 chars]"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "82.0 + 63.0"
+   },
+   "output": "{\"result\":145.0}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "516.95 / 85"
+   },
+   "output": "{\"result\":6.081764705882353}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "516.95 / 55"
+   },
+   "output": "{\"result\":9.39909090909091}"
+  },
+  {
+   "tool": "compare_rates",
+   "input": {
+    "n_a": 442,
+    "n_b": 470,
+    "success_a": 34,
+    "success_b": 35
+   },
+   "output": "{\"rate_a\":0.07692307692307693,\"rate_b\":0.07446808510638298,\"diff\":0.002454991816693952,\"ci95\":[-0.03190323676258371,0.03681322039597162],\"p_value\":0.8885730628854248,\"supports_difference\":false,\"note\":\"Small samples rarely support a winner; say so and propose a test instead of over-claiming.\"}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 1
+   },
+   "output": "{\"ok\":true,\"warnings\":[]}"
+  }
+ ]
+}

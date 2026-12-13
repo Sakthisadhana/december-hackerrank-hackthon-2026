@@ -1,0 +1,141 @@
+{
+ "case_id": "case_350",
+ "model": "gemini-3.1-flash-lite",
+ "model_calls": [
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 4653,
+   "output": 24,
+   "cache_read": 4070,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 4714,
+   "output": 24,
+   "cache_read": 4066,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 2744,
+   "output": 714,
+   "cache_read": 6092,
+   "cache_write": 0
+  }
+ ],
+ "validation_rounds": [
+  {
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "plan": {
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_81",
+    "scope": {
+     "scope_id": "scope_1249"
+    },
+    "allocation_usd": 160
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_81",
+    "scope": {
+     "scope_id": "scope_1249"
+    },
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.52,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "substitution_rate",
+     "value": 6.25,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_82",
+    "scope": {
+     "scope_id": "scope_1249"
+    },
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.35,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "substitution_rate",
+     "value": 7.94,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "delivery_2192",
+    "detail": "Ad 81 in scope 1249 had a cost per outcome of $3.52 and a substitution rate of 6.25%."
+   },
+   {
+    "source_id": "delivery_2193",
+    "detail": "Ad 82 in scope 1249 had a cost per outcome of $4.35 and a substitution rate of 7.94%."
+   },
+   {
+    "source_id": "scope_1249",
+    "detail": "Scope 1249 is the only eligible scope for this campaign."
+   }
+  ],
+  "rationale": "Ad 81 is the most cost-effective option in the only eligible scope (scope_1249) and meets the substitution rate limit of 10%. The entire budget of $160 is allocated to this ad in this scope. Delivery 2195 does not provide a usable benchmark as it lacks outcome data."
+ },
+ "calls": [
+  {
+   "tool": "read_brief",
+   "input": {
+    "campaign_id": "campaign_18"
+   },
+   "output": "[prefetched into first message]"
+  },
+  {
+   "tool": "get_case_evidence",
+   "input": {},
+   "output": "[prefetched into first message: 8432 chars]"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "960.57 / 273"
+   },
+   "output": "{\"result\":3.5185714285714287}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "960.57 / 221"
+   },
+   "output": "{\"result\":4.346470588235294}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 1
+   },
+   "output": "{\"ok\":true,\"warnings\":[]}"
+  }
+ ]
+}

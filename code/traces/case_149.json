@@ -1,0 +1,166 @@
+{
+ "case_id": "case_149",
+ "model": "gemini-3.5-flash-lite",
+ "model_calls": [
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 7697,
+   "output": 84,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 3846,
+   "output": 20,
+   "cache_read": 4049,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 3887,
+   "output": 853,
+   "cache_read": 4045,
+   "cache_write": 0
+  }
+ ],
+ "validation_rounds": [
+  {
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "plan": {
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_132",
+    "scope": {
+     "scope_id": "scope_393"
+    },
+    "allocation_usd": 60.0
+   }
+  ],
+  "unallocated_budget_usd": 60.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_131",
+    "scope": {
+     "scope_id": "scope_393"
+    },
+    "spend_usd": 110.51,
+    "qualifying_outcomes": 19,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.82,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_sandbox_publish_failure_rate",
+     "value": 7.28,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_132",
+    "scope": {
+     "scope_id": "scope_393"
+    },
+    "spend_usd": 110.51,
+    "qualifying_outcomes": 10,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 11.05,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_sandbox_publish_failure_rate",
+     "value": 8.14,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "delivery_912",
+    "detail": "Ad ad_131 in scope_393 achieved 19 confirmed outcomes at $110.51 spend ($5.82 per outcome) with 7.28% failure rate."
+   },
+   {
+    "source_id": "delivery_913",
+    "detail": "Ad ad_132 in scope_393 achieved 10 confirmed outcomes at $110.51 spend ($11.05 per outcome) with 8.14% failure rate, meeting the >=8 confirmed outcomes unproven option requirement."
+   },
+   {
+    "source_id": "ad-limit_86",
+    "detail": "Ad ad_132 has an effective ad limit max_spend_usd of $60.0 in scope_393."
+   }
+  ],
+  "rationale": "Ad ad_132 meets the requirement of at least 8 confirmed outcomes (10 outcomes) and passes the secondary limit of <=10% failure rate (8.14%). Funding it up to its effective ad limit of $60.0 utilizes half of the available $120 budget. The remaining $60.0 is left unallocated because no other eligible and passing options have remaining capacity under their ad limits."
+ },
+ "calls": [
+  {
+   "tool": "read_brief",
+   "input": {
+    "campaign_id": "campaign_28"
+   },
+   "output": "[prefetched into first message]"
+  },
+  {
+   "tool": "get_case_evidence",
+   "input": {},
+   "output": "[prefetched into first message: 5493 chars]"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "11 / 151"
+   },
+   "output": "{\"result\":0.0728476821192053}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "7 / 86"
+   },
+   "output": "{\"result\":0.08139534883720931}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "110.51 / 19"
+   },
+   "output": "{\"result\":5.816315789473684}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "110.51 / 10"
+   },
+   "output": "{\"result\":11.051}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "120 - 60"
+   },
+   "output": "{\"result\":60}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 1
+   },
+   "output": "{\"ok\":true,\"warnings\":[]}"
+  }
+ ]
+}

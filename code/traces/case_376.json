@@ -1,0 +1,174 @@
+{
+ "case_id": "case_376",
+ "model": "gemini-3.1-flash-lite",
+ "model_calls": [
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 8337,
+   "output": 22,
+   "cache_read": 4078,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 5856,
+   "output": 1161,
+   "cache_read": 12237,
+   "cache_write": 0
+  }
+ ],
+ "validation_rounds": [
+  {
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "plan": {
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_205",
+    "scope": {
+     "scope_id": "scope_1263"
+    },
+    "allocation_usd": 140
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_205",
+    "scope": {
+     "scope_id": "scope_1263"
+    },
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.87,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "live_mode_misrouting_rate",
+     "value": 0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 2,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_204",
+    "scope": {
+     "scope_id": "scope_1263"
+    },
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 10.65,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "live_mode_misrouting_rate",
+     "value": 0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 2,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_205",
+    "element": "CTA",
+    "proposed_change": "Test 'Sign Up' vs 'Learn More' to see if the higher-intent CTA improves conversion.",
+    "reference": "ad_205 uses 'Sign Up' while ad_204 uses 'Learn More'.",
+    "reason": "ad_205 performed significantly better ($7.87 vs $10.65 cost per outcome).",
+    "source_id": "ab-test_376"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_376",
+    "arms": [
+     "arm_01 (ad_204)",
+     "arm_02 (ad_205)"
+    ],
+    "varied": [
+     "CTA"
+    ],
+    "held_fixed": [
+     "Audience",
+     "Placement",
+     "Offer",
+     "Destination"
+    ],
+    "finding": "ad_205 ('Sign Up') achieved a lower cost per outcome ($7.87) compared to ad_204 ('Learn More', $10.65). Both passed the secondary limit."
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "Current (Sign Up)",
+     "New (Get Started)"
+    ],
+    "varied": [
+     "CTA"
+    ],
+    "held_fixed": [
+     "Audience",
+     "Placement",
+     "Offer",
+     "Destination",
+     "Video"
+    ],
+    "decision_rule": "Switch if 'Get Started' lowers cost per outcome while maintaining a misrouting rate <= 2%."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "ab-test_376",
+    "detail": "Completed A/B test comparing ad_204 and ad_205."
+   },
+   {
+    "source_id": "delivery_2212",
+    "detail": "Delivery record for ad_205 showing 46 outcomes at $7.87 cost per outcome."
+   },
+   {
+    "source_id": "delivery_2213",
+    "detail": "Delivery record for ad_204 showing 34 outcomes at $10.65 cost per outcome."
+   }
+  ],
+  "rationale": "Ad_205 ('Sign Up') outperformed ad_204 ('Learn More') in the completed A/B test, achieving a lower cost per outcome of $7.87 vs $10.65. Both ads met the secondary misrouting rate limit. I am allocating the full $140 budget to ad_205 in the US Eastern scope and proposing a follow-up test on the CTA to further optimize performance."
+ },
+ "calls": [
+  {
+   "tool": "read_brief",
+   "input": {
+    "campaign_id": "campaign_23"
+   },
+   "output": "[prefetched into first message]"
+  },
+  {
+   "tool": "get_case_evidence",
+   "input": {},
+   "output": "[prefetched into first message: 20507 chars]"
+  },
+  {
+   "tool": "inspect_creative",
+   "input": {
+    "ad_id": "ad_204"
+   },
+   "output": "{\"ad_id\":\"ad_204\",\"ad_source\":\"campaign\",\"brand\":\"Stripe\",\"cta\":\"Learn More\",\"ad_copy\":\"Use the assigned Stripe Payment Link to complete a test-mode checkout.\",\"media_path\":\"media/stripe/get-paid-without-code-956203527035969.mp4\",\"duration_s\":25.9,\"media\":\"video frames shown at seconds [0, 1, 3, 5, 8]\"}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 1
+   },
+   "output": "{\"ok\":true,\"warnings\":[]}"
+  }
+ ]
+}

@@ -1,0 +1,208 @@
+{
+ "case_id": "case_221",
+ "model": "gemini-3.5-flash-lite",
+ "model_calls": [
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 8398,
+   "output": 23,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 2345,
+   "output": 20,
+   "cache_read": 6096,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 2405,
+   "output": 20,
+   "cache_read": 6089,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 2466,
+   "output": 1329,
+   "cache_read": 6082,
+   "cache_write": 0
+  }
+ ],
+ "validation_rounds": [
+  {
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "plan": {
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_139",
+    "scope": {
+     "scope_id": "scope_1396"
+    },
+    "allocation_usd": 75.0
+   },
+   {
+    "ad_variant_id": "ad_140",
+    "scope": {
+     "scope_id": "scope_1397"
+    },
+    "allocation_usd": 55.0
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_139",
+    "scope": {
+     "scope_id": "scope_1396"
+    },
+    "spend_usd": 717.0,
+    "qualifying_outcomes": 120,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.97,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "workflow_verification_failure_rate",
+     "value": 9.15,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_140",
+    "scope": {
+     "scope_id": "scope_1397"
+    },
+    "spend_usd": 717.0,
+    "qualifying_outcomes": 90,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.97,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "workflow_verification_failure_rate",
+     "value": 8.93,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_140",
+    "element": "result verification cue",
+    "proposed_change": "Incorporate a clear visual or textual result verification cue (such as the prompt text from ad_187) into ad_140 to test if it improves completed practice runs.",
+    "reference": "ad_187 copy: 'Verify the assigned workflow result before finishing the exercise.'"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "current ad_140",
+     "ad_140 with result verification cue"
+    ],
+    "varied": [
+     "result verification cue in copy/visual"
+    ],
+    "held_fixed": [
+     "West Coast audience",
+     "Android mobile placement",
+     "CTA",
+     "offer"
+    ],
+    "decision_rule": "Switch if the variant with the result verification cue lowers cost per first verified assigned workflow and keeps workflow verification failure rate at or below 12%."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "scope_1396",
+    "detail": "Eligible scope for ad_139 in US Northeast with max spend $90.0."
+   },
+   {
+    "source_id": "scope_1397",
+    "detail": "Eligible scope for ad_140 in US West Coast with max spend $75.0."
+   },
+   {
+    "source_id": "ad-limit_518",
+    "detail": "Effective ad limit for ad_139 in scope_1396 is $75.0."
+   },
+   {
+    "source_id": "ad-limit_519",
+    "detail": "Effective ad limit for ad_140 in scope_1397 is $55.0."
+   },
+   {
+    "source_id": "delivery_2395",
+    "detail": "ad_139 delivered 120 confirmed outcomes at $5.97 cost per outcome and 9.15% verification failure rate."
+   },
+   {
+    "source_id": "delivery_2396",
+    "detail": "ad_140 delivered 90 confirmed outcomes at $7.97 cost per outcome and 8.93% verification failure rate."
+   },
+   {
+    "source_id": "ad_187",
+    "detail": "Campaign ad featuring verification cue text ('Verify the assigned workflow result before finishing the exercise')."
+   }
+  ],
+  "rationale": "The remaining $130 budget is fully allocated to next week's budget across eligible scopes respecting effective ad limits ($75 for ad_139 in scope_1396 and $55 for ad_140 in scope_1397), both of which meet the cost per outcome objective and secondary limit of <=12% verification failure rate. A proposed A/B test is recommended for ad_140 to evaluate whether adding a result verification cue improves completed practice runs."
+ },
+ "calls": [
+  {
+   "tool": "read_brief",
+   "input": {
+    "campaign_id": "campaign_30"
+   },
+   "output": "[prefetched into first message]"
+  },
+  {
+   "tool": "get_case_evidence",
+   "input": {},
+   "output": "[prefetched into first message: 7245 chars]"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "75.0 + 55.0"
+   },
+   "output": "{\"result\":130.0}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "70 / 765"
+   },
+   "output": "{\"result\":0.0915032679738562}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "25 / 280"
+   },
+   "output": "{\"result\":0.08928571428571429}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 1
+   },
+   "output": "{\"ok\":true,\"warnings\":[]}"
+  }
+ ]
+}

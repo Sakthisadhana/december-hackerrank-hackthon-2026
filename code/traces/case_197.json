@@ -1,0 +1,157 @@
+{
+ "case_id": "case_197",
+ "model": "gemini-3.5-flash-lite",
+ "model_calls": [
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 6499,
+   "output": 31,
+   "cache_read": 4074,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 2496,
+   "output": 32,
+   "cache_read": 8141,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 2567,
+   "output": 1034,
+   "cache_read": 8134,
+   "cache_write": 0
+  }
+ ],
+ "validation_rounds": [
+  {
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "plan": {
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_76",
+    "scope": {
+     "scope_id": "scope_417"
+    },
+    "allocation_usd": 142.0
+   }
+  ],
+  "unallocated_budget_usd": 13.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_75",
+    "scope": {
+     "scope_id": "scope_417"
+    },
+    "spend_usd": 432.6,
+    "qualifying_outcomes": 130,
+    "primary": {
+     "name": "max_confirmed_outcomes",
+     "value": 20,
+     "unit": "count",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "dealer_no_show_rate",
+     "value": 15.66,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 18,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_76",
+    "scope": {
+     "scope_id": "scope_417"
+    },
+    "spend_usd": 432.6,
+    "qualifying_outcomes": 100,
+    "primary": {
+     "name": "max_confirmed_outcomes",
+     "value": 32,
+     "unit": "count",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "dealer_no_show_rate",
+     "value": 15.31,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 18,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "ad-limit_725",
+    "detail": "Signed indivisible booking for ad_75 in scope_417: $69 total block price."
+   },
+   {
+    "source_id": "ad-limit_727",
+    "detail": "Signed indivisible booking for ad_76 in scope_417: $142 total block price."
+   },
+   {
+    "source_id": "delivery_949",
+    "detail": "Ad 75 historical spend $432.60 and 130 qualifying outcomes in scope_417."
+   },
+   {
+    "source_id": "delivery_950",
+    "detail": "Ad 76 historical spend $432.60 and 100 qualifying outcomes in scope_417."
+   },
+   {
+    "source_id": "secondary-report_1018",
+    "detail": "Ad 75 secondary dealer no-show rate 15.66% meets the <= 18% limit."
+   },
+   {
+    "source_id": "secondary-report_1019",
+    "detail": "Ad 76 secondary dealer no-show rate 15.31% meets the <= 18% limit."
+   }
+  ],
+  "rationale": "We evaluated the two signed booking blocks for Greater London (scope_417). Ad 75's block costs $69 with a projected outcome count of floor((69 / 432.60) * 130) = 20 outcomes. Ad 76's block costs $142 with a projected outcome count of floor((142 / 432.60) * 100) = 32 outcomes. Both ads meet the secondary dealer no-show limit of <= 18% (15.66% and 15.31% respectively). Ad 76 yields more confirmed outcomes (32 vs 20) and fits within the $155 budget, leaving $13 unallocated."
+ },
+ "calls": [
+  {
+   "tool": "read_brief",
+   "input": {
+    "campaign_id": "campaign_17"
+   },
+   "output": "[prefetched into first message]"
+  },
+  {
+   "tool": "get_case_evidence",
+   "input": {},
+   "output": "[prefetched into first message: 14501 chars]"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "(69.0 / 432.6) * 130"
+   },
+   "output": "{\"result\":20.735090152565878}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "(142.0 / 432.6) * 100"
+   },
+   "output": "{\"result\":32.82478039759593}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 1
+   },
+   "output": "{\"ok\":true,\"warnings\":[]}"
+  }
+ ]
+}

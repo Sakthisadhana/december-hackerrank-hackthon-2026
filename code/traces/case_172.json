@@ -1,0 +1,191 @@
+{
+ "case_id": "case_172",
+ "model": "gemini-3.5-flash-lite",
+ "model_calls": [
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 10393,
+   "output": 22,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 2311,
+   "output": 25,
+   "cache_read": 8140,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 2376,
+   "output": 25,
+   "cache_read": 8133,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 2442,
+   "output": 1233,
+   "cache_read": 8125,
+   "cache_write": 0
+  }
+ ],
+ "validation_rounds": [
+  {
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "plan": {
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_76",
+    "scope": {
+     "scope_id": "scope_406"
+    },
+    "allocation_usd": 77.0
+   }
+  ],
+  "unallocated_budget_usd": 78.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_75",
+    "scope": {
+     "scope_id": "scope_406"
+    },
+    "spend_usd": 448.88,
+    "qualifying_outcomes": 0,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": null,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "dealer_no_show_rate",
+     "value": 15.57,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 18,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_76",
+    "scope": {
+     "scope_id": "scope_406"
+    },
+    "spend_usd": 533.04,
+    "qualifying_outcomes": 44,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 12.11,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "dealer_no_show_rate",
+     "value": 15.93,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 18,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_75",
+    "element": "creative copy and CTA",
+    "proposed_change": "Test a revised creative featuring a direct booking CTA and clearer fleet value proposition to address zero confirmed attended test drives in Greater London.",
+    "reference": "ad_75 copy: Could the Kangoo E-Tech electric work for your next route? Get a closer look at the van before you book a test drive.",
+    "reason": "Ad 75 achieved 0 confirmed attended test drives in scope_406 (Greater London), meeting the account note criterion for recommending a follow-up creative test (settled count of zero).",
+    "source_id": "delivery_932"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "ad_75 current (Learn More)",
+     "ad_75 revised creative / Book Now CTA"
+    ],
+    "varied": [
+     "creative copy and call to action"
+    ],
+    "held_fixed": [
+     "Greater London audience (scope_406)",
+     "platform",
+     "placement",
+     "budget"
+    ],
+    "decision_rule": "Switch budget to the revised creative if it achieves positive confirmed attended test drives while keeping the dealer no-show rate at or below 18%."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "delivery_932",
+    "detail": "Ad 75 in Greater London (scope_406) spent $448.88 with 0 confirmed qualifying outcomes and a confirmed 15.57% dealer no-show rate."
+   },
+   {
+    "source_id": "delivery_933",
+    "detail": "Ad 76 in Greater London (scope_406) spent $533.04 with 44 confirmed qualifying outcomes, $12.11 cost per outcome, and a confirmed 15.93% dealer no-show rate."
+   },
+   {
+    "source_id": "ad-limit_88",
+    "detail": "Effective ad limit for ad_76 in scope_406 is max_spend_usd 77.0."
+   },
+   {
+    "source_id": "scope_406",
+    "detail": "Eligible scope in Greater London with max_spend_usd 155.0."
+   }
+  ],
+  "rationale": "Ad 76 is funded up to its effective ad limit of $77.00 in scope_406, delivering a low cost per outcome of $12.11 while successfully meeting the secondary dealer no-show rate limit of <=18%. Ad 75 has a settled count of zero qualifying outcomes in scope_406, triggering the account note recommendation for a follow-up creative test. The remaining budget of $78.00 is left unallocated because no other eligible passing ad variant has available capacity."
+ },
+ "calls": [
+  {
+   "tool": "read_brief",
+   "input": {
+    "campaign_id": "campaign_17"
+   },
+   "output": "[prefetched into first message]"
+  },
+  {
+   "tool": "get_case_evidence",
+   "input": {},
+   "output": "[prefetched into first message: 14003 chars]"
+  },
+  {
+   "tool": "sql_query",
+   "input": {
+    "sql": "SELECT * FROM sqlite_master;"
+   },
+   "output": "{\"columns\":[\"type\",\"name\",\"tbl_name\",\"rootpage\",\"sql\"],\"rows\":[],\"truncated\":false}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "38 / 244 * 100"
+   },
+   "output": "{\"result\":15.573770491803279}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "72 / 452 * 100"
+   },
+   "output": "{\"result\":15.929203539823009}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 1
+   },
+   "output": "{\"ok\":true,\"warnings\":[]}"
+  }
+ ]
+}

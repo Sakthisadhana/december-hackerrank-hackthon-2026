@@ -1,0 +1,145 @@
+{
+ "case_id": "case_255",
+ "model": "gemini-3.1-flash-lite",
+ "model_calls": [
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 5112,
+   "output": 23,
+   "cache_read": 4072,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 5160,
+   "output": 23,
+   "cache_read": 4067,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 5206,
+   "output": 771,
+   "cache_read": 4063,
+   "cache_write": 0
+  }
+ ],
+ "validation_rounds": [
+  {
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "plan": {
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_61",
+    "scope": {
+     "scope_id": "scope_798"
+    },
+    "allocation_usd": 135
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_61",
+    "scope": {
+     "scope_id": "scope_798"
+    },
+    "spend_usd": 256.68,
+    "qualifying_outcomes": 92,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 2.79,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "two_channel_publication_failure_rate",
+     "value": 9.88,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_58",
+    "scope": {
+     "scope_id": "scope_798"
+    },
+    "spend_usd": 256.68,
+    "qualifying_outcomes": 40,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.42,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "two_channel_publication_failure_rate",
+     "value": 9.38,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "scope_798",
+    "detail": "Scope 798 is the only eligible scope for this campaign."
+   },
+   {
+    "source_id": "delivery_1542",
+    "detail": "Ad 61 in scope 798 achieved a cost per outcome of 2.79 USD."
+   },
+   {
+    "source_id": "delivery_1541",
+    "detail": "Ad 58 in scope 798 achieved a cost per outcome of 6.42 USD."
+   }
+  ],
+  "rationale": "Scope 798 is the only eligible scope for this campaign. Within this scope, ad_61 is significantly more efficient than ad_58 (2.79 USD vs 6.42 USD per outcome) while remaining well within the 12% failure rate limit. Therefore, the entire available budget of 135 USD is allocated to ad_61 in scope 798."
+ },
+ "calls": [
+  {
+   "tool": "read_brief",
+   "input": {
+    "campaign_id": "campaign_13"
+   },
+   "output": "[prefetched into first message]"
+  },
+  {
+   "tool": "get_case_evidence",
+   "input": {},
+   "output": "[prefetched into first message: 9890 chars]"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "256.68 / 40"
+   },
+   "output": "{\"result\":6.417}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "256.68 / 92"
+   },
+   "output": "{\"result\":2.79}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 1
+   },
+   "output": "{\"ok\":true,\"warnings\":[]}"
+  }
+ ]
+}

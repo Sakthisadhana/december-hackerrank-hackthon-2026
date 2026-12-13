@@ -1,0 +1,137 @@
+{
+ "case_id": "case_322",
+ "model": "gemini-3.1-flash-lite",
+ "model_calls": [
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 5399,
+   "output": 24,
+   "cache_read": 4072,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 5459,
+   "output": 24,
+   "cache_read": 4068,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 3488,
+   "output": 682,
+   "cache_read": 6096,
+   "cache_write": 0
+  }
+ ],
+ "validation_rounds": [
+  {
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "plan": {
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_102",
+    "scope": {
+     "scope_id": "scope_488"
+    },
+    "allocation_usd": 135
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_102",
+    "scope": {
+     "scope_id": "scope_488"
+    },
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.34,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "paid_pickup_cancellation_rate",
+     "value": 8.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_101",
+    "scope": {
+     "scope_id": "scope_488"
+    },
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.69,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "paid_pickup_cancellation_rate",
+     "value": 6.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "delivery_1058",
+    "detail": "Ad 102 in Los Angeles (scope_488) achieved a cost per outcome of $4.34 with an 8% cancellation rate."
+   },
+   {
+    "source_id": "delivery_1059",
+    "detail": "Ad 101 in Los Angeles (scope_488) achieved a cost per outcome of $5.69 with a 6% cancellation rate."
+   }
+  ],
+  "rationale": "Ad 102 is the most cost-effective creative in the eligible Los Angeles scope (scope_488) while remaining within the 8% cancellation rate limit. Ad 101 is also eligible and meets the limit but has a higher cost per outcome. Therefore, the entire $135 budget is allocated to Ad 102."
+ },
+ "calls": [
+  {
+   "tool": "read_brief",
+   "input": {
+    "campaign_id": "campaign_22"
+   },
+   "output": "[prefetched into first message]"
+  },
+  {
+   "tool": "get_case_evidence",
+   "input": {},
+   "output": "[prefetched into first message: 10167 chars]"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "1002.1 / 231"
+   },
+   "output": "{\"result\":4.338095238095238}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "1002.1 / 176"
+   },
+   "output": "{\"result\":5.6937500000000005}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 1
+   },
+   "output": "{\"ok\":true,\"warnings\":[]}"
+  }
+ ]
+}

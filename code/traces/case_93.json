@@ -1,0 +1,228 @@
+{
+ "case_id": "case_93",
+ "model": "gemini-3.5-flash-lite",
+ "model_calls": [
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 9293,
+   "output": 22,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 2373,
+   "output": 22,
+   "cache_read": 8131,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 3593,
+   "output": 1685,
+   "cache_read": 8122,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 3295,
+   "output": 1512,
+   "cache_read": 10156,
+   "cache_write": 0
+  }
+ ],
+ "validation_rounds": [
+  {
+   "errors": [
+    "plan_json is not valid JSON: Expecting property name enclosed in double quotes: line 55 column 9 (char 1233)"
+   ],
+   "warnings": []
+  },
+  {
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "plan": {
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_214",
+    "scope": {
+     "scope_id": "scope_1108"
+    },
+    "allocation_usd": 155.0
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_214",
+    "scope": {
+     "scope_id": "scope_1108"
+    },
+    "spend_usd": 703.52,
+    "qualifying_outcomes": 74,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 9.51,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "invalid_estimate_rate",
+     "value": 4.76,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_215",
+    "scope": {
+     "scope_id": "scope_1108"
+    },
+    "spend_usd": 703.52,
+    "qualifying_outcomes": 100,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.04,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "invalid_estimate_rate",
+     "value": 5.97,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_214",
+    "element": "product image render",
+    "proposed_change": "Retain the dark device hero render as mandated by active inventory requirements.",
+    "reference": "media/apple/android-trade-in-1059952120380116.jpg",
+    "reason": "Signed trafficking handoff restricts this display inventory to the dark device hero; the silver render (ad_215) is not approved.",
+    "source_id": "ad-limit_903"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_93",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "product image render (dark device hero vs silver device front-and-back render)"
+    ],
+    "held_fixed": [
+     "audience",
+     "placement",
+     "delivery dates",
+     "qualifying cohort",
+     "offer",
+     "destination",
+     "CTA",
+     "copy"
+    ],
+    "finding": "Ad 215 (silver render) achieved a lower cost per outcome ($7.04 vs $9.51) with an invalid estimate rate of 5.97%, while Ad 214 (dark device hero) achieved $9.51 per outcome with an invalid estimate rate of 4.76%. Both met the <=8% secondary limit."
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "current dark device hero",
+     "dark device hero with updated headline test"
+    ],
+    "varied": [
+     "headline wording within approved dark device inventory"
+    ],
+    "held_fixed": [
+     "California Android audience",
+     "Facebook feed placement",
+     "dark device hero creative",
+     "offer",
+     "destination",
+     "CTA"
+    ],
+    "decision_rule": "Switch if a refined headline within the approved dark device inventory lowers cost per qualifying estimate while keeping the invalid estimate rate at or below 8%.",
+    "estimated_cost_usd": 100,
+    "available_for_test_usd": 0,
+    "fits_budget": false
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "scope_1108",
+    "detail": "California Android audience scope is eligible with max spend 155 USD."
+   },
+   {
+    "source_id": "ad-limit_903",
+    "detail": "Ad 214 (dark device hero) is cleared under the display inventory limits for California scope_1108; silver render ad_215 is not approved."
+   },
+   {
+    "source_id": "delivery_1998",
+    "detail": "Ad 214 delivery in scope_1108 with 74 outcomes and confirmed secondary rate of 4.76%."
+   },
+   {
+    "source_id": "delivery_1999",
+    "detail": "Ad 215 delivery in scope_1108 with 100 outcomes and confirmed secondary rate of 5.97%."
+   },
+   {
+    "source_id": "ab-test_93",
+    "detail": "Completed pilot comparison between ad_214 and ad_215."
+   }
+  ],
+  "rationale": "Although ad_215 achieved a lower cost per outcome ($7.04 vs $9.51), ad-limit_903 and ad-limit_904 specify that only the dark device hero (ad_214) is approved under the display inventory reservation for California trade-in placement, whereas the silver-device render is unapproved. Therefore, the entire $155 budget is allocated to ad_214 in scope_1108, which successfully meets the secondary limit with an invalid estimate rate of 4.76%. A proposed test on headline variations within the approved dark device inventory is outlined for future iteration."
+ },
+ "calls": [
+  {
+   "tool": "read_brief",
+   "input": {
+    "campaign_id": "campaign_08"
+   },
+   "output": "[prefetched into first message]"
+  },
+  {
+   "tool": "get_case_evidence",
+   "input": {},
+   "output": "[prefetched into first message: 10777 chars]"
+  },
+  {
+   "tool": "inspect_creative",
+   "input": {
+    "ad_id": "ad_214"
+   },
+   "output": "{\"ad_id\":\"ad_214\",\"ad_source\":\"campaign\",\"brand\":\"Apple\",\"cta\":\"Check trade-in value\",\"ad_copy\":\"Check your current phone model and condition for an eligible trade-in estimate.\",\"media_path\":\"media/apple/android-trade-in-1059952120380116.jpg\",\"media\":\"image shown\"}"
+  },
+  {
+   "tool": "inspect_creative",
+   "input": {
+    "ad_id": "ad_215"
+   },
+   "output": "{\"ad_id\":\"ad_215\",\"ad_source\":\"campaign\",\"brand\":\"Apple\",\"cta\":\"Check trade-in value\",\"ad_copy\":\"Check your current phone model and condition for an eligible trade-in estimate.\",\"media_path\":\"media/apple/iphone-trade-in-1446205074020714.jpg\",\"media\":\"image shown\"}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 1
+   },
+   "output": "{\"validation_errors\":[\"plan_json is not valid JSON: Expecting property name enclosed in double quotes: line 55 column 9 (char 1233)\"]}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 2
+   },
+   "output": "{\"ok\":true,\"warnings\":[]}"
+  }
+ ]
+}

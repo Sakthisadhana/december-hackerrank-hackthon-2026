@@ -1,0 +1,176 @@
+{
+ "case_id": "case_263",
+ "model": "gemini-3.1-flash-lite",
+ "model_calls": [
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 4116,
+   "output": 25,
+   "cache_read": 4069,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 4179,
+   "output": 25,
+   "cache_read": 4064,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 2212,
+   "output": 25,
+   "cache_read": 6089,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 2276,
+   "output": 914,
+   "cache_read": 6082,
+   "cache_write": 0
+  }
+ ],
+ "validation_rounds": [
+  {
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "plan": {
+  "allocations_json": [],
+  "unallocated_budget_usd": 135,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_58",
+    "scope": {
+     "scope_id": "scope_459"
+    },
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": null,
+     "unit": "USD",
+     "status": "pending"
+    },
+    "secondary": {
+     "name": "two_channel_publication_failure_rate",
+     "value": 10.32,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_61",
+    "scope": {
+     "scope_id": "scope_459"
+    },
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.16,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "two_channel_publication_failure_rate",
+     "value": 10.11,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_58",
+    "element": "ad_copy",
+    "proposed_change": "Test a version that includes the 'Scheduling checklist' as seen in ad_61, which has a lower cost per outcome.",
+    "reference": "ad_61 copy: 'Scheduling checklist'"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "ad_58 (original)",
+     "ad_58 (with checklist)"
+    ],
+    "varied": [
+     "ad_copy"
+    ],
+    "held_fixed": [
+     "audience",
+     "placement",
+     "offer"
+    ],
+    "decision_rule": "Switch to the new copy if it achieves a lower cost per first confirmed cross-post than ad_61 while keeping the failure rate <= 12%."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "delivery_1013",
+    "detail": "ad_58 in scope_459 has pending outcomes."
+   },
+   {
+    "source_id": "delivery_1014",
+    "detail": "ad_61 in scope_459 has 44 confirmed outcomes at $7.16 cost per outcome."
+   },
+   {
+    "source_id": "secondary-report_1082",
+    "detail": "ad_58 failure rate is 10.32%."
+   },
+   {
+    "source_id": "secondary-report_1083",
+    "detail": "ad_61 failure rate is 10.11%."
+   }
+  ],
+  "rationale": "Ad_58 in scope_459 has pending outcomes, so no further budget can be allocated until the results settle. Ad_61 is performing well at $7.16 per outcome and meets the secondary limit. I recommend testing a copy revision for ad_58 that incorporates the 'Scheduling checklist' element found in the higher-performing ad_61."
+ },
+ "calls": [
+  {
+   "tool": "read_brief",
+   "input": {
+    "campaign_id": "campaign_13"
+   },
+   "output": "[prefetched into first message]"
+  },
+  {
+   "tool": "get_case_evidence",
+   "input": {},
+   "output": "[prefetched into first message: 7057 chars]"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "26 / 252 * 100"
+   },
+   "output": "{\"result\":10.317460317460316}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "36 / 356 * 100"
+   },
+   "output": "{\"result\":10.112359550561797}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "20 / 228 * 100"
+   },
+   "output": "{\"result\":8.771929824561402}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 1
+   },
+   "output": "{\"ok\":true,\"warnings\":[]}"
+  }
+ ]
+}

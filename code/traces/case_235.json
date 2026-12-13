@@ -1,0 +1,156 @@
+{
+ "case_id": "case_235",
+ "model": "gemini-3.1-flash-lite",
+ "model_calls": [
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 4296,
+   "output": 20,
+   "cache_read": 4069,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 2322,
+   "output": 1020,
+   "cache_read": 6097,
+   "cache_write": 0
+  }
+ ],
+ "validation_rounds": [
+  {
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "plan": {
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_55",
+    "scope": {
+     "scope_id": "scope_442"
+    },
+    "allocation_usd": 65
+   }
+  ],
+  "unallocated_budget_usd": 65,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_55",
+    "scope": {
+     "scope_id": "scope_442"
+    },
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 9.86,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "qualified_demo_no_show_rate",
+     "value": 18.06,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 20,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_54",
+    "scope": {
+     "scope_id": "scope_442"
+    },
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": null,
+     "unit": "USD",
+     "status": "pending"
+    },
+    "secondary": {
+     "name": "qualified_demo_no_show_rate",
+     "value": 17.65,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 20,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_54",
+    "element": "ad_copy",
+    "proposed_change": "Revise copy to emphasize direct cost-tracing benefits, similar to the high-performing ad_55's 'Request a demo' CTA and clear value proposition.",
+    "reference": "ad_54 copy: 'Need to know which teams own your AI spend?'"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "ad_54_original",
+     "ad_54_revised"
+    ],
+    "varied": [
+     "ad_copy"
+    ],
+    "held_fixed": [
+     "audience",
+     "placement",
+     "offer"
+    ],
+    "decision_rule": "Test the revised copy for ad_54 against the original. Switch if the revised version achieves a lower cost per attended qualified demo while maintaining a no-show rate <= 20%."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "delivery_986",
+    "detail": "ad_54 in scope_442 has pending outcomes."
+   },
+   {
+    "source_id": "delivery_987",
+    "detail": "ad_55 in scope_442 has confirmed outcomes with cost_per_outcome of 9.86 USD."
+   },
+   {
+    "source_id": "secondary-report_1055",
+    "detail": "ad_54 in scope_442 has a confirmed no-show rate of 17.65%."
+   },
+   {
+    "source_id": "secondary-report_1056",
+    "detail": "ad_55 in scope_442 has a confirmed no-show rate of 18.06%."
+   }
+  ],
+  "rationale": "Ad_55 is performing well with a confirmed cost per outcome of $9.86 and a no-show rate of 18.06%, meeting the 20% limit. Ad_54's outcomes are still pending, so we are not funding it further. We recommend a creative test for ad_54 to improve its performance, as the current cohort has not yet settled."
+ },
+ "calls": [
+  {
+   "tool": "read_brief",
+   "input": {
+    "campaign_id": "campaign_12"
+   },
+   "output": "[prefetched into first message]"
+  },
+  {
+   "tool": "get_case_evidence",
+   "input": {},
+   "output": "[prefetched into first message: 7503 chars]"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "30 / 170"
+   },
+   "output": "{\"result\":0.17647058823529413}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 1
+   },
+   "output": "{\"ok\":true,\"warnings\":[]}"
+  }
+ ]
+}

@@ -1,0 +1,138 @@
+{
+ "case_id": "case_180",
+ "model": "gemini-3.5-flash-lite",
+ "model_calls": [
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 8195,
+   "output": 46,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 2203,
+   "output": 878,
+   "cache_read": 6089,
+   "cache_write": 0
+  }
+ ],
+ "validation_rounds": [
+  {
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "plan": {
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_50",
+    "scope": {
+     "scope_id": "scope_411"
+    },
+    "allocation_usd": 125.0
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_50",
+    "scope": {
+     "scope_id": "scope_411"
+    },
+    "spend_usd": 1048.08,
+    "qualifying_outcomes": 209,
+    "primary": {
+     "name": "net_value",
+     "value": 4386.91,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_delivery_rate",
+     "value": 8.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_51",
+    "scope": {
+     "scope_id": "scope_411"
+    },
+    "spend_usd": 1048.08,
+    "qualifying_outcomes": 154,
+    "primary": {
+     "name": "net_value",
+     "value": 2955.26,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_delivery_rate",
+     "value": 6.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "delivery_940",
+    "detail": "ad_50 in scope_411 delivered 209 confirmed qualifying outcomes with $1,048.08 spend and an 8.0% late gift delivery rate."
+   },
+   {
+    "source_id": "delivery_941",
+    "detail": "ad_51 in scope_411 delivered 154 confirmed qualifying outcomes with $1,048.08 spend and a 6.0% late gift delivery rate."
+   },
+   {
+    "source_id": "scope_411",
+    "detail": "scope_411 is the only eligible scope for case_180 with a max spend of $125.0."
+   }
+  ],
+  "rationale": "Ad_50 in scope_411 yields a net value of $20.99 per qualifying outcome ($26.00 outcome value minus $5.01 cost per outcome), outperforming ad_51 which yields $19.19 per outcome ($26.00 minus $6.81 cost per outcome). Both ads meet the secondary late gift delivery rate cap of <= 8% (ad_50 at 8.0%, ad_51 at 6.0%), but ad_50 delivers higher net contribution per dollar and absorbs the entire $125 budget in the eligible scope_411."
+ },
+ "calls": [
+  {
+   "tool": "read_brief",
+   "input": {
+    "campaign_id": "campaign_11"
+   },
+   "output": "[prefetched into first message]"
+  },
+  {
+   "tool": "get_case_evidence",
+   "input": {},
+   "output": "[prefetched into first message: 6689 chars]"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "26.0 - 5.01"
+   },
+   "output": "{\"result\":20.990000000000002}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "26.0 - 6.81"
+   },
+   "output": "{\"result\":19.19}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 1
+   },
+   "output": "{\"ok\":true,\"warnings\":[]}"
+  }
+ ]
+}

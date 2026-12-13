@@ -1,0 +1,106 @@
+{
+ "case_id": "case_290",
+ "model": "gemini-3.1-flash-lite",
+ "model_calls": [
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 4158,
+   "output": 26,
+   "cache_read": 4069,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 2189,
+   "output": 563,
+   "cache_read": 6096,
+   "cache_write": 0
+  }
+ ],
+ "validation_rounds": [
+  {
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "plan": {
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_128",
+    "scope": {
+     "scope_id": "scope_825"
+    },
+    "allocation_usd": 80
+   }
+  ],
+  "unallocated_budget_usd": 80,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_128",
+    "scope": {
+     "scope_id": "scope_825"
+    },
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.21,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "featured_bar_substitution_rate",
+     "value": 7.59,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "ad-limit_255",
+    "detail": "Ad 128 in scope 825 has an approved local backup capacity of 80 USD."
+   },
+   {
+    "source_id": "ad-limit_253",
+    "detail": "Ad 127 in scope 824 has 0 remaining capacity."
+   },
+   {
+    "source_id": "secondary-report_1652",
+    "detail": "Ad 128 in scope 825 has a confirmed substitution rate of 7.59%, which meets the 10% limit."
+   }
+  ],
+  "rationale": "Ad 127 in scope 824 has no remaining capacity until May 11th. Ad 128 in scope 825 is eligible, meets the secondary metric limit, and has an approved capacity of 80 USD, which I have allocated. The remaining 80 USD of the 160 USD budget is unallocated as there is no further capacity for eligible ads."
+ },
+ "calls": [
+  {
+   "tool": "read_brief",
+   "input": {
+    "campaign_id": "campaign_27"
+   },
+   "output": "[prefetched into first message]"
+  },
+  {
+   "tool": "get_case_evidence",
+   "input": {},
+   "output": "[prefetched into first message: 6650 chars]"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "88 / 1160 * 100"
+   },
+   "output": "{\"result\":7.586206896551724}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 1
+   },
+   "output": "{\"ok\":true,\"warnings\":[]}"
+  }
+ ]
+}

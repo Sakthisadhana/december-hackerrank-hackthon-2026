@@ -1,0 +1,154 @@
+{
+ "case_id": "case_377",
+ "model": "gemini-3.1-flash-lite",
+ "model_calls": [
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 6240,
+   "output": 21,
+   "cache_read": 4074,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 3375,
+   "output": 1032,
+   "cache_read": 8144,
+   "cache_write": 0
+  }
+ ],
+ "validation_rounds": [
+  {
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "plan": {
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_13",
+    "scope": {
+     "scope_id": "scope_1266"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_13",
+    "scope": {
+     "scope_id": "scope_1266"
+    },
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.42,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "value": 6.52,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_12",
+    "scope": {
+     "scope_id": "scope_1266"
+    },
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.53,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "value": 7.69,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": null,
+    "element": "creative concept",
+    "proposed_change": "Test a 'bundle' or 'deal' visual similar to the Dunkin' peer ad, showing the specific items included in a Starbucks order to drive higher engagement.",
+    "reference": "media/dunkin/app-linked-breakfast-bundle-preview-3066598337020872.jpg",
+    "reason": "The Dunkin' peer ad uses a clear, value-focused 'bundle' visual that drives high engagement; testing this could improve Starbucks' cost per outcome.",
+    "source_id": "delivery_2218"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "current ad_13",
+     "new bundle-focused creative"
+    ],
+    "varied": [
+     "visual content"
+    ],
+    "held_fixed": [
+     "audience",
+     "placement",
+     "offer"
+    ],
+    "decision_rule": "Switch to the new creative if it lowers the cost per first fulfilled attributed app order while keeping the seven-day uninstall rate at or below 10%."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "delivery_2215",
+    "detail": "ad_13 performance in scope_1266: $4.42 cost per outcome, 6.52% uninstall rate."
+   },
+   {
+    "source_id": "delivery_2216",
+    "detail": "ad_12 performance in scope_1266: $5.53 cost per outcome, 7.69% uninstall rate."
+   },
+   {
+    "source_id": "delivery_2218",
+    "detail": "Peer Dunkin' ad (ad_17) used as inspiration for a bundle-focused creative test."
+   }
+  ],
+  "rationale": "Ad_13 is the most cost-effective option in the eligible Seattle scope (scope_1266) with a confirmed cost per outcome of $4.42, well within the secondary uninstall limit. Dunkin's peer ad (ad_17) demonstrates high engagement with a clear 'bundle' visual, which we propose testing against our current creative to further optimize performance."
+ },
+ "calls": [
+  {
+   "tool": "read_brief",
+   "input": {
+    "campaign_id": "campaign_03"
+   },
+   "output": "[prefetched into first message]"
+  },
+  {
+   "tool": "get_case_evidence",
+   "input": {},
+   "output": "[prefetched into first message: 13042 chars]"
+  },
+  {
+   "tool": "inspect_creative",
+   "input": {
+    "ad_id": "ad_17"
+   },
+   "output": "{\"ad_id\":\"ad_17\",\"ad_source\":\"peer\",\"brand\":\"Dunkin’\",\"cta\":null,\"ad_copy\":\"Everything you want in one breakfast deal: a bacon, egg & cheese, medium coffee, and six hash browns for $6. Only at Dunkin'.\",\"media_path\":\"media/dunkin/app-linked-breakfast-bundle-preview-3066598337020872.jpg\",\"media\":\"image shown\"}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 1
+   },
+   "output": "{\"ok\":true,\"warnings\":[]}"
+  }
+ ]
+}

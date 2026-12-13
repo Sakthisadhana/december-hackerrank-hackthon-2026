@@ -1,0 +1,157 @@
+{
+ "case_id": "case_63",
+ "model": "gemini-3.5-flash-lite",
+ "model_calls": [
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 8887,
+   "output": 32,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 2853,
+   "output": 31,
+   "cache_read": 6099,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 2923,
+   "output": 1023,
+   "cache_read": 6092,
+   "cache_write": 0
+  }
+ ],
+ "validation_rounds": [
+  {
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "plan": {
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_28",
+    "scope": {
+     "scope_id": "scope_345"
+    },
+    "allocation_usd": 131.0
+   }
+  ],
+  "unallocated_budget_usd": 14.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_28",
+    "scope": {
+     "scope_id": "scope_345"
+    },
+    "spend_usd": 414.16,
+    "qualifying_outcomes": 48,
+    "primary": {
+     "name": "max_confirmed_outcomes",
+     "value": 15,
+     "unit": "count",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "number_transfer_failure_rate",
+     "value": 7.69,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_29",
+    "scope": {
+     "scope_id": "scope_345"
+    },
+    "spend_usd": 414.16,
+    "qualifying_outcomes": 64,
+    "primary": {
+     "name": "max_confirmed_outcomes",
+     "value": 9,
+     "unit": "count",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "number_transfer_failure_rate",
+     "value": 7.46,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "ad-limit_707",
+    "detail": "ad_28 signed indivisible booking quote is $131 for scope_345."
+   },
+   {
+    "source_id": "ad-limit_709",
+    "detail": "ad_29 signed indivisible booking quote is $62 for scope_345."
+   },
+   {
+    "source_id": "delivery_837",
+    "detail": "ad_28 historical spend is $414.16 and confirmed outcomes are 48 in scope_345."
+   },
+   {
+    "source_id": "delivery_838",
+    "detail": "ad_29 historical spend is $414.16 and confirmed outcomes are 64 in scope_345."
+   },
+   {
+    "source_id": "secondary-report_906",
+    "detail": "ad_28 secondary transfer failure rate is 7.69% (36/468), meeting the 10% limit."
+   },
+   {
+    "source_id": "secondary-report_907",
+    "detail": "ad_29 secondary transfer failure rate is 7.46% (20/268), meeting the 10% limit."
+   }
+  ],
+  "rationale": "For scope_345 in Dallas–Fort Worth, ad_28 projected outcomes are (131.0 / 414.16) * 48 = 15.18 (rounded down to 15), while ad_29 projected outcomes are (62.0 / 414.16) * 64 = 9.58 (rounded down to 9). Both ads meet the secondary transfer failure rate limit of <= 10%. Because ad_28 produces more confirmed outcomes (15 vs 9) and fits within the $145 budget using its exact signed quote of $131, we book ad_28 and leave $14 unallocated."
+ },
+ "calls": [
+  {
+   "tool": "read_brief",
+   "input": {
+    "campaign_id": "campaign_06"
+   },
+   "output": "[prefetched into first message]"
+  },
+  {
+   "tool": "get_case_evidence",
+   "input": {},
+   "output": "[prefetched into first message: 8833 chars]"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "(131.0 / 414.16) * 48"
+   },
+   "output": "{\"result\":15.182538149507435}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "(62.0 / 414.16) * 64"
+   },
+   "output": "{\"result\":9.580838323353293}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 1
+   },
+   "output": "{\"ok\":true,\"warnings\":[]}"
+  }
+ ]
+}

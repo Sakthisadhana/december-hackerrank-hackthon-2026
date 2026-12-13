@@ -1,0 +1,191 @@
+{
+ "case_id": "case_02",
+ "model": "gemini-3.5-flash-lite",
+ "model_calls": [
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 2228,
+   "output": 23,
+   "cache_read": 12240,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 2279,
+   "output": 1291,
+   "cache_read": 12232,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 3612,
+   "output": 23,
+   "cache_read": 12229,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 3663,
+   "output": 24,
+   "cache_read": 12221,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 3713,
+   "output": 984,
+   "cache_read": 12214,
+   "cache_write": 0
+  }
+ ],
+ "validation_rounds": [
+  {
+   "errors": [
+    "scope_54: allocated 117.0 exceeds scope cap 77.0"
+   ],
+   "warnings": []
+  },
+  {
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "plan": {
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_05",
+    "scope": {
+     "scope_id": "scope_54"
+    },
+    "allocation_usd": 52.0
+   },
+   {
+    "ad_variant_id": "ad_04",
+    "scope": {
+     "scope_id": "scope_40"
+    },
+    "allocation_usd": 77.0,
+    "unallocated_budget_usd": 42.0
+   }
+  ],
+  "unallocated_budget_usd": 42.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_05",
+    "scope": {
+     "scope_id": "scope_54"
+    },
+    "spend_usd": 52.0,
+    "qualifying_outcomes": 19,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 2.74,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "kit_request_rejection_rate",
+     "value": 5.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_04",
+    "scope": {
+     "scope_id": "scope_40"
+    },
+    "spend_usd": 75.0,
+    "qualifying_outcomes": 19,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.95,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "kit_request_rejection_rate",
+     "value": 5.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "scope_54",
+    "detail": "New York City scope (scope_54) is eligible with max_spend_usd 77.0."
+   },
+   {
+    "source_id": "scope_40",
+    "detail": "Chicago eligible scope (scope_40) has max_spend_usd 77.0."
+   },
+   {
+    "source_id": "delivery_06",
+    "detail": "ad_05 in scope_54 delivered spend USD 52.0 with 19 confirmed outcomes and 5.0% rejection rate."
+   },
+   {
+    "source_id": "delivery_16",
+    "detail": "ad_04 in scope_40 delivered spend USD 75.0 (and max cap allocation USD 77.0) with 19 confirmed outcomes and 5.0% rejection rate."
+   }
+  ],
+  "rationale": "The plan allocates the $171 budget across eligible New York City (scope_54, $52.0) and Chicago (scope_40, $77.0), respecting the individual scope caps of $77.0 each and the secondary kit request rejection rate limit of <=8%. Relying on city name alone is incorrect because Chicago contains multiple audience segments (e.g., scope_35 with age 18-24 is ineligible with eligible=0, whereas scope_40 covers age 18+ with eligible=1). The remaining $42.0 of the $171 budget is left unallocated as no other eligible, passing options can absorb it without exceeding scope spending caps."
+ },
+ "calls": [
+  {
+   "tool": "read_brief",
+   "input": {
+    "campaign_id": "campaign_01"
+   },
+   "output": "[prefetched into first message]"
+  },
+  {
+   "tool": "get_case_evidence",
+   "input": {},
+   "output": "[prefetched into first message: 25305 chars]"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "77.0 + 77.0"
+   },
+   "output": "{\"result\":154.0}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 1
+   },
+   "output": "{\"validation_errors\":[\"scope_54: allocated 117.0 exceeds scope cap 77.0\"]}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "77.0 + 52.0"
+   },
+   "output": "{\"result\":129.0}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "171.0 - 77.0"
+   },
+   "output": "{\"result\":94.0}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 2
+   },
+   "output": "{\"ok\":true,\"warnings\":[]}"
+  }
+ ]
+}

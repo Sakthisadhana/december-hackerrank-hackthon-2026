@@ -1,0 +1,137 @@
+{
+ "case_id": "case_417",
+ "model": "gemini-3.1-flash-lite",
+ "model_calls": [
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 4309,
+   "output": 23,
+   "cache_read": 4069,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 2336,
+   "output": 23,
+   "cache_read": 6097,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 4417,
+   "output": 675,
+   "cache_read": 4060,
+   "cache_write": 0
+  }
+ ],
+ "validation_rounds": [
+  {
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "plan": {
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_24",
+    "scope": {
+     "scope_id": "scope_540"
+    },
+    "allocation_usd": 140
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_24",
+    "scope": {
+     "scope_id": "scope_540"
+    },
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.0,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "value": 8.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_25",
+    "scope": {
+     "scope_id": "scope_540"
+    },
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.25,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "value": 6.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "delivery_1136",
+    "detail": "Ad 24 in scope 540 had a cost per outcome of $4.00 and met the 8% secondary limit."
+   },
+   {
+    "source_id": "delivery_1137",
+    "detail": "Ad 25 in scope 540 had a cost per outcome of $5.25 and met the 8% secondary limit."
+   }
+  ],
+  "rationale": "Ad 24 is the most cost-effective option in the eligible scope (scope_540) with a cost per outcome of $4.00, compared to $5.25 for Ad 25. Both ads meet the secondary limit of 8% for the failed guide delivery rate. Therefore, the entire $140 budget is allocated to Ad 24."
+ },
+ "calls": [
+  {
+   "tool": "read_brief",
+   "input": {
+    "campaign_id": "campaign_05"
+   },
+   "output": "[prefetched into first message]"
+  },
+  {
+   "tool": "get_case_evidence",
+   "input": {},
+   "output": "[prefetched into first message: 7453 chars]"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "335.84 / 84"
+   },
+   "output": "{\"result\":3.998095238095238}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "335.84 / 64"
+   },
+   "output": "{\"result\":5.2475}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 1
+   },
+   "output": "{\"ok\":true,\"warnings\":[]}"
+  }
+ ]
+}

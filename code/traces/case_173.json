@@ -1,0 +1,131 @@
+{
+ "case_id": "case_173",
+ "model": "gemini-3.5-flash-lite",
+ "model_calls": [
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 9289,
+   "output": 23,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 3244,
+   "output": 852,
+   "cache_read": 6100,
+   "cache_write": 0
+  }
+ ],
+ "validation_rounds": [
+  {
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "plan": {
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_68",
+    "scope": {
+     "scope_id": "scope_736"
+    },
+    "allocation_usd": 145.0
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_68",
+    "scope": {
+     "scope_id": "scope_736"
+    },
+    "spend_usd": 929.6,
+    "qualifying_outcomes": 210,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.43,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "stock_related_cancellation_rate",
+     "value": 5.38,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_67",
+    "scope": {
+     "scope_id": "scope_736"
+    },
+    "spend_usd": 929.6,
+    "qualifying_outcomes": 80,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 11.62,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "stock_related_cancellation_rate",
+     "value": 5.56,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "scope_736",
+    "detail": "Scope 736 (Greater London, desktop/web) is the only eligible scope for case_173."
+   },
+   {
+    "source_id": "delivery_1437",
+    "detail": "Ad 68 in scope 736 achieved 210 qualifying outcomes with a cost per outcome of $4.43 and a secondary cancellation rate of 5.38% (meeting the <=8% limit)."
+   },
+   {
+    "source_id": "delivery_1436",
+    "detail": "Ad 67 in scope 736 achieved 80 qualifying outcomes with a cost per outcome of $11.62 and a secondary cancellation rate of 5.56% (meeting the <=8% limit)."
+   }
+  ],
+  "rationale": "The campaign targets eligible retailer delivery areas where only scope 736 is marked eligible with a cap of USD 145. Within scope 736, ad_68 delivers the most efficient cost per fulfilled featured multipack order at $4.43 while comfortably meeting the stock-related cancellation rate limit of 5.38% <= 8%. Therefore, the full USD 145 budget is allocated to ad_68 in scope 736, leaving $0 unallocated."
+ },
+ "calls": [
+  {
+   "tool": "read_brief",
+   "input": {
+    "campaign_id": "campaign_15"
+   },
+   "output": "[prefetched into first message]"
+  },
+  {
+   "tool": "get_case_evidence",
+   "input": {},
+   "output": "[prefetched into first message: 9923 chars]"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "929.6 / 210"
+   },
+   "output": "{\"result\":4.426666666666667}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 1
+   },
+   "output": "{\"ok\":true,\"warnings\":[]}"
+  }
+ ]
+}

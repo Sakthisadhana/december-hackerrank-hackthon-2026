@@ -1,0 +1,145 @@
+{
+ "case_id": "case_387",
+ "model": "gemini-3.1-flash-lite",
+ "model_calls": [
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 5392,
+   "output": 21,
+   "cache_read": 4072,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 3403,
+   "output": 37,
+   "cache_read": 6102,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 3502,
+   "output": 759,
+   "cache_read": 6096,
+   "cache_write": 0
+  }
+ ],
+ "validation_rounds": [
+  {
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "plan": {
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_81",
+    "scope": {
+     "scope_id": "scope_892"
+    },
+    "allocation_usd": 160
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_81",
+    "scope": {
+     "scope_id": "scope_892"
+    },
+    "spend_usd": 694.16,
+    "qualifying_outcomes": 152,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.57,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "substitution_rate",
+     "value": 7.27,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_82",
+    "scope": {
+     "scope_id": "scope_892"
+    },
+    "spend_usd": 694.16,
+    "qualifying_outcomes": 88,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.89,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "substitution_rate",
+     "value": 7.94,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "scope_892",
+    "detail": "Only scope_892 is eligible for this campaign."
+   },
+   {
+    "source_id": "delivery_1681",
+    "detail": "Ad 81 in scope 892 has a cost per outcome of 4.57 USD."
+   },
+   {
+    "source_id": "delivery_1682",
+    "detail": "Ad 82 in scope 892 has a cost per outcome of 7.89 USD."
+   }
+  ],
+  "rationale": "Only scope_892 is eligible for this campaign. Within this scope, ad_81 has a lower cost per fulfilled first grocery order (4.57 USD) compared to ad_82 (7.89 USD), and both meet the substitution rate limit of 10%. Therefore, the entire remaining budget of 160 USD is allocated to ad_81 in scope_892."
+ },
+ "calls": [
+  {
+   "tool": "read_brief",
+   "input": {
+    "campaign_id": "campaign_18"
+   },
+   "output": "[prefetched into first message]"
+  },
+  {
+   "tool": "get_case_evidence",
+   "input": {},
+   "output": "[prefetched into first message: 10503 chars]"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "160.0 - 0"
+   },
+   "output": "{\"result\":160.0}"
+  },
+  {
+   "tool": "sql_query",
+   "input": {
+    "sql": "SELECT scope_id, eligible FROM case_scopes WHERE case_id = 'case_387'"
+   },
+   "output": "{\"columns\":[\"scope_id\",\"eligible\"],\"rows\":[[\"scope_892\",1],[\"scope_893\",0],[\"scope_894\",0]],\"truncated\":false}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 1
+   },
+   "output": "{\"ok\":true,\"warnings\":[]}"
+  }
+ ]
+}

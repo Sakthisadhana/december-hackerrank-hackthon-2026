@@ -1,0 +1,145 @@
+{
+ "case_id": "case_272",
+ "model": "gemini-3.1-flash-lite",
+ "model_calls": [
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 5784,
+   "output": 22,
+   "cache_read": 4073,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 3808,
+   "output": 23,
+   "cache_read": 6104,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 3870,
+   "output": 766,
+   "cache_read": 6098,
+   "cache_write": 0
+  }
+ ],
+ "validation_rounds": [
+  {
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "plan": {
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_11",
+    "scope": {
+     "scope_id": "scope_463"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_11",
+    "scope": {
+     "scope_id": "scope_463"
+    },
+    "spend_usd": 1718.73,
+    "qualifying_outcomes": 195,
+    "primary": {
+     "name": "max_confirmed_outcomes",
+     "value": 195,
+     "unit": "count",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_fulfillment_rate",
+     "value": 4.17,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 6,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_09",
+    "scope": {
+     "scope_id": "scope_463"
+    },
+    "spend_usd": 1718.73,
+    "qualifying_outcomes": 143,
+    "primary": {
+     "name": "max_confirmed_outcomes",
+     "value": 143,
+     "unit": "count",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_fulfillment_rate",
+     "value": 3.85,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 6,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "outcome-report_2104",
+    "detail": "Confirmed 195 net fulfilled units for ad_11 in scope_463."
+   },
+   {
+    "source_id": "secondary-report_1089",
+    "detail": "Confirmed 4.17% late gift fulfillment rate for ad_11 in scope_463, meeting the 6% limit."
+   },
+   {
+    "source_id": "outcome-report_2105",
+    "detail": "Confirmed 143 net fulfilled units for ad_09 in scope_463."
+   }
+  ],
+  "rationale": "Ad_11 in scope_463 has a lower cost per outcome ($8.81) compared to ad_09 ($12.02) and both meet the secondary fulfillment rate limit. Allocating the remaining $125 to ad_11 maximizes the expected number of net fulfilled units."
+ },
+ "calls": [
+  {
+   "tool": "read_brief",
+   "input": {
+    "campaign_id": "campaign_02"
+   },
+   "output": "[prefetched into first message]"
+  },
+  {
+   "tool": "get_case_evidence",
+   "input": {},
+   "output": "[prefetched into first message: 12204 chars]"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "125 / 8.81"
+   },
+   "output": "{\"result\":14.188422247446082}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "125 / 12.02"
+   },
+   "output": "{\"result\":10.399334442595674}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 1
+   },
+   "output": "{\"ok\":true,\"warnings\":[]}"
+  }
+ ]
+}

@@ -1,0 +1,233 @@
+{
+ "case_id": "case_50",
+ "model": "gemini-3.5-flash-lite",
+ "model_calls": [
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 8620,
+   "output": 23,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 2566,
+   "output": 23,
+   "cache_read": 6097,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 2616,
+   "output": 25,
+   "cache_read": 6090,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 2666,
+   "output": 1533,
+   "cache_read": 6084,
+   "cache_write": 0
+  }
+ ],
+ "validation_rounds": [
+  {
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "plan": {
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_01",
+    "scope": {
+     "scope_id": "scope_287"
+    },
+    "allocation_usd": 47.0
+   },
+   {
+    "ad_variant_id": "ad_05",
+    "scope": {
+     "scope_id": "scope_288"
+    },
+    "allocation_usd": 68.0
+   }
+  ],
+  "unallocated_budget_usd": 51.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_01",
+    "scope": {
+     "scope_id": "scope_287"
+    },
+    "spend_usd": 91.0,
+    "qualifying_outcomes": 21,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.33,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "kit_eligibility_rejection_rate",
+     "value": 8.33,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_05",
+    "scope": {
+     "scope_id": "scope_287"
+    },
+    "spend_usd": 91.0,
+    "qualifying_outcomes": 28,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.25,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "kit_eligibility_rejection_rate",
+     "value": 14.29,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": false
+    }
+   },
+   {
+    "ad_variant_id": "ad_05",
+    "scope": {
+     "scope_id": "scope_288"
+    },
+    "spend_usd": 91.0,
+    "qualifying_outcomes": 15,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.07,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "kit_eligibility_rejection_rate",
+     "value": 8.89,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_143",
+    "element": "copy and messaging",
+    "proposed_change": "Surface the eligible dresser model check before people request a free kit in New York City and Chicago.",
+    "reference": "ad_143",
+    "reason": "IKEA requested testing the model check before requests; ad_143 incorporates this copy.",
+    "source_id": "ad_catalog"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "standard ad (ad_01)",
+     "model check ad (ad_143)"
+    ],
+    "varied": [
+     "surfacing eligible dresser model check before requesting kit"
+    ],
+    "held_fixed": [
+     "audience",
+     "platform",
+     "placement",
+     "offer"
+    ],
+    "decision_rule": "Switch if the model check ad lowers cost per confirmed eligible kit request while keeping kit eligibility rejection rate at or below 12%.",
+    "estimated_cost_usd": 50.0,
+    "available_for_test_usd": 51.0,
+    "fits_budget": true,
+    "fits_deadline": true
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "scope_287",
+    "detail": "New York City scope eligible with max spend $99.0."
+   },
+   {
+    "source_id": "scope_288",
+    "detail": "Chicago scope eligible with max spend $68.0."
+   },
+   {
+    "source_id": "ad-limit_10",
+    "detail": "Ad ad_01 effective limit in scope_287 is $47.0."
+   },
+   {
+    "source_id": "delivery_750",
+    "detail": "ad_01 in scope_287 confirmed outcomes 21, secondary rate 8.33% (meets limit <= 12%)."
+   },
+   {
+    "source_id": "delivery_751",
+    "detail": "ad_05 in scope_288 confirmed outcomes 15, secondary rate 8.89% (meets limit <= 12%)."
+   },
+   {
+    "source_id": "delivery_752",
+    "detail": "ad_05 in scope_287 confirmed outcomes 28, secondary rate 14.29% (fails limit <= 12%)."
+   }
+  ],
+  "rationale": "The plan allocates the maximum supported rollout budget across New York City (scope_287, ad_01 up to its $47 limit) and Chicago (scope_288, ad_05 up to its $68 scope/limit), both meeting the secondary kit eligibility rejection rate limit of 12%. Ad_05 in New York failed the secondary limit (14.29%) and is excluded. The remaining budget of $51 is left unallocated, which is sufficient to fund the proposed test of surfacing the dresser model check before kit requests."
+ },
+ "calls": [
+  {
+   "tool": "read_brief",
+   "input": {
+    "campaign_id": "campaign_01"
+   },
+   "output": "[prefetched into first message]"
+  },
+  {
+   "tool": "get_case_evidence",
+   "input": {},
+   "output": "[prefetched into first message: 8208 chars]"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "99.0 + 68.0"
+   },
+   "output": "{\"result\":167.0}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "47.0 + 68.0"
+   },
+   "output": "{\"result\":115.0}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "166.0 - 115.0"
+   },
+   "output": "{\"result\":51.0}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 1
+   },
+   "output": "{\"ok\":true,\"warnings\":[]}"
+  }
+ ]
+}

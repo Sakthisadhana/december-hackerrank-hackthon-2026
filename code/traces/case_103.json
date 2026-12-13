@@ -1,0 +1,169 @@
+{
+ "case_id": "case_103",
+ "model": "gemini-3.5-flash-lite",
+ "model_calls": [
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 8458,
+   "output": 21,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 3567,
+   "output": 21,
+   "cache_read": 6093,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 2748,
+   "output": 900,
+   "cache_read": 8116,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 3688,
+   "output": 870,
+   "cache_read": 8115,
+   "cache_write": 0
+  }
+ ],
+ "validation_rounds": [
+  {
+   "errors": [
+    "evidence source_id scorecards_by_ad_and_scope was not in the retrieved evidence"
+   ],
+   "warnings": []
+  },
+  {
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "plan": {
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_55",
+    "scope": {
+     "scope_id": "scope_1115"
+    },
+    "allocation_usd": 108.0
+   }
+  ],
+  "unallocated_budget_usd": 22.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_55",
+    "scope": {
+     "scope_id": "scope_1115"
+    },
+    "spend_usd": 315.6,
+    "qualifying_outcomes": 24,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 13.15,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "qualified_demo_no_show_rate",
+     "value": 16.98,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 20.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_54",
+    "scope": {
+     "scope_id": "scope_1115"
+    },
+    "spend_usd": 315.6,
+    "qualifying_outcomes": 24,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 13.15,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "qualified_demo_no_show_rate",
+     "value": 17.74,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 20.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "ad-limit_644",
+    "detail": "Ad ad_55 has an effective ad limit of USD 108.0 in scope_1115 and meets the required destination CTA 'Request a demo'."
+   },
+   {
+    "source_id": "ad-limit_647",
+    "detail": "Ad ad_54 fails the CTA requirement ('Learn More' instead of 'Request a demo')."
+   },
+   {
+    "source_id": "scope_1115",
+    "detail": "Scope scope_1115 is eligible (eligible=1) with max spend USD 130.0."
+   },
+   {
+    "source_id": "delivery_2009",
+    "detail": "Ad ad_55 achieved 24 confirmed outcomes at $315.6 spend with a secondary no-show rate of 16.98% (18/106), meeting the <=20% limit."
+   }
+  ],
+  "rationale": "Ad ad_55 is eligible for the Northeast scope, meets the required artwork specifications and 'Request a demo' CTA, whereas ad_54 fails the CTA requirement. Allocating $108.0 to ad_55 exhausts its ad limit within the $130 budget, leaving $22.0 unallocated."
+ },
+ "calls": [
+  {
+   "tool": "read_brief",
+   "input": {
+    "campaign_id": "campaign_12"
+   },
+   "output": "[prefetched into first message]"
+  },
+  {
+   "tool": "get_case_evidence",
+   "input": {},
+   "output": "[prefetched into first message: 7798 chars]"
+  },
+  {
+   "tool": "inspect_creative",
+   "input": {
+    "ad_id": "ad_55"
+   },
+   "output": "{\"ad_id\":\"ad_55\",\"ad_source\":\"campaign\",\"brand\":\"Ramp\",\"cta\":\"Request a demo\",\"ad_copy\":\"Give Finance a clearer view of connected AI spend across supported providers with Ramp Token Spend Management. Explore it in a demo.\",\"media_path\":\"media/ramp/ai-spend-visibility-29895819873336825.jpg\",\"media\":\"image shown\"}"
+  },
+  {
+   "tool": "inspect_creative",
+   "input": {
+    "ad_id": "ad_54"
+   },
+   "output": "{\"ad_id\":\"ad_54\",\"ad_source\":\"campaign\",\"brand\":\"Ramp\",\"cta\":\"Learn More\",\"ad_copy\":\"Need to know which teams own your AI spend? See how Ramp Token Spend Management helps finance trace costs to the people and projects behind them.\",\"media_path\":\"media/ramp/ai-cost-ownership-2699190287187759.jpg\",\"media\":\"image shown\"}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 1
+   },
+   "output": "{\"validation_errors\":[\"evidence source_id scorecards_by_ad_and_scope was not in the retrieved evidence\"]}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 2
+   },
+   "output": "{\"ok\":true,\"warnings\":[]}"
+  }
+ ]
+}

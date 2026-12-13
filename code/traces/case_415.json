@@ -1,0 +1,169 @@
+{
+ "case_id": "case_415",
+ "model": "gemini-3.1-flash-lite",
+ "model_calls": [
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 4578,
+   "output": 23,
+   "cache_read": 4070,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 2590,
+   "output": 23,
+   "cache_read": 6099,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 2653,
+   "output": 992,
+   "cache_read": 6092,
+   "cache_write": 0
+  }
+ ],
+ "validation_rounds": [
+  {
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "plan": {
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_166",
+    "scope": {
+     "scope_id": "scope_185"
+    },
+    "allocation_usd": 145
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_166",
+    "scope": {
+     "scope_id": "scope_185"
+    },
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.24,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "stock_related_cancellation_rate",
+     "value": 6.6,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_67",
+    "scope": {
+     "scope_id": "scope_185"
+    },
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.96,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "stock_related_cancellation_rate",
+     "value": 7.29,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_166",
+    "element": "ad_copy",
+    "proposed_change": "Keep the opening line: 'Check participating retailers for the featured multipack before the holidays.'",
+    "reference": "ad_166",
+    "reason": "The A/B test showed this version significantly outperformed the control (ad_67) in cost per outcome ($4.24 vs $6.96) while maintaining a cancellation rate below the 8% limit.",
+    "source_id": "ab-test_415"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_415",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "opening line in ad copy"
+    ],
+    "held_fixed": [
+     "audience",
+     "platform",
+     "placement",
+     "delivery dates",
+     "media asset",
+     "offer",
+     "CTA",
+     "total arm spend"
+    ],
+    "finding": "Arm B (ad_166) achieved a lower cost per outcome ($4.24) compared to Arm A (ad_67, $6.96), both meeting the 8% cancellation rate limit."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "ab-test_415",
+    "detail": "Completed A/B test comparing ad_67 and ad_166 in Greater London."
+   },
+   {
+    "source_id": "scope_185",
+    "detail": "Scope for Greater London where the test was conducted and the budget is allocated."
+   }
+  ],
+  "rationale": "The A/B test (ab-test_415) confirms that ad_166, which includes the new opening line, is more cost-effective ($4.24 per outcome) than the control ad_67 ($6.96) while staying well within the 8% cancellation rate limit. Therefore, I am allocating the full $145 budget to ad_166 in Greater London."
+ },
+ "calls": [
+  {
+   "tool": "read_brief",
+   "input": {
+    "campaign_id": "campaign_15"
+   },
+   "output": "[prefetched into first message]"
+  },
+  {
+   "tool": "get_case_evidence",
+   "input": {},
+   "output": "[prefetched into first message: 8602 chars]"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "4.24 < 6.96"
+   },
+   "output": "{\"error\":\"unsupported expression\"}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "6.96 - 4.24"
+   },
+   "output": "{\"result\":2.7199999999999998}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 1
+   },
+   "output": "{\"ok\":true,\"warnings\":[]}"
+  }
+ ]
+}

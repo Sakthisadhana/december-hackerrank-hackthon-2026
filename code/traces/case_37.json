@@ -1,0 +1,190 @@
+{
+ "case_id": "case_37",
+ "model": "gemini-3.5-flash-lite",
+ "model_calls": [
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 8357,
+   "output": 21,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 2318,
+   "output": 23,
+   "cache_read": 6096,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 2380,
+   "output": 24,
+   "cache_read": 6089,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 2444,
+   "output": 1189,
+   "cache_read": 6082,
+   "cache_write": 0
+  }
+ ],
+ "validation_rounds": [
+  {
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "plan": {
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_98",
+    "scope": {
+     "scope_id": "scope_655"
+    },
+    "allocation_usd": 65.0
+   }
+  ],
+  "unallocated_budget_usd": 65.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_98",
+    "scope": {
+     "scope_id": "scope_655"
+    },
+    "spend_usd": 1045.0,
+    "qualifying_outcomes": 154,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.79,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "value": 7.91,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_97",
+    "scope": {
+     "scope_id": "scope_655"
+    },
+    "spend_usd": 1045.0,
+    "qualifying_outcomes": 88,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 11.88,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "value": 5.88,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_98",
+    "scope": {
+     "scope_id": "scope_656"
+    },
+    "spend_usd": 1110.34,
+    "qualifying_outcomes": 55,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 20.19,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "value": 6.25,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "delivery_1314",
+    "detail": "Ad ad_98 in scope_655 achieved 154 qualifying outcomes at $1045 spend ($6.79 per outcome)."
+   },
+   {
+    "source_id": "secondary-report_1383",
+    "detail": "Ad ad_98 in scope_655 had a 7-day uninstall rate of 7.91% (88 uninstalls out of 1112 installs), meeting the <=10% limit."
+   },
+   {
+    "source_id": "scope_655",
+    "detail": "Scope scope_655 has an eligible status and max spend of $65.0."
+   },
+   {
+    "source_id": "scope_656",
+    "detail": "Scope scope_656 is ineligible for ad_98 (no effective ad limit) and has higher cost per outcome ($20.19)."
+   },
+   {
+    "source_id": "ad-limit_132",
+    "detail": "Effective ad limit for ad_98 in scope_655 is $65.0."
+   }
+  ],
+  "rationale": "Ad_98 in scope_655 (Colorado) achieved the lowest confirmed cost per fulfilled first app order ($6.79) while successfully meeting the secondary 7-day uninstall rate limit of 7.91% (below the 10% ceiling). We allocate the maximum available ad limit/scope budget of $65.0 to ad_98 in scope_655. Scope_656 (Texas) has no effective ad limit for ad_98 and higher cost ($20.19), and ad_97 in scope_655 has a higher cost per outcome ($11.88), leaving the remaining $65.0 of the $130 budget unallocated."
+ },
+ "calls": [
+  {
+   "tool": "read_brief",
+   "input": {
+    "campaign_id": "campaign_21"
+   },
+   "output": "[prefetched into first message]"
+  },
+  {
+   "tool": "get_case_evidence",
+   "input": {},
+   "output": "[prefetched into first message: 7216 chars]"
+  },
+  {
+   "tool": "sql_query",
+   "input": {
+    "sql": "SELECT * FROM sqlite_master"
+   },
+   "output": "{\"columns\":[\"type\",\"name\",\"tbl_name\",\"rootpage\",\"sql\"],\"rows\":[],\"truncated\":false}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "65.0 / 6.79"
+   },
+   "output": "{\"result\":9.572901325478645}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "65.0 / 11.88"
+   },
+   "output": "{\"result\":5.4713804713804715}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 1
+   },
+   "output": "{\"ok\":true,\"warnings\":[]}"
+  }
+ ]
+}

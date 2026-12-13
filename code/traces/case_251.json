@@ -1,0 +1,171 @@
+{
+ "case_id": "case_251",
+ "model": "gemini-3.1-flash-lite",
+ "model_calls": [
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 4840,
+   "output": 22,
+   "cache_read": 4071,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 8951,
+   "output": 22,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 2913,
+   "output": 1009,
+   "cache_read": 6093,
+   "cache_write": 0
+  }
+ ],
+ "validation_rounds": [
+  {
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "plan": {
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_183",
+    "scope": {
+     "scope_id": "scope_235"
+    },
+    "allocation_usd": 160
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_183",
+    "scope": {
+     "scope_id": "scope_235"
+    },
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.7,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "featured_bar_substitution_rate",
+     "value": 8.77,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_127",
+    "scope": {
+     "scope_id": "scope_235"
+    },
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.09,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "featured_bar_substitution_rate",
+     "value": 8.79,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_183",
+    "element": "ad copy",
+    "proposed_change": "Keep the opening line: 'Look for the Affogato Creme Bar in your retailer’s current stock.'",
+    "reference": "ad_183 copy",
+    "reason": "The A/B test showed this version significantly reduced cost per retained order from $6.09 to $3.70 while maintaining a substitution rate below the 10% limit.",
+    "source_id": "ab-test_251"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_251",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "opening line of ad copy"
+    ],
+    "held_fixed": [
+     "audience",
+     "platform",
+     "placement",
+     "media asset",
+     "offer",
+     "CTA"
+    ],
+    "finding": "The treatment (ad_183) with the added opening line outperformed the control (ad_127) in cost per retained order ($3.70 vs $6.09) while both met the 10% substitution rate limit."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "ab-test_251",
+    "detail": "Completed A/B test comparing ad_127 and ad_183 in Northeast."
+   },
+   {
+    "source_id": "delivery_687",
+    "detail": "Performance data for ad_127."
+   },
+   {
+    "source_id": "delivery_688",
+    "detail": "Performance data for ad_183."
+   }
+  ],
+  "rationale": "The A/B test (ab-test_251) confirms that the creative edit in ad_183 significantly improves cost efficiency ($3.70 vs $6.09 per retained order) while keeping the substitution rate well within the 10% limit. Therefore, the team should apply this edit and allocate the full $160 budget to ad_183 in the Northeast scope."
+ },
+ "calls": [
+  {
+   "tool": "read_brief",
+   "input": {
+    "campaign_id": "campaign_27"
+   },
+   "output": "[prefetched into first message]"
+  },
+  {
+   "tool": "get_case_evidence",
+   "input": {},
+   "output": "[prefetched into first message: 9038 chars]"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "3.7 < 6.09"
+   },
+   "output": "{\"error\":\"unsupported expression\"}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "6.09 - 3.7"
+   },
+   "output": "{\"result\":2.3899999999999997}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 1
+   },
+   "output": "{\"ok\":true,\"warnings\":[]}"
+  }
+ ]
+}

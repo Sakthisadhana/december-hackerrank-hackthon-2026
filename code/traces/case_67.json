@@ -1,0 +1,145 @@
+{
+ "case_id": "case_67",
+ "model": "gemini-3.5-flash-lite",
+ "model_calls": [
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 2570,
+   "output": 22,
+   "cache_read": 5516,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 2106,
+   "output": 22,
+   "cache_read": 6038,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 2084,
+   "output": 982,
+   "cache_read": 6103,
+   "cache_write": 0
+  }
+ ],
+ "validation_rounds": [
+  {
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "plan": {
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_124",
+    "scope": {
+     "scope_id": "scope_349"
+    },
+    "allocation_usd": 155.0
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_124",
+    "scope": {
+     "scope_id": "scope_349"
+    },
+    "spend_usd": 958.08,
+    "qualifying_outcomes": 112,
+    "primary": {
+     "name": "net_value",
+     "value": 3745.92,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "coastal_collection_return_rate",
+     "value": 6.32,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_123",
+    "scope": {
+     "scope_id": "scope_349"
+    },
+    "spend_usd": 958.08,
+    "qualifying_outcomes": 80,
+    "primary": {
+     "name": "net_value",
+     "value": 2401.92,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "coastal_collection_return_rate",
+     "value": 5.74,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "delivery_844",
+    "detail": "Ad ad_124 in scope_349 achieved 112 confirmed qualifying outcomes (retained eligible coastal collection orders) with a spend of $958.08 and a return rate of 6.32% (12/190), meeting the <= 8% limit."
+   },
+   {
+    "source_id": "delivery_843",
+    "detail": "Ad ad_123 in scope_349 achieved 80 confirmed qualifying outcomes with a spend of $958.08 and a return rate of 5.74% (28/488), meeting the <= 8% limit."
+   },
+   {
+    "source_id": "scope_349",
+    "detail": "Scope scope_349 (New York, Instagram feed, 55+, iOS, en-US) is eligible (eligible=1) with a max_spend_usd cap of $155.0."
+   }
+  ],
+  "rationale": "To maximize net value (outcome value $42.0 per qualifying order minus spend), ad_124 in eligible scope scope_349 yields a higher net contribution per dollar ($112 * $42 - $958.08 = $3,745.92 net value, or $3.91 net per dollar spent) compared to ad_123 ($2,401.92 net value, or $2.51 net per dollar spent). Both ads meet the secondary return rate limit of <= 8% (ad_124 at 6.32%, ad_123 at 5.74%). Therefore, the full remaining budget of $155.0 is allocated to ad_124 in scope_349, respecting the scope spend cap."
+ },
+ "calls": [
+  {
+   "tool": "read_brief",
+   "input": {
+    "campaign_id": "campaign_26"
+   },
+   "output": "[prefetched into first message]"
+  },
+  {
+   "tool": "get_case_evidence",
+   "input": {},
+   "output": "[prefetched into first message: 6613 chars]"
+  },
+  {
+   "tool": "sql_query",
+   "input": {
+    "sql": "SELECT * FROM sqlite_master;"
+   },
+   "output": "{\"columns\":[\"type\",\"name\",\"tbl_name\",\"rootpage\",\"sql\"],\"rows\":[],\"truncated\":false}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "155 * 42.0"
+   },
+   "output": "{\"result\":6510.0}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 1
+   },
+   "output": "{\"ok\":true,\"warnings\":[]}"
+  }
+ ]
+}

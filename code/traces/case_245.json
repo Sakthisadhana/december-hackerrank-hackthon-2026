@@ -1,0 +1,173 @@
+{
+ "case_id": "case_245",
+ "model": "gemini-3.1-flash-lite",
+ "model_calls": [
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 5374,
+   "output": 30,
+   "cache_read": 4072,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 3407,
+   "output": 31,
+   "cache_read": 6102,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 3476,
+   "output": 35,
+   "cache_read": 6096,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 3536,
+   "output": 34,
+   "cache_read": 6090,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 5636,
+   "output": 737,
+   "cache_read": 4056,
+   "cache_write": 0
+  }
+ ],
+ "validation_rounds": [
+  {
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "plan": {
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_33",
+    "scope": {
+     "scope_id": "scope_449"
+    },
+    "allocation_usd": 150
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_33",
+    "scope": {
+     "scope_id": "scope_449"
+    },
+    "primary": {
+     "name": "net_value",
+     "value": 45.0,
+     "unit": "USD",
+     "status": "projected"
+    },
+    "secondary": {
+     "name": "eligible_case_return_rate",
+     "value": 7.63,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_34",
+    "scope": {
+     "scope_id": "scope_449"
+    },
+    "primary": {
+     "name": "net_value",
+     "value": 9.6,
+     "unit": "USD",
+     "status": "projected"
+    },
+    "secondary": {
+     "name": "eligible_case_return_rate",
+     "value": 7.25,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "ad-limit_743",
+    "detail": "Contribution for ad_33 is $10.50 per order."
+   },
+   {
+    "source_id": "ad-limit_745",
+    "detail": "Contribution for ad_34 is $7.40 per order."
+   },
+   {
+    "source_id": "delivery_997",
+    "detail": "Historical performance for ad_33 in scope_449."
+   },
+   {
+    "source_id": "delivery_998",
+    "detail": "Historical performance for ad_34 in scope_449."
+   }
+  ],
+  "rationale": "Ad_33 and ad_34 both meet the return rate limit of 10%. Based on the projected net value (contribution per order minus incentive, multiplied by projected outcomes, minus reservation cost), ad_33 yields a higher net value of $45.00 compared to $9.60 for ad_34. Therefore, the full $150 budget is allocated to ad_33."
+ },
+ "calls": [
+  {
+   "tool": "read_brief",
+   "input": {
+    "campaign_id": "campaign_07"
+   },
+   "output": "[prefetched into first message]"
+  },
+  {
+   "tool": "get_case_evidence",
+   "input": {},
+   "output": "[prefetched into first message: 9823 chars]"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "(90 / 661.25) * 150"
+   },
+   "output": "{\"result\":20.415879017013232}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "(110 / 661.25) * 150"
+   },
+   "output": "{\"result\":24.95274102079395}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "(20 * (10.50 - 0.75)) - 150"
+   },
+   "output": "{\"result\":45.0}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "(24 * (7.40 - 0.75)) - 150"
+   },
+   "output": "{\"result\":9.600000000000023}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 1
+   },
+   "output": "{\"ok\":true,\"warnings\":[]}"
+  }
+ ]
+}

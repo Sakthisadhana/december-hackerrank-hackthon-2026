@@ -1,0 +1,177 @@
+{
+ "case_id": "case_179",
+ "model": "gemini-3.5-flash-lite",
+ "model_calls": [
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 9827,
+   "output": 21,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 9884,
+   "output": 20,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 2084,
+   "output": 20,
+   "cache_read": 7839,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 2082,
+   "output": 20,
+   "cache_read": 7880,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 2080,
+   "output": 869,
+   "cache_read": 7921,
+   "cache_write": 0
+  }
+ ],
+ "validation_rounds": [
+  {
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "plan": {
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_09",
+    "scope": {
+     "scope_id": "scope_409"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_09",
+    "scope": {
+     "scope_id": "scope_409"
+    },
+    "spend_usd": 870.39,
+    "qualifying_outcomes": 198,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.4,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_fulfillment_rate",
+     "value": 6.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 6,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_11",
+    "scope": {
+     "scope_id": "scope_409"
+    },
+    "spend_usd": 870.39,
+    "qualifying_outcomes": 153,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.69,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_fulfillment_rate",
+     "value": 4.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 6,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "delivery_937",
+    "detail": "Ad ad_09 in scope_409 achieved 198 confirmed net fulfilled featured Apple units with a cost per outcome of $4.40 and a 6.0% late gift fulfillment rate."
+   },
+   {
+    "source_id": "delivery_938",
+    "detail": "Ad ad_11 in scope_409 achieved 153 confirmed net fulfilled featured Apple units with a cost per outcome of $5.69 and a 4.0% late gift fulfillment rate."
+   },
+   {
+    "source_id": "scope_409",
+    "detail": "Scope scope_409 is eligible (eligible=1) for campaign_02 in Twin Cities."
+   },
+   {
+    "source_id": "scope_410",
+    "detail": "Scope scope_410 is ineligible (eligible=0) for campaign_02 in Chicago."
+   }
+  ],
+  "rationale": "To maximize net fulfilled featured Apple units within the $125 budget, we allocate the entire budget to ad_09 in eligible scope_409. Ad_09 achieved a lower cost per confirmed outcome ($4.40 vs $5.69 for ad_11) while meeting the secondary late gift fulfillment rate limit of <= 6% (at exactly 6.0%). Scope_410 is ineligible and thus excluded."
+ },
+ "calls": [
+  {
+   "tool": "read_brief",
+   "input": {
+    "campaign_id": "campaign_02"
+   },
+   "output": "[prefetched into first message]"
+  },
+  {
+   "tool": "get_case_evidence",
+   "input": {},
+   "output": "[prefetched into first message: 12093 chars]"
+  },
+  {
+   "tool": "sql_query",
+   "input": {
+    "sql": "SELECT * FROM sqlite_master"
+   },
+   "output": "{\"columns\":[\"type\",\"name\",\"tbl_name\",\"rootpage\",\"sql\"],\"rows\":[],\"truncated\":false}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "36 / 600"
+   },
+   "output": "{\"result\":0.06}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "30 / 750"
+   },
+   "output": "{\"result\":0.04}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "45 / 900"
+   },
+   "output": "{\"result\":0.05}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 1
+   },
+   "output": "{\"ok\":true,\"warnings\":[]}"
+  }
+ ]
+}

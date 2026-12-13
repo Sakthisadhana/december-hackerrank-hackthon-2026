@@ -1,0 +1,141 @@
+{
+ "case_id": "case_307",
+ "model": "gemini-3.1-flash-lite",
+ "model_calls": [
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 6214,
+   "output": 30,
+   "cache_read": 4074,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 6281,
+   "output": 31,
+   "cache_read": 4070,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 2280,
+   "output": 711,
+   "cache_read": 8134,
+   "cache_write": 0
+  }
+ ],
+ "validation_rounds": [
+  {
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "plan": {
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_42",
+    "scope": {
+     "scope_id": "scope_480"
+    },
+    "allocation_usd": 151
+   }
+  ],
+  "unallocated_budget_usd": 9,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_41",
+    "scope": {
+     "scope_id": "scope_480"
+    },
+    "primary": {
+     "name": "max_confirmed_outcomes",
+     "value": 13,
+     "unit": "count",
+     "status": "projected"
+    },
+    "secondary": {
+     "name": "eligible_fold8_return_rate",
+     "value": 7.63,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_42",
+    "scope": {
+     "scope_id": "scope_480"
+    },
+    "primary": {
+     "name": "max_confirmed_outcomes",
+     "value": 18,
+     "unit": "count",
+     "status": "projected"
+    },
+    "secondary": {
+     "name": "eligible_fold8_return_rate",
+     "value": 7.41,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "ad-limit_718",
+    "detail": "Signed indivisible booking for ad_42 in scope_480 for $151."
+   },
+   {
+    "source_id": "delivery_1046",
+    "detail": "Historical performance for ad_42 in scope_480: 130 outcomes for $1041.5 spend."
+   },
+   {
+    "source_id": "secondary-report_1115",
+    "detail": "Historical return rate for ad_42 in scope_480 is 7.41%, which meets the 10% limit."
+   }
+  ],
+  "rationale": "Ad 42 is projected to deliver 18 outcomes, outperforming Ad 41's projected 13 outcomes. Both ads meet the secondary return rate limit of 10%. The $151 block for Ad 42 fits within the $160 budget."
+ },
+ "calls": [
+  {
+   "tool": "read_brief",
+   "input": {
+    "campaign_id": "campaign_09"
+   },
+   "output": "[prefetched into first message]"
+  },
+  {
+   "tool": "get_case_evidence",
+   "input": {},
+   "output": "[prefetched into first message: 13400 chars]"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "(75 / 1041.5) * 190"
+   },
+   "output": "{\"result\":13.682189150264042}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "(151 / 1041.5) * 130"
+   },
+   "output": "{\"result\":18.84781565050408}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 1
+   },
+   "output": "{\"ok\":true,\"warnings\":[]}"
+  }
+ ]
+}

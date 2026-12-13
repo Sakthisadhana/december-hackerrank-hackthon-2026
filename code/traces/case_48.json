@@ -1,0 +1,194 @@
+{
+ "case_id": "case_48",
+ "model": "gemini-3.5-flash-lite",
+ "model_calls": [
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 8738,
+   "output": 21,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 2697,
+   "output": 16,
+   "cache_read": 6098,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 2738,
+   "output": 1436,
+   "cache_read": 6091,
+   "cache_write": 0
+  }
+ ],
+ "validation_rounds": [
+  {
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "plan": {
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_160",
+    "scope": {
+     "scope_id": "scope_173"
+    },
+    "allocation_usd": 130.0
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_160",
+    "scope": {
+     "scope_id": "scope_173"
+    },
+    "spend_usd": 342.36,
+    "qualifying_outcomes": 100,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.42,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "qualified_demo_no_show_rate",
+     "value": 19.2,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 20,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_54",
+    "scope": {
+     "scope_id": "scope_173"
+    },
+    "spend_usd": 342.36,
+    "qualifying_outcomes": 44,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.78,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "qualified_demo_no_show_rate",
+     "value": 18.75,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 20,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_160",
+    "element": "headline / opening copy",
+    "proposed_change": "Keep and repeat the creative edit adding 'See which team owns a charge before your next AI-spend review.' to the opening copy in eligible US Northeast finance lead audiences.",
+    "reference": "See which team owns a charge before your next AI-spend review.",
+    "reason": "Completed A/B test ab-test_48 proves this single creative edit more than doubled qualifying attended demos (from 44 to 100) and reduced cost per attended demo from $7.78 to $3.42 while staying well below the 20% no-show limit (19.2%).",
+    "source_id": "ab-test_48"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_48",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Added an opening line to the existing ad copy ('See which team owns a charge before your next AI-spend review.')"
+    ],
+    "held_fixed": [
+     "audience eligibility",
+     "platform and placement",
+     "delivery dates",
+     "media asset",
+     "offer",
+     "original body copy",
+     "CTA label",
+     "total arm spend"
+    ],
+    "finding": "Arm B (ad_160 with the opening line edit) achieved 100 confirmed qualifying outcomes at a cost per outcome of $3.42 and a secondary no-show rate of 19.2% (meeting the <=20% limit), compared to Arm A (ad_54 control) which achieved 44 outcomes at $7.78 with a 18.75% no-show rate."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "scope_173",
+    "detail": "Eligible scope in the US Northeast for finance leads with max spend USD 130."
+   },
+   {
+    "source_id": "scope_174",
+    "detail": "Ineligible scope (eligible=0) in the West Coast."
+   },
+   {
+    "source_id": "ad_160",
+    "detail": "Campaign ad variant with the successful creative edit 'See which team owns a charge before your next AI-spend review.' and CTA 'Learn More'."
+   },
+   {
+    "source_id": "ad_54",
+    "detail": "Control campaign ad variant without the opening headline edit."
+   },
+   {
+    "source_id": "ab-test_48",
+    "comparison_id": "ab-test_48",
+    "detail": "Completed A/B test demonstrating the effectiveness of the single creative edit in ad_160 over control ad_54."
+   },
+   {
+    "source_id": "outcome-report_1244",
+    "detail": "Confirmed 100 qualifying attended demos for delivery_594 (ad_160)."
+   },
+   {
+    "source_id": "secondary-report_686",
+    "detail": "Confirmed 19.2% secondary no-show rate for delivery_594 (ad_160)."
+   }
+  ],
+  "rationale": "We allocate the full USD 130 budget to ad_160 in eligible scope_173 (US Northeast), as completed A/B test ab-test_48 proves that its single creative edit ('See which team owns a charge before your next AI-spend review.') reduces cost per attended demo from $7.78 to $3.42 while satisfying the secondary no-show rate limit of <=20% (actual 19.2%). Scope_174 is ineligible (eligible=0), and all available budget is fully deployed to the best-performing eligible variant."
+ },
+ "calls": [
+  {
+   "tool": "read_brief",
+   "input": {
+    "campaign_id": "campaign_12"
+   },
+   "output": "[prefetched into first message]"
+  },
+  {
+   "tool": "get_case_evidence",
+   "input": {},
+   "output": "[prefetched into first message: 8944 chars]"
+  },
+  {
+   "tool": "sql_query",
+   "input": {
+    "sql": "SELECT * FROM sqlite_master"
+   },
+   "output": "{\"columns\":[\"type\",\"name\",\"tbl_name\",\"rootpage\",\"sql\"],\"rows\":[],\"truncated\":false}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "130"
+   },
+   "output": "{\"result\":130}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 1
+   },
+   "output": "{\"ok\":true,\"warnings\":[]}"
+  }
+ ]
+}

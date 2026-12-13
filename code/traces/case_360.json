@@ -1,0 +1,137 @@
+{
+ "case_id": "case_360",
+ "model": "gemini-3.1-flash-lite",
+ "model_calls": [
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 4017,
+   "output": 19,
+   "cache_read": 4068,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 4060,
+   "output": 19,
+   "cache_read": 4063,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 4102,
+   "output": 641,
+   "cache_read": 4059,
+   "cache_write": 0
+  }
+ ],
+ "validation_rounds": [
+  {
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "plan": {
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_68",
+    "scope": {
+     "scope_id": "scope_511"
+    },
+    "allocation_usd": 145
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_67",
+    "scope": {
+     "scope_id": "scope_511"
+    },
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 2.52,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "stock_related_cancellation_rate",
+     "value": 9.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": false
+    }
+   },
+   {
+    "ad_variant_id": "ad_68",
+    "scope": {
+     "scope_id": "scope_511"
+    },
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.19,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "stock_related_cancellation_rate",
+     "value": 6.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "delivery_1092",
+    "detail": "Ad 67 in scope 511 had a 9% cancellation rate, failing the 8% limit."
+   },
+   {
+    "source_id": "delivery_1093",
+    "detail": "Ad 68 in scope 511 had a 6% cancellation rate, passing the 8% limit."
+   }
+  ],
+  "rationale": "Ad 67 is excluded from scope 511 because its 9% cancellation rate exceeds the 8% limit. Ad 68 is the only eligible and compliant creative for this scope, so the entire $145 budget is allocated to it."
+ },
+ "calls": [
+  {
+   "tool": "read_brief",
+   "input": {
+    "campaign_id": "campaign_15"
+   },
+   "output": "[prefetched into first message]"
+  },
+  {
+   "tool": "get_case_evidence",
+   "input": {},
+   "output": "[prefetched into first message: 6484 chars]"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "72/800"
+   },
+   "output": "{\"result\":0.09}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "39/650"
+   },
+   "output": "{\"result\":0.06}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 1
+   },
+   "output": "{\"ok\":true,\"warnings\":[]}"
+  }
+ ]
+}

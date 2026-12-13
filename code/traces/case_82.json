@@ -1,0 +1,252 @@
+{
+ "case_id": "case_82",
+ "model": "gemini-3.5-flash-lite",
+ "model_calls": [
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 8527,
+   "output": 23,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 2473,
+   "output": 21,
+   "cache_read": 6097,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 2537,
+   "output": 23,
+   "cache_read": 6090,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 2590,
+   "output": 23,
+   "cache_read": 6083,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 2639,
+   "output": 27,
+   "cache_read": 6077,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 2705,
+   "output": 27,
+   "cache_read": 6070,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 8835,
+   "output": 1420,
+   "cache_read": 0,
+   "cache_write": 0
+  }
+ ],
+ "validation_rounds": [
+  {
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "plan": {
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_135",
+    "scope": {
+     "scope_id": "scope_1381"
+    },
+    "allocation_usd": 72.0
+   },
+   {
+    "ad_variant_id": "ad_136",
+    "scope": {
+     "scope_id": "scope_1382"
+    },
+    "allocation_usd": 53.0
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_135",
+    "scope": {
+     "scope_id": "scope_1381"
+    },
+    "spend_usd": 407.45,
+    "qualifying_outcomes": 80,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.09,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_exercise_test_failure_rate",
+     "value": 9.09,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_136",
+    "scope": {
+     "scope_id": "scope_1382"
+    },
+    "spend_usd": 407.45,
+    "qualifying_outcomes": 50,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 8.15,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_exercise_test_failure_rate",
+     "value": 10.47,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_136",
+    "element": "creative framing",
+    "proposed_change": "Show a passing test result before the demo preview to test if it improves conversion rate while keeping test failure rate at or below 12%.",
+    "reference": "Draft creative question: 'should the ad show a passing test result before the demo preview?'",
+    "reason": "Evaluates the draft variation to optimize review submissions under the secondary failure rate limit.",
+    "source_id": "case_82"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "current demo-first video ad_136",
+     "passing test result shown before demo preview"
+    ],
+    "varied": [
+     "initial scene structure (passing test result vs demo preview)"
+    ],
+    "held_fixed": [
+     "West Coast audience (scope_1382)",
+     "placement",
+     "offer",
+     "CTA"
+    ],
+    "decision_rule": "Switch if the new creative lowers cost per first verified agent-change review while maintaining a first exercise test failure rate <= 12%."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "scope_1381",
+    "detail": "Scope in US Northeast for ad_135 with eligible status and max spend $125."
+   },
+   {
+    "source_id": "scope_1382",
+    "detail": "Scope in US West Coast for ad_136 with eligible status and max spend $125."
+   },
+   {
+    "source_id": "ad-limit_490",
+    "detail": "Effective ad limit for ad_135 in scope_1381 of $72.0 on 2026-10-05."
+   },
+   {
+    "source_id": "ad-limit_491",
+    "detail": "Effective ad limit for ad_136 in scope_1382 of $53.0 on 2026-10-05."
+   },
+   {
+    "source_id": "delivery_2376",
+    "detail": "Delivery record for ad_135 showing 80 confirmed outcomes and 9.09% test failure rate (passing <= 12% limit)."
+   },
+   {
+    "source_id": "delivery_2377",
+    "detail": "Delivery record for ad_136 showing 50 confirmed outcomes and 10.47% test failure rate (passing <= 12% limit)."
+   },
+   {
+    "source_id": "case_82",
+    "detail": "Request details specifying $125 budget, objective cost_per_outcome, and secondary metric first_exercise_test_failure_rate <= 12%."
+   }
+  ],
+  "rationale": "The remaining $125 budget is fully allocated to next week's rollout supporting confirmed passing ads ad_135 ($72.00) in scope_1381 and ad_136 ($53.00) in scope_1382, respecting effective ad limits and the 12% test failure rate limit. Both ads successfully meet the secondary limit with confirmed outcomes. A proposed A/B test evaluates showing a passing test result before the demo preview for ad_136."
+ },
+ "calls": [
+  {
+   "tool": "read_brief",
+   "input": {
+    "campaign_id": "campaign_29"
+   },
+   "output": "[prefetched into first message]"
+  },
+  {
+   "tool": "get_case_evidence",
+   "input": {},
+   "output": "[prefetched into first message: 7588 chars]"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "72.0 + 53.0"
+   },
+   "output": "{\"result\":125.0}"
+  },
+  {
+   "tool": "sql_query",
+   "input": {
+    "sql": "SELECT * FROM sqlite_master"
+   },
+   "output": "{\"columns\":[\"type\",\"name\",\"tbl_name\",\"rootpage\",\"sql\"],\"rows\":[],\"truncated\":false}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "407.45 / 80"
+   },
+   "output": "{\"result\":5.093125}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "407.45 / 50"
+   },
+   "output": "{\"result\":8.149}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "60 * 100.0 / 660"
+   },
+   "output": "{\"result\":9.090909090909092}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "36 * 100.0 / 344"
+   },
+   "output": "{\"result\":10.465116279069768}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 1
+   },
+   "output": "{\"ok\":true,\"warnings\":[]}"
+  }
+ ]
+}

@@ -1,0 +1,209 @@
+{
+ "case_id": "case_122",
+ "model": "gemini-3.5-flash-lite",
+ "model_calls": [
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 9653,
+   "output": 23,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 3593,
+   "output": 20,
+   "cache_read": 6102,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 3637,
+   "output": 1588,
+   "cache_read": 6096,
+   "cache_write": 0
+  }
+ ],
+ "validation_rounds": [
+  {
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "plan": {
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_102",
+    "scope": {
+     "scope_id": "scope_325"
+    },
+    "allocation_usd": 68.0
+   }
+  ],
+  "unallocated_budget_usd": 108.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_102",
+    "scope": {
+     "scope_id": "scope_325"
+    },
+    "spend_usd": 106.0,
+    "qualifying_outcomes": 21,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.05,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "paid_pickup_cancellation_rate",
+     "value": 4.17,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_101",
+    "scope": {
+     "scope_id": "scope_325"
+    },
+    "spend_usd": 106.0,
+    "qualifying_outcomes": 28,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.79,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "paid_pickup_cancellation_rate",
+     "value": 10.71,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": false
+    }
+   },
+   {
+    "ad_variant_id": "ad_101",
+    "scope": {
+     "scope_id": "scope_326"
+    },
+    "spend_usd": 106.0,
+    "qualifying_outcomes": 15,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.07,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "paid_pickup_cancellation_rate",
+     "value": 6.67,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_102",
+    "element": "product crop",
+    "proposed_change": "Test a larger product crop on ad_102 (or compare ad_101 vs ad_102 crop differences) to see if it improves pickup orders while keeping cancellations <= 8%.",
+    "reference": "media/chagee/tiramisu-teas-1-1714832280077078-01.jpg",
+    "reason": "Ad_102 meets the secondary cancellation limit (4.17% vs 8% limit), whereas ad_101 in Los Angeles fails the secondary limit (10.71%). Orange County scope_326 has no approved rollout allocation funded here.",
+    "source_id": "secondary-report_876"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "standard crop (ad_102)",
+     "larger product crop test"
+    ],
+    "varied": [
+     "product crop size"
+    ],
+    "held_fixed": [
+     "Los Angeles audience",
+     "platform",
+     "placement",
+     "copy",
+     "offer"
+    ],
+    "decision_rule": "Switch to the larger product crop if it lowers the cost per fulfilled paid featured tiramisu drink order while maintaining the paid pickup cancellation rate at or below 8%.",
+    "estimated_cost_usd": 54.0,
+    "available_for_test_usd": 108.0,
+    "fits_budget": true,
+    "fits_deadline": true
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "scope_325",
+    "detail": "Los Angeles scope_325 has a max spend of $86.0 and ad_102 has an effective ad limit of $68.0."
+   },
+   {
+    "source_id": "delivery_807",
+    "detail": "Ad_102 in Los Angeles achieved 21 confirmed outcomes at $5.05 per outcome with a 4.17% cancellation rate."
+   },
+   {
+    "source_id": "secondary-report_876",
+    "detail": "Ad_102 secondary cancellation rate is 4.17% (2/48), meeting the <= 8% limit."
+   },
+   {
+    "source_id": "delivery_809",
+    "detail": "Ad_101 in Los Angeles had a cancellation rate of 10.71%, failing the secondary limit."
+   },
+   {
+    "source_id": "delivery_808",
+    "detail": "Ad_101 in Orange County had a spend of $106.0 exceeding scope max spend of $71.0."
+   }
+  ],
+  "rationale": "We fund the approved rollout placement for ad_102 in Los Angeles up to its effective ad limit of $68.0 (scope max spend is $86.0). Ad_101 in Los Angeles is rejected because its cancellation rate of 10.71% misses the 8% secondary limit, and Orange County (scope_326) is not funded as its past delivery spend exceeded its $71 cap. With the remaining $108 budget, we propose a test in Los Angeles comparing the standard crop (ad_102) against a larger product crop across two arms at $27 each ($54 total), fully fitting the available test budget and decision deadline."
+ },
+ "calls": [
+  {
+   "tool": "read_brief",
+   "input": {
+    "campaign_id": "campaign_22"
+   },
+   "output": "[prefetched into first message]"
+  },
+  {
+   "tool": "get_case_evidence",
+   "input": {},
+   "output": "[prefetched into first message: 10715 chars]"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "86.0 - 68.0"
+   },
+   "output": "{\"result\":18.0}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "176 - 68"
+   },
+   "output": "{\"result\":108}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 1
+   },
+   "output": "{\"ok\":true,\"warnings\":[]}"
+  }
+ ]
+}

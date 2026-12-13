@@ -1,0 +1,145 @@
+{
+ "case_id": "case_215",
+ "model": "gemini-3.5-flash-lite",
+ "model_calls": [
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 9445,
+   "output": 32,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 3594,
+   "output": 22,
+   "cache_read": 6102,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 3654,
+   "output": 832,
+   "cache_read": 6096,
+   "cache_write": 0
+  }
+ ],
+ "validation_rounds": [
+  {
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "plan": {
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_82",
+    "scope": {
+     "scope_id": "scope_781"
+    },
+    "allocation_usd": 160.0
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_82",
+    "scope": {
+     "scope_id": "scope_781"
+    },
+    "spend_usd": 479.75,
+    "qualifying_outcomes": 115,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.17,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "substitution_rate",
+     "value": 7.55,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_81",
+    "scope": {
+     "scope_id": "scope_781"
+    },
+    "spend_usd": 479.75,
+    "qualifying_outcomes": 50,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 9.6,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "substitution_rate",
+     "value": 7.32,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "scope_781",
+    "detail": "Atlanta desktop web scope is eligible with a max spend of USD 160.0."
+   },
+   {
+    "source_id": "delivery_1514",
+    "detail": "Ad 82 in scope_781 achieved 115 qualifying outcomes at USD 4.17 per outcome and a substitution rate of 7.55% (meeting the <=10% limit)."
+   },
+   {
+    "source_id": "delivery_1513",
+    "detail": "Ad 81 in scope_781 achieved 50 qualifying outcomes at USD 9.60 per outcome and a substitution rate of 7.32% (meeting the <=10% limit)."
+   }
+  ],
+  "rationale": "The campaign targets eligible delivery scopes. Only scope_781 is eligible (Atlanta desktop web) with a max spend of USD 160. Within scope_781, ad_82 achieves the most efficient cost per confirmed fulfilled first grocery order at USD 4.17 while maintaining a substitution rate of 7.55%, comfortably below the 10% limit. Therefore, the entire USD 160 budget is allocated to ad_82 in scope_781."
+ },
+ "calls": [
+  {
+   "tool": "read_brief",
+   "input": {
+    "campaign_id": "campaign_18"
+   },
+   "output": "[prefetched into first message]"
+  },
+  {
+   "tool": "get_case_evidence",
+   "input": {},
+   "output": "[prefetched into first message: 10484 chars]"
+  },
+  {
+   "tool": "sql_query",
+   "input": {
+    "sql": "SELECT * FROM case_scopes WHERE case_id='case_215';"
+   },
+   "output": "{\"columns\":[\"scope_id\",\"case_id\",\"country\",\"region\",\"audience\",\"platform\",\"channel\",\"device\",\"os\",\"language\",\"age_band\",\"eligible\",\"max_spend_usd\"],\"rows\":[[\"scope_780\",\"case_215\",\"US\",\"Atlanta\",\"Shoppers checking available slots for a first grocery order\",\"Facebook\",\"facebook_feed\",\"mobile\",\"iOS\",\"en-US\",\"35-54\",0,null],[\"scope_781\",\"case_215\",\"US\",\"Atlanta\",\"Shoppers checking available slots for a first grocery order\",\"Facebook\",\"facebook_feed\",\"desktop\",\"web\",\"en-US\",\"35-54\",1,160.0],[\"scope_782\",\"case_215\",\"US\",\"Chicago\",\"Shoppers checking available slots for a first grocery order\",\"Facebook\",\"facebook_feed\",\"mobile\",\"Android\",\"en-US\",\"35-54\",0,null]],\"truncated\":false}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "160 / 4.17"
+   },
+   "output": "{\"result\":38.36930455635492}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 1
+   },
+   "output": "{\"ok\":true,\"warnings\":[]}"
+  }
+ ]
+}

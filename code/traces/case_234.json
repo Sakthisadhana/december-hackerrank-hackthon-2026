@@ -1,0 +1,102 @@
+{
+ "case_id": "case_234",
+ "model": "gemini-3.1-flash-lite",
+ "model_calls": [
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 5506,
+   "output": 22,
+   "cache_read": 4073,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 3530,
+   "output": 503,
+   "cache_read": 6103,
+   "cache_write": 0
+  }
+ ],
+ "validation_rounds": [
+  {
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "plan": {
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_114",
+    "scope": {
+     "scope_id": "scope_788"
+    },
+    "allocation_usd": 145
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_114",
+    "scope": {
+     "scope_id": "scope_788"
+    },
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.25,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "post_publish_verification_failure_rate",
+     "value": 6.67,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "scope_788",
+    "detail": "Scope 788 is eligible for spend and has a max_spend_usd of 145."
+   },
+   {
+    "source_id": "delivery_1525",
+    "detail": "Ad 114 in scope 788 achieved a cost per outcome of 5.25 USD with a failure rate of 6.67%."
+   }
+  ],
+  "rationale": "Ad 114 in scope 788 (Northeast, desktop) is the most efficient option among eligible scopes, with a cost per outcome of 5.25 USD, well within the secondary limit of 10% failure rate. The entire remaining budget of 145 USD is allocated here to maximize outcomes."
+ },
+ "calls": [
+  {
+   "tool": "read_brief",
+   "input": {
+    "campaign_id": "campaign_24"
+   },
+   "output": "[prefetched into first message]"
+  },
+  {
+   "tool": "get_case_evidence",
+   "input": {},
+   "output": "[prefetched into first message: 10627 chars]"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "145 / 5.25"
+   },
+   "output": "{\"result\":27.61904761904762}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 1
+   },
+   "output": "{\"ok\":true,\"warnings\":[]}"
+  }
+ ]
+}

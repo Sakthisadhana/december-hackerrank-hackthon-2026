@@ -1,0 +1,165 @@
+{
+ "case_id": "case_85",
+ "model": "gemini-3.5-flash-lite",
+ "model_calls": [
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 8644,
+   "output": 22,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 2605,
+   "output": 16,
+   "cache_read": 6097,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 2645,
+   "output": 1057,
+   "cache_read": 6091,
+   "cache_write": 0
+  }
+ ],
+ "validation_rounds": [
+  {
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "plan": {
+  "allocations_json": [],
+  "unallocated_budget_usd": 130.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_174",
+    "scope": {
+     "scope_id": "scope_213"
+    },
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.24,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "value": null,
+     "unit": "percent",
+     "status": "pending",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": null
+    }
+   },
+   {
+    "ad_variant_id": "ad_97",
+    "scope": {
+     "scope_id": "scope_213"
+    },
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.68,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "value": 9.47,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_174",
+    "element": "ad copy opening",
+    "proposed_change": "Keep the proposed creative edit (\"Check the PUMA app for products you can order during the drop.\") for future flights once secondary metrics settle.",
+    "reference": "ad_174 ad_copy",
+    "reason": "Arm B achieved a lower cost per outcome ($3.24 vs $5.68), but its seven-day uninstall rate is pending settlement (settles on 2026-10-22).",
+    "source_id": "ab-test_85"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_85",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Added an opening line to existing ad copy (\"Check the PUMA app for products you can order during the drop.\")"
+    ],
+    "held_fixed": [
+     "audience eligibility",
+     "platform and placement",
+     "delivery dates",
+     "media asset",
+     "offer",
+     "original body copy",
+     "CTA label",
+     "total arm spend"
+    ],
+    "finding": "Arm B (ad_174) achieved a lower cost per outcome ($3.24 vs $5.68), but its secondary seven-day uninstall rate is still pending (settles_on: 2026-10-22) past the as_of date (2026-10-17), so the team cannot yet confirm whether it meets the 10% limit before the next flight / decision deadline."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "ab-test_85",
+    "detail": "A/B test comparing control ad_97 (arm_01) and treatment ad_174 (arm_02) in Colorado (scope_213)."
+   },
+   {
+    "source_id": "delivery_655",
+    "detail": "Delivery record for ad_174 showing outcome cost of $3.24 and pending secondary status settling on 2026-10-22."
+   },
+   {
+    "source_id": "delivery_654",
+    "detail": "Delivery record for ad_97 showing outcome cost of $5.68 and confirmed secondary uninstall rate of 9.47%."
+   }
+  ],
+  "rationale": "Although Arm B (ad_174) improved cost per fulfilled first app order to $3.24 compared to control ad_97 ($5.68), its secondary seven-day uninstall rate is pending and settles on 2026-10-22, which is past the as_of date and decision deadline. Therefore, the team cannot yet confirm that the creative edit meets the 10% limit before the next flight, and no rollout allocation is made today."
+ },
+ "calls": [
+  {
+   "tool": "read_brief",
+   "input": {
+    "campaign_id": "campaign_21"
+   },
+   "output": "[prefetched into first message]"
+  },
+  {
+   "tool": "get_case_evidence",
+   "input": {},
+   "output": "[prefetched into first message: 8427 chars]"
+  },
+  {
+   "tool": "sql_query",
+   "input": {
+    "sql": "SELECT * FROM sqlite_master;"
+   },
+   "output": "{\"columns\":[\"type\",\"name\",\"tbl_name\",\"rootpage\",\"sql\"],\"rows\":[],\"truncated\":false}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "130"
+   },
+   "output": "{\"result\":130}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 1
+   },
+   "output": "{\"ok\":true,\"warnings\":[]}"
+  }
+ ]
+}

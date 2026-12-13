@@ -1,0 +1,155 @@
+{
+ "case_id": "case_366",
+ "model": "gemini-3.1-flash-lite",
+ "model_calls": [
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 4610,
+   "output": 32,
+   "cache_read": 4070,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 2634,
+   "output": 1024,
+   "cache_read": 6099,
+   "cache_write": 0
+  }
+ ],
+ "validation_rounds": [
+  {
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "plan": {
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_29",
+    "scope": {
+     "scope_id": "scope_517"
+    },
+    "allocation_usd": 72
+   }
+  ],
+  "unallocated_budget_usd": 73,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_29",
+    "scope": {
+     "scope_id": "scope_517"
+    },
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 10.26,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "number_transfer_failure_rate",
+     "value": 7.55,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_28",
+    "scope": {
+     "scope_id": "scope_517"
+    },
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": null,
+     "unit": "USD",
+     "status": "pending"
+    },
+    "secondary": {
+     "name": "number_transfer_failure_rate",
+     "value": 7.87,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_28",
+    "element": "ad copy",
+    "proposed_change": "Incorporate a clearer call to action and highlight the 'unlocked phone' requirement more prominently, similar to the messaging in ad_151 or ad_152.",
+    "reference": "ad_28 copy: 'Bring four eligible phones and see whether your household qualifies...'",
+    "reason": "Ad_28 has a pending outcome status and higher cost-per-outcome in other scopes compared to the video-based ad_29, suggesting a need for clearer messaging.",
+    "source_id": "ad_28"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "ad_28_original",
+     "ad_28_revised"
+    ],
+    "varied": [
+     "copy"
+    ],
+    "held_fixed": [
+     "audience",
+     "placement",
+     "offer"
+    ],
+    "finding": null,
+    "decision_rule": "Test ad_28 against a revised version if the current cohort for ad_28 settles with zero outcomes. Switch if the revised version lowers cost per outcome while keeping transfer failure rate <= 10%."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "delivery_1101",
+    "detail": "Ad_28 in scope_517 has pending outcome status."
+   },
+   {
+    "source_id": "delivery_1102",
+    "detail": "Ad_29 in scope_517 has confirmed cost per outcome of 10.26 USD."
+   },
+   {
+    "source_id": "secondary-report_1170",
+    "detail": "Ad_28 in scope_517 has a confirmed transfer failure rate of 7.87%."
+   }
+  ],
+  "rationale": "Ad_29 is currently performing well with a confirmed cost per outcome of $10.26 and meets the secondary limit. Ad_28's outcome is still pending, so we are prioritizing the proven performer (ad_29) within its effective limit. A follow-up test for ad_28 is proposed to be initiated if its current cohort settles with zero outcomes, as requested."
+ },
+ "calls": [
+  {
+   "tool": "read_brief",
+   "input": {
+    "campaign_id": "campaign_06"
+   },
+   "output": "[prefetched into first message]"
+  },
+  {
+   "tool": "get_case_evidence",
+   "input": {},
+   "output": "[prefetched into first message: 8172 chars]"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "518.6 + 615.8 + 259.3"
+   },
+   "output": "{\"result\":1393.7}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 1
+   },
+   "output": "{\"ok\":true,\"warnings\":[]}"
+  }
+ ]
+}

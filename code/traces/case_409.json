@@ -1,0 +1,188 @@
+{
+ "case_id": "case_409",
+ "model": "gemini-3.1-flash-lite",
+ "model_calls": [
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 5381,
+   "output": 22,
+   "cache_read": 4072,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 2554,
+   "output": 22,
+   "cache_read": 8141,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 3782,
+   "output": 1136,
+   "cache_read": 8138,
+   "cache_write": 0
+  }
+ ],
+ "validation_rounds": [
+  {
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "plan": {
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_213",
+    "scope": {
+     "scope_id": "scope_1281"
+    },
+    "allocation_usd": 120
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_213",
+    "scope": {
+     "scope_id": "scope_1281"
+    },
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 14.07,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "kit_eligibility_rejection_rate",
+     "value": 8.82,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_212",
+    "scope": {
+     "scope_id": "scope_1281"
+    },
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 19.15,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "kit_eligibility_rejection_rate",
+     "value": 9.8,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_213",
+    "element": "ad_copy",
+    "proposed_change": "Add a clear call-to-action to check the dresser model number in the first line of the copy.",
+    "reference": "Check your dresser model before you request IKEA’s free wall-anchoring kit.",
+    "reason": "The current copy is effective, but emphasizing the model check could further reduce rejection rates.",
+    "source_id": "ad_213"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_409",
+    "arms": [
+     "arm_01 (ad_213)",
+     "arm_02 (ad_212)"
+    ],
+    "varied": [
+     "visual context (family safety vs. tilted dresser)"
+    ],
+    "held_fixed": [
+     "audience",
+     "placement",
+     "offer",
+     "CTA"
+    ],
+    "finding": "Ad_213 (family safety context) outperformed ad_212 (tilted dresser) with a lower cost per outcome ($14.07 vs $19.15) and lower rejection rate (8.82% vs 9.8%)."
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "current ad_213",
+     "ad_213 with modified copy"
+    ],
+    "varied": [
+     "copy emphasis"
+    ],
+    "held_fixed": [
+     "audience",
+     "placement",
+     "offer",
+     "CTA",
+     "visual"
+    ],
+    "decision_rule": "Switch if the copy modification lowers the cost per outcome and maintains a rejection rate <= 12%."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "ab-test_409",
+    "detail": "Completed comparison between ad_213 and ad_212."
+   },
+   {
+    "source_id": "delivery_2238",
+    "detail": "Delivery record for ad_213."
+   },
+   {
+    "source_id": "delivery_2239",
+    "detail": "Delivery record for ad_212."
+   }
+  ],
+  "rationale": "Ad_213 is the clear winner based on the completed A/B test, offering a lower cost per outcome and a lower rejection rate while staying well within the 12% limit. I have allocated the full $120 budget to ad_213 in the New York scope. A follow-up test is proposed to further optimize the ad copy."
+ },
+ "calls": [
+  {
+   "tool": "read_brief",
+   "input": {
+    "campaign_id": "campaign_01"
+   },
+   "output": "[prefetched into first message]"
+  },
+  {
+   "tool": "get_case_evidence",
+   "input": {},
+   "output": "[prefetched into first message: 11261 chars]"
+  },
+  {
+   "tool": "inspect_creative",
+   "input": {
+    "ad_id": "ad_212"
+   },
+   "output": "{\"ad_id\":\"ad_212\",\"ad_source\":\"campaign\",\"brand\":\"IKEA\",\"cta\":\"Learn More\",\"ad_copy\":\"Check your dresser model before you request IKEA’s free wall-anchoring kit.\",\"media_path\":\"media/ikea/wall-anchoring-general-959169843241535-preview-1881889356124209.jpg\",\"media\":\"image shown\"}"
+  },
+  {
+   "tool": "inspect_creative",
+   "input": {
+    "ad_id": "ad_213"
+   },
+   "output": "{\"ad_id\":\"ad_213\",\"ad_source\":\"campaign\",\"brand\":\"IKEA\",\"cta\":\"Learn More\",\"ad_copy\":\"Check your dresser model before you request IKEA’s free wall-anchoring kit.\",\"media_path\":\"media/ikea/free-kit-family-context-1336231831609815.jpg\",\"media\":\"image shown\"}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 1
+   },
+   "output": "{\"ok\":true,\"warnings\":[]}"
+  }
+ ]
+}

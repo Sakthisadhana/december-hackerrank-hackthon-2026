@@ -1,0 +1,171 @@
+{
+ "case_id": "case_276",
+ "model": "gemini-3.1-flash-lite",
+ "model_calls": [
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 4125,
+   "output": 21,
+   "cache_read": 4069,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 3297,
+   "output": 21,
+   "cache_read": 6100,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 2481,
+   "output": 942,
+   "cache_read": 8131,
+   "cache_write": 0
+  }
+ ],
+ "validation_rounds": [
+  {
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "plan": {
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_46",
+    "scope": {
+     "scope_id": "scope_1204"
+    },
+    "allocation_usd": 120
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_46",
+    "scope": {
+     "scope_id": "scope_1204"
+    },
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.45,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "value": 5.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_47",
+    "scope": {
+     "scope_id": "scope_1204"
+    },
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.45,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "value": 6.12,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_47",
+    "element": "ad copy",
+    "proposed_change": "Update the copy to explicitly mention 'infrastructure teams' to better align with the target audience.",
+    "reference": "Sizing your next AI deployment? Download the NVIDIA DGX guide to explore cost and capacity considerations for your infrastructure team."
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "current copy",
+     "audience-explicit copy"
+    ],
+    "varied": [
+     "copy"
+    ],
+    "held_fixed": [
+     "image",
+     "CTA",
+     "audience",
+     "placement"
+    ],
+    "decision_rule": "Switch to the audience-explicit copy if it lowers the cost per unique confirmed AI factory guide download while keeping the failed guide delivery rate at or below 8%."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "delivery_2133",
+    "detail": "Ad 46 performance in scope 1204."
+   },
+   {
+    "source_id": "delivery_2134",
+    "detail": "Ad 47 performance in scope 1204."
+   },
+   {
+    "source_id": "secondary-report_2179",
+    "detail": "Ad 46 failed guide delivery rate."
+   },
+   {
+    "source_id": "secondary-report_2180",
+    "detail": "Ad 47 failed guide delivery rate."
+   }
+  ],
+  "rationale": "Ad 46 and Ad 47 both perform equally well in terms of cost per outcome ($4.45) in the eligible scope 1204, and both meet the secondary limit of 8%. Ad 46 is chosen for the full $120 allocation due to its slightly lower failed guide delivery rate (5.0% vs 6.12%). I recommend testing an update to Ad 47's copy to be more explicit about the target audience."
+ },
+ "calls": [
+  {
+   "tool": "read_brief",
+   "input": {
+    "campaign_id": "campaign_10"
+   },
+   "output": "[prefetched into first message]"
+  },
+  {
+   "tool": "get_case_evidence",
+   "input": {},
+   "output": "[prefetched into first message: 6987 chars]"
+  },
+  {
+   "tool": "inspect_creative",
+   "input": {
+    "ad_id": "ad_46"
+   },
+   "output": "{\"ad_id\":\"ad_46\",\"ad_source\":\"campaign\",\"brand\":\"NVIDIA\",\"cta\":\"Learn more\",\"ad_copy\":\"Planning an AI factory? Read the NVIDIA DGX guide for an overview of the systems and infrastructure choices you’ll need to make.\",\"media_path\":\"media/nvidia/ai-factory-build-1713723466935127.jpg\",\"media\":\"image shown\"}"
+  },
+  {
+   "tool": "inspect_creative",
+   "input": {
+    "ad_id": "ad_47"
+   },
+   "output": "{\"ad_id\":\"ad_47\",\"ad_source\":\"campaign\",\"brand\":\"NVIDIA\",\"cta\":\"Download\",\"ad_copy\":\"Sizing your next AI deployment? Download the NVIDIA DGX guide to explore cost and capacity considerations for your infrastructure team.\",\"media_path\":\"media/nvidia/ai-factory-roi-1124811817134233.jpg\",\"media\":\"image shown\"}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 1
+   },
+   "output": "{\"ok\":true,\"warnings\":[]}"
+  }
+ ]
+}

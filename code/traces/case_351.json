@@ -1,0 +1,102 @@
+{
+ "case_id": "case_351",
+ "model": "gemini-3.1-flash-lite",
+ "model_calls": [
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 5417,
+   "output": 24,
+   "cache_read": 4072,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 3442,
+   "output": 491,
+   "cache_read": 6103,
+   "cache_write": 0
+  }
+ ],
+ "validation_rounds": [
+  {
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "plan": {
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_38",
+    "scope": {
+     "scope_id": "scope_865"
+    },
+    "allocation_usd": 155
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_38",
+    "scope": {
+     "scope_id": "scope_865"
+    },
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.91,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "invalid_estimate_rate",
+     "value": 6.06,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "scope_865",
+    "detail": "Scope 865 is the only eligible scope for the current request."
+   },
+   {
+    "source_id": "delivery_1642",
+    "detail": "Ad 38 in scope 865 has the lowest cost per outcome ($3.91) and meets the secondary limit (6.06% <= 8%)."
+   }
+  ],
+  "rationale": "Scope 865 is the only eligible scope for this request. Within this scope, ad_38 is the most efficient option with a cost per outcome of $3.91, well below the secondary limit of 8% for invalid estimate rates. The entire $155 budget is allocated to this high-performing combination."
+ },
+ "calls": [
+  {
+   "tool": "read_brief",
+   "input": {
+    "campaign_id": "campaign_08"
+   },
+   "output": "[prefetched into first message]"
+  },
+  {
+   "tool": "get_case_evidence",
+   "input": {},
+   "output": "[prefetched into first message: 10456 chars]"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "155.0 / 3.91"
+   },
+   "output": "{\"result\":39.64194373401534}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 1
+   },
+   "output": "{\"ok\":true,\"warnings\":[]}"
+  }
+ ]
+}

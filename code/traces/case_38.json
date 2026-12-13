@@ -1,0 +1,207 @@
+{
+ "case_id": "case_38",
+ "model": "gemini-3.5-flash-lite",
+ "model_calls": [
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 8080,
+   "output": 21,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 4058,
+   "output": 20,
+   "cache_read": 4062,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 2072,
+   "output": 25,
+   "cache_read": 6087,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 2137,
+   "output": 25,
+   "cache_read": 6080,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 2201,
+   "output": 41,
+   "cache_read": 6073,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 2399,
+   "output": 965,
+   "cache_read": 6068,
+   "cache_write": 0
+  }
+ ],
+ "validation_rounds": [
+  {
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "plan": {
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_67",
+    "scope": {
+     "scope_id": "scope_329"
+    },
+    "allocation_usd": 145
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_67",
+    "scope": {
+     "scope_id": "scope_329"
+    },
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 2.62,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "stock_related_cancellation_rate",
+     "value": 8.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_68",
+    "scope": {
+     "scope_id": "scope_329"
+    },
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.31,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "stock_related_cancellation_rate",
+     "value": 6.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "ad_67",
+     "ad_68"
+    ],
+    "varied": [
+     "ad copy and video asset"
+    ],
+    "held_fixed": [
+     "Greater London audience",
+     "mobile iOS YouTube in-feed placement"
+    ],
+    "decision_rule": "Test whether ad_68 can improve its cost per outcome while keeping cancellation rates <= 8%, or if ad_67's lower cost per outcome remains superior."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "delivery_814",
+    "detail": "ad_67 in scope_329 achieved 384 qualifying outcomes with $1007.36 spend ($2.62 cost per outcome)."
+   },
+   {
+    "source_id": "delivery_815",
+    "detail": "ad_68 in scope_329 achieved 304 qualifying outcomes with $1007.36 spend ($3.31 cost per outcome)."
+   },
+   {
+    "source_id": "secondary-report_883",
+    "detail": "ad_67 stock-related cancellation rate is 8.0% (82/1025), meeting the <=8% limit."
+   },
+   {
+    "source_id": "secondary-report_884",
+    "detail": "ad_68 stock-related cancellation rate is 6.0% (48/800), meeting the <=8% limit."
+   }
+  ],
+  "rationale": "Ad 67 achieves a lower cost per fulfilled featured multipack order ($2.62) than ad 68 ($3.31) in the eligible Greater London iOS YouTube in-feed scope (scope_329) while successfully meeting the secondary stock-related cancellation rate limit of 8% (at exactly 8.0%). Therefore, the entire $145 budget is allocated to ad 67 in scope_329."
+ },
+ "calls": [
+  {
+   "tool": "read_brief",
+   "input": {
+    "campaign_id": "campaign_15"
+   },
+   "output": "[prefetched into first message]"
+  },
+  {
+   "tool": "get_case_evidence",
+   "input": {},
+   "output": "[prefetched into first message: 6479 chars]"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "82 / 1025"
+   },
+   "output": "{\"result\":0.08}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "48 / 800"
+   },
+   "output": "{\"result\":0.06}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "1007.36 / 384"
+   },
+   "output": "{\"result\":2.6233333333333335}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "1007.36 / 304"
+   },
+   "output": "{\"result\":3.313684210526316}"
+  },
+  {
+   "tool": "compare_rates",
+   "input": {
+    "success_a": 82,
+    "n_b": 800,
+    "n_a": 1025,
+    "success_b": 48
+   },
+   "output": "{\"rate_a\":0.08,\"rate_b\":0.06,\"diff\":0.020000000000000004,\"ci95\":[-0.003381155221934499,0.0433811552219345],\"p_value\":0.09931014284704469,\"supports_difference\":false,\"note\":\"Small samples rarely support a winner; say so and propose a test instead of over-claiming.\"}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 1
+   },
+   "output": "{\"ok\":true,\"warnings\":[]}"
+  }
+ ]
+}

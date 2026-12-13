@@ -1,0 +1,131 @@
+{
+ "case_id": "case_209",
+ "model": "gemini-3.5-flash-lite",
+ "model_calls": [
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 8217,
+   "output": 22,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 2177,
+   "output": 821,
+   "cache_read": 6095,
+   "cache_write": 0
+  }
+ ],
+ "validation_rounds": [
+  {
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "plan": {
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_55",
+    "scope": {
+     "scope_id": "scope_425"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_54",
+    "scope": {
+     "scope_id": "scope_425"
+    },
+    "spend_usd": 425.46,
+    "qualifying_outcomes": 150,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 2.84,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "target_company_share_of_booked_demos",
+     "value": 77.5,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": ">=",
+     "limit": 80,
+     "meets_limit": false
+    }
+   },
+   {
+    "ad_variant_id": "ad_55",
+    "scope": {
+     "scope_id": "scope_425"
+    },
+    "spend_usd": 425.46,
+    "qualifying_outcomes": 114,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.73,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "target_company_share_of_booked_demos",
+     "value": 82.5,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": ">=",
+     "limit": 80,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "scope_425",
+    "detail": "Northeast scope eligibility is 1 and max_spend_usd is 130."
+   },
+   {
+    "source_id": "delivery_961",
+    "detail": "Ad ad_54 in scope_425 achieved cost per outcome of $2.84 but failed the secondary rate limit at 77.5% (< 80%)."
+   },
+   {
+    "source_id": "delivery_962",
+    "detail": "Ad ad_55 in scope_425 achieved cost per outcome of $3.73 and passed the secondary rate limit at 82.5% (>= 80%)."
+   }
+  ],
+  "rationale": "Ad_54 achieves a lower cost per outcome ($2.84 vs $3.73) but fails the secondary target company share limit of 80% (achieving 77.5%), making it ineligible. Ad_55 meets the secondary limit (82.5%) and qualifies for funding. Therefore, the entire available budget of $130 in scope_425 is allocated to ad_55."
+ },
+ "calls": [
+  {
+   "tool": "read_brief",
+   "input": {
+    "campaign_id": "campaign_12"
+   },
+   "output": "[prefetched into first message]"
+  },
+  {
+   "tool": "get_case_evidence",
+   "input": {},
+   "output": "[prefetched into first message: 7070 chars]"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "130 / 3.73"
+   },
+   "output": "{\"result\":34.852546916890084}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 1
+   },
+   "output": "{\"ok\":true,\"warnings\":[]}"
+  }
+ ]
+}

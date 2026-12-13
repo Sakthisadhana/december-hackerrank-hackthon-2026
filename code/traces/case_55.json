@@ -1,0 +1,177 @@
+{
+ "case_id": "case_55",
+ "model": "gemini-3.5-flash-lite",
+ "model_calls": [
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 8347,
+   "output": 20,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 2305,
+   "output": 20,
+   "cache_read": 6096,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 2366,
+   "output": 1211,
+   "cache_read": 6089,
+   "cache_write": 0
+  }
+ ],
+ "validation_rounds": [
+  {
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "plan": {
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_47",
+    "scope": {
+     "scope_id": "scope_338"
+    },
+    "allocation_usd": 60.0
+   }
+  ],
+  "unallocated_budget_usd": 60.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_47",
+    "scope": {
+     "scope_id": "scope_338"
+    },
+    "spend_usd": 316.95,
+    "qualifying_outcomes": 60,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.28,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "value": 5.31,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_46",
+    "scope": {
+     "scope_id": "scope_338"
+    },
+    "spend_usd": 266.9,
+    "qualifying_outcomes": 0,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": null,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "value": 5.52,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_46",
+    "element": "copy and call-to-action",
+    "proposed_change": "Test a revised headline and CTA focusing on direct ROI and download action, matching ad_47.",
+    "reference": "ad_46 copy: Planning an AI factory? Read the NVIDIA DGX guide... CTA: Learn more",
+    "reason": "ad_46 has a settled outcome count of zero in scope_338, meeting the account note condition for a follow-up creative test.",
+    "source_id": "delivery_828"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "ad_46 current",
+     "ad_46 revised creative test"
+    ],
+    "varied": [
+     "creative copy and CTA"
+    ],
+    "held_fixed": [
+     "audience (Northeast scope_338)",
+     "platform",
+     "placement",
+     "offer"
+    ],
+    "decision_rule": "Recommend follow-up test for ad_46 since current cohort count is zero. Switch allocation if the revised creative achieves confirmed outcomes and maintains failed guide delivery rate at or below 8%."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "scope_338",
+    "detail": "Eligible scope in Northeast with max_spend_usd 120.0."
+   },
+   {
+    "source_id": "delivery_828",
+    "detail": "ad_46 in scope_338 has 0 confirmed outcomes and confirmed secondary failed guide delivery rate of 5.52%."
+   },
+   {
+    "source_id": "delivery_829",
+    "detail": "ad_47 in scope_338 has 60 confirmed outcomes, $316.95 spend ($5.28 per outcome), and confirmed secondary failed guide delivery rate of 5.31%."
+   },
+   {
+    "source_id": "ad-limit_72",
+    "detail": "Effective ad limit for ad_47 in scope_338 is max_spend_usd 60.0."
+   }
+  ],
+  "rationale": "We allocate the maximum available budget of $60.0 to ad_47 in eligible scope_338, which successfully achieved confirmed outcomes at a strong cost per outcome of $5.28 while meeting the 8% failed guide delivery rate limit (5.31%). Ad_46 had 0 confirmed outcomes in this scope, satisfying the account note condition to recommend a follow-up creative test for ad_46. The remaining $60.0 is left unallocated because ad_47 is capped at $60.0 by its effective ad limit and scope_338 has a max spend of $120.0."
+ },
+ "calls": [
+  {
+   "tool": "read_brief",
+   "input": {
+    "campaign_id": "campaign_10"
+   },
+   "output": "[prefetched into first message]"
+  },
+  {
+   "tool": "get_case_evidence",
+   "input": {},
+   "output": "[prefetched into first message: 7480 chars]"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "30 / 565"
+   },
+   "output": "{\"result\":0.05309734513274336}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "40 / 725"
+   },
+   "output": "{\"result\":0.05517241379310345}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 1
+   },
+   "output": "{\"ok\":true,\"warnings\":[]}"
+  }
+ ]
+}

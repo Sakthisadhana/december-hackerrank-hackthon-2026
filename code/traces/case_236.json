@@ -1,0 +1,191 @@
+{
+ "case_id": "case_236",
+ "model": "gemini-3.1-flash-lite",
+ "model_calls": [
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 6743,
+   "output": 35,
+   "cache_read": 4075,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 5216,
+   "output": 966,
+   "cache_read": 10191,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 2162,
+   "output": 1060,
+   "cache_read": 14264,
+   "cache_write": 0
+  }
+ ],
+ "validation_rounds": [
+  {
+   "errors": [
+    "ad_13 in scope_1179: 130 exceeds ad limit 105.0 (ad-limit_626)"
+   ],
+   "warnings": []
+  },
+  {
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "plan": {
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_13",
+    "scope": {
+     "scope_id": "scope_1179"
+    },
+    "allocation_usd": 105
+   },
+   {
+    "ad_variant_id": "ad_12",
+    "scope": {
+     "scope_id": "scope_1179"
+    },
+    "allocation_usd": 25
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_13",
+    "scope": {
+     "scope_id": "scope_1179"
+    },
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.41,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "value": 7.84,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_12",
+    "scope": {
+     "scope_id": "scope_1179"
+    },
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.41,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "value": 6.52,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_13",
+    "element": "video opening",
+    "proposed_change": "Test an opening that highlights the pickup-time selection process earlier, as the 4s-7.8s segment (440 playbacks, 244 clicks) shows higher engagement than the initial 0s-3s segment (12736 playbacks, 114 clicks).",
+    "reference": "04:00-07:08"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "current opening",
+     "pickup-time selection opening"
+    ],
+    "varied": [
+     "opening scene"
+    ],
+    "held_fixed": [
+     "Seattle audience",
+     "copy",
+     "CTA",
+     "offer",
+     "placement"
+    ],
+    "decision_rule": "Switch if the edit lowers cost per first fulfilled app order and seven-day uninstalls stay at or below 10%."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "delivery_2097",
+    "detail": "Performance data for ad_13 in Seattle."
+   },
+   {
+    "source_id": "video-segment_451",
+    "detail": "High engagement (244 clicks) in the 4s-7.8s segment of ad_13."
+   },
+   {
+    "source_id": "secondary-report_2146",
+    "detail": "Uninstall rate for ad_13."
+   },
+   {
+    "source_id": "ad-limit_626",
+    "detail": "Ad limit for ad_13 in Seattle."
+   }
+  ],
+  "rationale": "Ad_13 and ad_12 have identical cost-per-outcome ($6.41) in Seattle. I have allocated $105 to ad_13 (the maximum allowed by its limit) and the remaining $25 to ad_12. Ad_13 is a video format suitable for the recommended creative test, which focuses on moving the high-engagement pickup-time selection segment to the opening."
+ },
+ "calls": [
+  {
+   "tool": "read_brief",
+   "input": {
+    "campaign_id": "campaign_03"
+   },
+   "output": "[prefetched into first message]"
+  },
+  {
+   "tool": "get_case_evidence",
+   "input": {},
+   "output": "[prefetched into first message: 14378 chars]"
+  },
+  {
+   "tool": "inspect_creative",
+   "input": {
+    "at_seconds": [
+     0,
+     3,
+     4,
+     7.8
+    ],
+    "ad_id": "ad_13"
+   },
+   "output": "{\"ad_id\":\"ad_13\",\"ad_source\":\"campaign\",\"brand\":\"Starbucks\",\"cta\":\"Install Now\",\"ad_copy\":\"On a tight break? Order in the Starbucks app and choose a pickup time at a participating store.\",\"media_path\":\"media/starbucks/scheduled-pickup-1094349916323568.mp4\",\"duration_s\":10.0,\"media\":\"video frames shown at seconds [0, 3, 4, 7.8]\"}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 1
+   },
+   "output": "{\"validation_errors\":[\"ad_13 in scope_1179: 130 exceeds ad limit 105.0 (ad-limit_626)\"]}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 2
+   },
+   "output": "{\"ok\":true,\"warnings\":[]}"
+  }
+ ]
+}

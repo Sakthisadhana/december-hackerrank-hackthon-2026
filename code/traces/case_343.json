@@ -1,0 +1,215 @@
+{
+ "case_id": "case_343",
+ "model": "gemini-3.1-flash-lite",
+ "model_calls": [
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 4620,
+   "output": 24,
+   "cache_read": 4070,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 4681,
+   "output": 24,
+   "cache_read": 4066,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 2709,
+   "output": 39,
+   "cache_read": 6092,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 2772,
+   "output": 36,
+   "cache_read": 6086,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 2845,
+   "output": 33,
+   "cache_read": 6079,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 2914,
+   "output": 34,
+   "cache_read": 6073,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 2986,
+   "output": 34,
+   "cache_read": 6067,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 3058,
+   "output": 695,
+   "cache_read": 6061,
+   "cache_write": 0
+  }
+ ],
+ "validation_rounds": [
+  {
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "plan": {
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_82",
+    "scope": {
+     "scope_id": "scope_500"
+    },
+    "allocation_usd": 160
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_81",
+    "scope": {
+     "scope_id": "scope_500"
+    },
+    "primary": {
+     "name": "net_value",
+     "value": 57.3,
+     "unit": "USD",
+     "status": "projected"
+    },
+    "secondary": {
+     "name": "substitution_rate",
+     "value": 8.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_82",
+    "scope": {
+     "scope_id": "scope_500"
+    },
+    "primary": {
+     "name": "net_value",
+     "value": 89.4,
+     "unit": "USD",
+     "status": "projected"
+    },
+    "secondary": {
+     "name": "substitution_rate",
+     "value": 7.23,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "ad-limit_755",
+    "detail": "Contribution for ad_81 is $6.10 per order."
+   },
+   {
+    "source_id": "ad-limit_757",
+    "detail": "Contribution for ad_82 is $9.40 per order."
+   },
+   {
+    "source_id": "delivery_1075",
+    "detail": "Historical outcomes for ad_81 in scope_500."
+   },
+   {
+    "source_id": "delivery_1076",
+    "detail": "Historical outcomes for ad_82 in scope_500."
+   }
+  ],
+  "rationale": "Ad 82 offers a higher projected net value ($89.40) compared to Ad 81 ($57.30) for the $160 reservation in Atlanta. Both ads meet the substitution rate limit of 10%."
+ },
+ "calls": [
+  {
+   "tool": "read_brief",
+   "input": {
+    "campaign_id": "campaign_18"
+   },
+   "output": "[prefetched into first message]"
+  },
+  {
+   "tool": "get_case_evidence",
+   "input": {},
+   "output": "[prefetched into first message: 8444 chars]"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "176 / 683.04"
+   },
+   "output": "{\"result\":0.2576715858514875}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "128 / 683.04"
+   },
+   "output": "{\"result\":0.1873975169829}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "floor(160 * 0.2576715858514875)"
+   },
+   "output": "{\"error\":\"unsupported expression\"}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "160 * 0.2576715858514875"
+   },
+   "output": "{\"result\":41.227453736238}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "160 * 0.1873975169829"
+   },
+   "output": "{\"result\":29.983602717264}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "(6.10 - 0.80) * 41 - 160"
+   },
+   "output": "{\"result\":57.29999999999998}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "(9.40 - 0.80) * 29 - 160"
+   },
+   "output": "{\"result\":89.39999999999998}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 1
+   },
+   "output": "{\"ok\":true,\"warnings\":[]}"
+  }
+ ]
+}

@@ -1,0 +1,213 @@
+{
+ "case_id": "case_57",
+ "model": "gemini-3.5-flash-lite",
+ "model_calls": [
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 8939,
+   "output": 34,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 3569,
+   "output": 23,
+   "cache_read": 5514,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 2098,
+   "output": 1362,
+   "cache_read": 7040,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 3588,
+   "output": 1275,
+   "cache_read": 7106,
+   "cache_write": 0
+  }
+ ],
+ "validation_rounds": [
+  {
+   "errors": [
+    "decision metric missing primary: {'ad_variant_id': 'ad_28', 'scope': {'scope_id': 'scope_1085'}, 'spend_usd': 428",
+    "decision metric missing secondary: {'ad_variant_id': 'ad_28', 'scope': {'scope_id': 'scope_1085'}, 'spend_usd': 428",
+    "decision metric missing primary: {'ad_variant_id': 'ad_29', 'scope': {'scope_id': 'scope_1085'}, 'spend_usd': 428",
+    "decision metric missing secondary: {'ad_variant_id': 'ad_29', 'scope': {'scope_id': 'scope_1085'}, 'spend_usd': 428"
+   ],
+   "warnings": []
+  },
+  {
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "plan": {
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_28",
+    "scope": {
+     "scope_id": "scope_1085"
+    },
+    "allocation_usd": 145.0
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_28",
+    "scope": {
+     "scope_id": "scope_1085"
+    },
+    "spend_usd": 428.28,
+    "qualifying_outcomes": 84,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.1,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "number_transfer_failure_rate",
+     "value": 6.67,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_29",
+    "scope": {
+     "scope_id": "scope_1085"
+    },
+    "spend_usd": 428.28,
+    "qualifying_outcomes": 68,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.3,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "number_transfer_failure_rate",
+     "value": 6.67,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_28",
+    "scope": {
+     "scope_id": "scope_1084"
+    },
+    "spend_usd": 404.44,
+    "qualifying_outcomes": null,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": null,
+     "unit": "USD",
+     "status": "unavailable"
+    },
+    "secondary": {
+     "name": "number_transfer_failure_rate",
+     "value": null,
+     "unit": "percent",
+     "status": "unavailable",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": null
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "ad_28",
+     "ad_29"
+    ],
+    "varied": [
+     "ad copy and media format (still vs video)"
+    ],
+    "held_fixed": [
+     "Dallas-Fort Worth audience",
+     "platform",
+     "placement"
+    ],
+    "decision_rule": "Test ad_28 versus ad_29 in scope_1085 to see if ad_28 maintains a lower cost per outcome while keeping the number transfer failure rate at or below 10%."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "delivery_1967",
+    "detail": "Reference extract delivery_1967 in scope_1084 for ad_28 has unavailable outcome and secondary data because it ran in an ineligible scope (eligible=0) with unconfirmed outcomes."
+   },
+   {
+    "source_id": "delivery_1964",
+    "detail": "Delivery of ad_28 in eligible scope_1085 achieved 84 qualifying outcomes at a cost per outcome of $5.10 and a transfer failure rate of 6.67% (meets limit <= 10%)."
+   },
+   {
+    "source_id": "delivery_1965",
+    "detail": "Delivery of ad_29 in eligible scope_1085 achieved 68 qualifying outcomes at a cost per outcome of $6.30 and a transfer failure rate of 6.67% (meets limit <= 10%)."
+   },
+   {
+    "source_id": "scope_1085",
+    "detail": "Only scope_1085 is eligible (eligible=1) for case_57 with a max spend USD of 145.0."
+   }
+  ],
+  "rationale": "The past report in scope_1084 (delivery_1967) is from an ineligible scope (eligible=0) with unavailable outcomes, so it does not provide a usable benchmark for this client. Budget should be spent entirely in the only eligible scope for Dallas-Fort Worth (scope_1085) on ad_28, which achieved the lowest cost per outcome ($5.10) while meeting the secondary transfer failure rate limit of 10%."
+ },
+ "calls": [
+  {
+   "tool": "read_brief",
+   "input": {
+    "campaign_id": "campaign_06"
+   },
+   "output": "[prefetched into first message]"
+  },
+  {
+   "tool": "get_case_evidence",
+   "input": {},
+   "output": "[prefetched into first message: 8898 chars]"
+  },
+  {
+   "tool": "sql_query",
+   "input": {
+    "sql": "SELECT * FROM delivery_report WHERE delivery_id = 'delivery_1967';"
+   },
+   "output": "{\"columns\":[\"delivery_id\",\"scope_id\",\"delivery_date\",\"impressions\",\"clicks\",\"interactions\",\"video_starts\",\"spend_usd\",\"ad_id\"],\"rows\":[[\"delivery_1967\",\"scope_1084\",\"2026-02-11\",26876,1044,1396,null,404.44,\"ad_28\"]],\"truncated\":false}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "428.28 / 84"
+   },
+   "output": "{\"result\":5.098571428571428}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 1
+   },
+   "output": "{\"validation_errors\":[\"decision metric missing primary: {'ad_variant_id': 'ad_28', 'scope': {'scope_id': 'scope_1085'}, 'spend_usd': 428\",\"decision metric missing secondary: {'ad_variant_id': 'ad_28', 'scope': {'scope_id': 'scope_1085'}, 'spend_usd': 428\",\"decision metric missing primary: {'ad_variant_id': 'ad_29', 'scope': {'scope_id': 'scope_1085'}, 'spend_usd': 428\",\"decision metric missing secondary: {'ad_variant_id': 'ad_29', 'scope': {'scope_id': 'scope_1085'}, 'spend_usd': 428\"]}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 2
+   },
+   "output": "{\"ok\":true,\"warnings\":[]}"
+  }
+ ]
+}

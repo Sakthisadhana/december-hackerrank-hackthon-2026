@@ -1,0 +1,164 @@
+{
+ "case_id": "case_395",
+ "model": "gemini-3.1-flash-lite",
+ "model_calls": [
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 7170,
+   "output": 22,
+   "cache_read": 4076,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 3142,
+   "output": 22,
+   "cache_read": 8145,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 3190,
+   "output": 985,
+   "cache_read": 8138,
+   "cache_write": 0
+  }
+ ],
+ "validation_rounds": [
+  {
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "plan": {
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_86",
+    "scope": {
+     "scope_id": "scope_530"
+    },
+    "allocation_usd": 120
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_85",
+    "scope": {
+     "scope_id": "scope_530"
+    },
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.74,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_order_delivery_failure_rate",
+     "value": 11.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": false
+    }
+   },
+   {
+    "ad_variant_id": "ad_86",
+    "scope": {
+     "scope_id": "scope_530"
+    },
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.3,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_order_delivery_failure_rate",
+     "value": 8.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": null,
+    "element": "creative concept",
+    "proposed_change": "Test a new creative that combines the apparel imagery of ad_85 with the successful messaging or offer structure of ad_86 to improve cost efficiency while maintaining the low failure rate.",
+    "reference": "ad_85 (apparel) vs ad_86 (home/pet)",
+    "reason": "ad_85 is more cost-efficient but fails the secondary limit; ad_86 passes the limit but is more expensive.",
+    "source_id": "delivery_1121"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "ad_86_variant",
+     "new_creative_variant"
+    ],
+    "varied": [
+     "creative imagery/copy"
+    ],
+    "held_fixed": [
+     "scope_530",
+     "audience",
+     "placement"
+    ],
+    "decision_rule": "Switch to the new creative if it achieves a cost per outcome lower than $5.30 while keeping the first-order delivery failure rate at or below 10%."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "delivery_1121",
+    "detail": "ad_85 in scope_530 has a cost per outcome of $3.74 but an 11% failure rate, exceeding the 10% limit."
+   },
+   {
+    "source_id": "delivery_1122",
+    "detail": "ad_86 in scope_530 has a cost per outcome of $5.30 and an 8% failure rate, meeting the 10% limit."
+   }
+  ],
+  "rationale": "ad_85 is more cost-efficient but fails the 10% delivery failure rate limit. ad_86 is the only eligible ad in scope_530 that meets the secondary limit, so it is the only viable option for the $120 allocation. A test is proposed to optimize the creative to lower the cost per outcome while maintaining the failure rate."
+ },
+ "calls": [
+  {
+   "tool": "read_brief",
+   "input": {
+    "campaign_id": "campaign_19"
+   },
+   "output": "[prefetched into first message]"
+  },
+  {
+   "tool": "get_case_evidence",
+   "input": {},
+   "output": "[prefetched into first message: 16192 chars]"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "143 / 1300"
+   },
+   "output": "{\"result\":0.11}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "104 / 1300"
+   },
+   "output": "{\"result\":0.08}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 1
+   },
+   "output": "{\"ok\":true,\"warnings\":[]}"
+  }
+ ]
+}

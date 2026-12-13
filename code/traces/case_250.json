@@ -1,0 +1,141 @@
+{
+ "case_id": "case_250",
+ "model": "gemini-3.1-flash-lite",
+ "model_calls": [
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 4688,
+   "output": 972,
+   "cache_read": 4070,
+   "cache_write": 0
+  }
+ ],
+ "validation_rounds": [
+  {
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "plan": {
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_161",
+    "scope": {
+     "scope_id": "scope_175"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_161",
+    "scope": {
+     "scope_id": "scope_175"
+    },
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.88,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "qualified_demo_no_show_rate",
+     "value": 19.09,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 20,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_54",
+    "scope": {
+     "scope_id": "scope_175"
+    },
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 8.82,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "qualified_demo_no_show_rate",
+     "value": 18.75,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 20,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_161",
+    "element": "ad copy and CTA",
+    "proposed_change": "Keep the opening line 'See which team owns a charge before your next AI-spend review.' and the 'See Details' CTA, as they significantly improved performance compared to the control (ad_54).",
+    "reference": "ad_161 copy and CTA"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_250",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "opening line",
+     "CTA"
+    ],
+    "held_fixed": [
+     "audience",
+     "platform",
+     "placement",
+     "media asset",
+     "offer"
+    ],
+    "finding": "The treatment (ad_161) significantly outperformed the control (ad_54) in cost per attended qualified demo ($3.88 vs $8.82) while maintaining a no-show rate (19.09%) below the 20% limit."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "ab-test_250",
+    "detail": "Completed A/B test comparing ad_54 and ad_161."
+   },
+   {
+    "source_id": "delivery_597",
+    "detail": "Performance data for ad_161 in scope_175."
+   },
+   {
+    "source_id": "delivery_596",
+    "detail": "Performance data for ad_54 in scope_175."
+   }
+  ],
+  "rationale": "Ad 161 demonstrated superior performance in cost per attended qualified demo compared to ad 54, while remaining within the secondary no-show rate limit. Given the budget of $130, I have allocated the full amount to ad 161 in the eligible Northeast scope (scope_175) to maximize outcomes."
+ },
+ "calls": [
+  {
+   "tool": "read_brief",
+   "input": {
+    "campaign_id": "campaign_12"
+   },
+   "output": "[prefetched into first message]"
+  },
+  {
+   "tool": "get_case_evidence",
+   "input": {},
+   "output": "[prefetched into first message: 9026 chars]"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 1
+   },
+   "output": "{\"ok\":true,\"warnings\":[]}"
+  }
+ ]
+}

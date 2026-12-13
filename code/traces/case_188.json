@@ -1,0 +1,192 @@
+{
+ "case_id": "case_188",
+ "model": "gemini-3.5-flash-lite",
+ "model_calls": [
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 9250,
+   "output": 106,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 2873,
+   "output": 1266,
+   "cache_read": 8110,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 2138,
+   "output": 1067,
+   "cache_read": 10140,
+   "cache_write": 0
+  }
+ ],
+ "validation_rounds": [
+  {
+   "errors": [
+    "analyzed comparison None is not a visible completed test"
+   ],
+   "warnings": []
+  },
+  {
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "plan": {
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_34",
+    "scope": {
+     "scope_id": "scope_1156"
+    },
+    "allocation_usd": 118.0
+   }
+  ],
+  "unallocated_budget_usd": 32.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_34",
+    "scope": {
+     "scope_id": "scope_1156"
+    },
+    "spend_usd": 539.52,
+    "qualifying_outcomes": 128,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.21,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_case_return_rate",
+     "value": 7.55,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_33",
+    "scope": {
+     "scope_id": "scope_1156"
+    },
+    "spend_usd": 539.52,
+    "qualifying_outcomes": 128,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.21,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_case_return_rate",
+     "value": 8.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_34",
+    "element": "image render",
+    "proposed_change": "Keep the single accepted render showing a real hand holding the dark-red Stack Leatherette case with the visible camera cutout and single colorway.",
+    "reference": "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-03.jpg",
+    "reason": "Ad-limit specification requires exactly one image showing a real hand holding the dark-red case with the visible camera cutout, rejecting multi-colorway covers.",
+    "source_id": "ad-limit_662"
+   }
+  ],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "scope_1156",
+    "detail": "Eligible Mumbai mobile placement scope with a max spend of $150.0."
+   },
+   {
+    "source_id": "ad-limit_662",
+    "detail": "Ad limit for ad_34 specifying a max spend of $118.0 and requiring a single image of a real hand holding the dark-red case with visible camera cutout."
+   },
+   {
+    "source_id": "delivery_2066",
+    "detail": "Delivery record for ad_34 showing 128 confirmed qualifying outcomes and a 7.55% return rate."
+   },
+   {
+    "source_id": "delivery_2065",
+    "detail": "Delivery record for ad_33 showing 128 confirmed qualifying outcomes and an 8.00% return rate."
+   }
+  ],
+  "rationale": "Ad 34 is funded up to its effective ad limit of $118.0 in the eligible Mumbai mobile scope (scope_1156) because it satisfies the primary cost-per-outcome objective ($4.21) and meets the secondary return rate limit of 7.55% (<=10%), while adhering strictly to the required creative render specifications. Ad 33 is not funded due to its lower effective limit and slightly higher return rate (8.00%). The remaining $32.0 of the $150.0 budget is left unallocated as no other eligible, passing ads have remaining capacity."
+ },
+ "calls": [
+  {
+   "tool": "read_brief",
+   "input": {
+    "campaign_id": "campaign_07"
+   },
+   "output": "[prefetched into first message]"
+  },
+  {
+   "tool": "get_case_evidence",
+   "input": {},
+   "output": "[prefetched into first message: 9147 chars]"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "539.52 / 128"
+   },
+   "output": "{\"result\":4.215}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "32 / 400"
+   },
+   "output": "{\"result\":0.08}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "32 / 424"
+   },
+   "output": "{\"result\":0.07547169811320754}"
+  },
+  {
+   "tool": "inspect_creative",
+   "input": {
+    "ad_id": "ad_34"
+   },
+   "output": "{\"ad_id\":\"ad_34\",\"ad_source\":\"campaign\",\"brand\":\"DailyObjects\",\"cta\":null,\"ad_copy\":\"Find the Stack Leatherette case for your phone model and pick the colour that suits you.\",\"media_path\":\"media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-03.jpg\",\"media\":\"image shown\"}"
+  },
+  {
+   "tool": "inspect_creative",
+   "input": {
+    "ad_id": "ad_33"
+   },
+   "output": "{\"ad_id\":\"ad_33\",\"ad_source\":\"campaign\",\"brand\":\"DailyObjects\",\"cta\":null,\"ad_copy\":\"Find the Stack Leatherette case for your phone model and pick the colour that suits you.\",\"media_path\":\"media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-01.jpg\\nmedia/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-02.jpg\\nmedia/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-03.jpg\\nmedia/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-04.jpg\\nmedia/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-05.jpg\\nmedia/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-06.jpg\\nmedia/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-07.jpg\\nmedia/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-08.jpg\",\"media\":\"file missing\"}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 1
+   },
+   "output": "{\"validation_errors\":[\"analyzed comparison None is not a visible completed test\"]}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 2
+   },
+   "output": "{\"ok\":true,\"warnings\":[]}"
+  }
+ ]
+}

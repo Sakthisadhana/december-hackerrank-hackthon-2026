@@ -1,0 +1,191 @@
+{
+ "case_id": "case_397",
+ "model": "gemini-3.1-flash-lite",
+ "model_calls": [
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 5839,
+   "output": 22,
+   "cache_read": 4073,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 7312,
+   "output": 22,
+   "cache_read": 8152,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 5663,
+   "output": 1149,
+   "cache_read": 14269,
+   "cache_write": 0
+  }
+ ],
+ "validation_rounds": [
+  {
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "plan": {
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_208",
+    "scope": {
+     "scope_id": "scope_1277"
+    },
+    "allocation_usd": 160
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_208",
+    "scope": {
+     "scope_id": "scope_1277"
+    },
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.84,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "featured_bar_substitution_rate",
+     "value": 6.52,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_209",
+    "scope": {
+     "scope_id": "scope_1277"
+    },
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 10.55,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "featured_bar_substitution_rate",
+     "value": 7.41,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_208",
+    "element": "video opening",
+    "proposed_change": "Test an opening that features the Salted Caramel Creme wrapper more prominently, as the current 15s ad (ad_208) is more cost-effective than the 6s ad (ad_209) but could potentially be optimized for faster flavor recognition.",
+    "reference": "00:01"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_397",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "ad duration and creative presentation"
+    ],
+    "held_fixed": [
+     "audience",
+     "placement",
+     "offer",
+     "destination",
+     "CTA"
+    ],
+    "finding": "The 15s ad (ad_208) achieved a lower cost per retained order ($7.84) compared to the 6s ad (ad_209, $10.55). Both met the substitution rate limit."
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "current ad_208",
+     "ad_208 with flavor-first opening"
+    ],
+    "varied": [
+     "opening scene"
+    ],
+    "held_fixed": [
+     "audience",
+     "placement",
+     "offer",
+     "destination",
+     "CTA"
+    ],
+    "decision_rule": "Switch if the flavor-first edit lowers the cost per retained order while keeping the substitution rate at or below 10%."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "delivery_2232",
+    "detail": "Performance data for ad_208."
+   },
+   {
+    "source_id": "delivery_2233",
+    "detail": "Performance data for ad_209."
+   },
+   {
+    "source_id": "ab-test_397",
+    "detail": "Completed A/B test comparing ad_208 and ad_209."
+   },
+   {
+    "source_id": "ad_208",
+    "detail": "Creative details for ad_208."
+   }
+  ],
+  "rationale": "Ad_208 is more cost-effective than ad_209 ($7.84 vs $10.55 per retained order) and both meet the substitution rate limit. Therefore, ad_208 is recommended for the full budget allocation. A follow-up test is proposed to optimize the opening of ad_208 for better flavor recognition."
+ },
+ "calls": [
+  {
+   "tool": "read_brief",
+   "input": {
+    "campaign_id": "campaign_27"
+   },
+   "output": "[prefetched into first message]"
+  },
+  {
+   "tool": "get_case_evidence",
+   "input": {},
+   "output": "[prefetched into first message: 12005 chars]"
+  },
+  {
+   "tool": "inspect_creative",
+   "input": {
+    "ad_id": "ad_208"
+   },
+   "output": "{\"ad_id\":\"ad_208\",\"ad_source\":\"campaign\",\"brand\":\"Hershey’s\",\"cta\":\"Shop Now\",\"ad_copy\":\"Check which featured HERSHEY’S Creme Bars are available at a participating retailer.\",\"media_path\":\"media/hersheys/creme-bars-15s-1419606686685883.mp4\",\"duration_s\":15.0,\"media\":\"video frames shown at seconds [0, 1, 3, 5, 8]\"}"
+  },
+  {
+   "tool": "inspect_creative",
+   "input": {
+    "ad_id": "ad_209"
+   },
+   "output": "{\"ad_id\":\"ad_209\",\"ad_source\":\"campaign\",\"brand\":\"Hershey’s\",\"cta\":\"Shop Now\",\"ad_copy\":\"Check which featured HERSHEY’S Creme Bars are available at a participating retailer.\",\"media_path\":\"media/hersheys/creme-bars-6s-1071196952278470.mp4\",\"duration_s\":6.0,\"media\":\"video frames shown at seconds [0, 1, 3, 5]\"}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 1
+   },
+   "output": "{\"ok\":true,\"warnings\":[]}"
+  }
+ ]
+}

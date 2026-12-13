@@ -1,0 +1,141 @@
+{
+ "case_id": "case_231",
+ "model": "gemini-3.1-flash-lite",
+ "model_calls": [
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 4304,
+   "output": 20,
+   "cache_read": 4069,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 2315,
+   "output": 20,
+   "cache_read": 6097,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 2361,
+   "output": 683,
+   "cache_read": 6090,
+   "cache_write": 0
+  }
+ ],
+ "validation_rounds": [
+  {
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "plan": {
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_25",
+    "scope": {
+     "scope_id": "scope_438"
+    },
+    "allocation_usd": 140
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_24",
+    "scope": {
+     "scope_id": "scope_438"
+    },
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.99,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "value": 9,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": false
+    }
+   },
+   {
+    "ad_variant_id": "ad_25",
+    "scope": {
+     "scope_id": "scope_438"
+    },
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.23,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "value": 6,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "secondary-report_1049",
+    "detail": "Ad 24 failed guide delivery rate is 9% (18/200), exceeding the 8% limit."
+   },
+   {
+    "source_id": "secondary-report_1050",
+    "detail": "Ad 25 failed guide delivery rate is 6% (12/200), meeting the 8% limit."
+   },
+   {
+    "source_id": "delivery_981",
+    "detail": "Ad 25 is eligible and confirmed to meet the secondary metric limit."
+   }
+  ],
+  "rationale": "Ad 24 is excluded because its failed guide delivery rate (9%) exceeds the 8% limit. Ad 25 is the only eligible creative that meets the secondary metric limit (6%), so the entire $140 budget is allocated to it."
+ },
+ "calls": [
+  {
+   "tool": "read_brief",
+   "input": {
+    "campaign_id": "campaign_05"
+   },
+   "output": "[prefetched into first message]"
+  },
+  {
+   "tool": "get_case_evidence",
+   "input": {},
+   "output": "[prefetched into first message: 7449 chars]"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "18 / 200"
+   },
+   "output": "{\"result\":0.09}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "12 / 200"
+   },
+   "output": "{\"result\":0.06}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 1
+   },
+   "output": "{\"ok\":true,\"warnings\":[]}"
+  }
+ ]
+}

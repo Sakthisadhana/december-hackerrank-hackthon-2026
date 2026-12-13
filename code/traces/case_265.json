@@ -1,0 +1,197 @@
+{
+ "case_id": "case_265",
+ "model": "gemini-3.1-flash-lite",
+ "model_calls": [
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 5198,
+   "output": 27,
+   "cache_read": 4072,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 3227,
+   "output": 25,
+   "cache_read": 6102,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 3290,
+   "output": 27,
+   "cache_read": 6095,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 3355,
+   "output": 1127,
+   "cache_read": 6089,
+   "cache_write": 0
+  }
+ ],
+ "validation_rounds": [
+  {
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "plan": {
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_33",
+    "scope": {
+     "scope_id": "scope_808"
+    },
+    "allocation_usd": 75
+   },
+   {
+    "ad_variant_id": "ad_34",
+    "scope": {
+     "scope_id": "scope_809"
+    },
+    "allocation_usd": 35
+   }
+  ],
+  "unallocated_budget_usd": 40,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_33",
+    "scope": {
+     "scope_id": "scope_808"
+    },
+    "spend_usd": 554.58,
+    "qualifying_outcomes": 180,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.08,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_case_return_rate",
+     "value": 7.55,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_34",
+    "scope": {
+     "scope_id": "scope_808"
+    },
+    "spend_usd": 554.58,
+    "qualifying_outcomes": 126,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.4,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_case_return_rate",
+     "value": 8.51,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_34",
+    "scope": {
+     "scope_id": "scope_809"
+    },
+    "spend_usd": 589.23,
+    "qualifying_outcomes": 99,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.95,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_case_return_rate",
+     "value": 7.76,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "delivery_1558",
+    "detail": "Ad 33 in Mumbai (scope_808) had 180 outcomes at $3.08 cost per outcome."
+   },
+   {
+    "source_id": "delivery_1559",
+    "detail": "Ad 34 in Delhi NCR (scope_809) had 99 outcomes at $5.95 cost per outcome."
+   },
+   {
+    "source_id": "secondary-report_1626",
+    "detail": "Ad 34 in Mumbai had 8.51% return rate."
+   },
+   {
+    "source_id": "secondary-report_1627",
+    "detail": "Ad 33 in Mumbai had 7.55% return rate."
+   },
+   {
+    "source_id": "secondary-report_1628",
+    "detail": "Ad 34 in Delhi NCR had 7.76% return rate."
+   }
+  ],
+  "rationale": "Ad 33 is the most efficient performer in Mumbai (scope_808) with a cost per outcome of $3.08, well below the performance of ad 34. In Delhi NCR (scope_809), only ad 34 has delivery history and meets the return rate limit. Allocations are set to the maximum available spend in these scopes to maximize retained orders within the $150 budget."
+ },
+ "calls": [
+  {
+   "tool": "read_brief",
+   "input": {
+    "campaign_id": "campaign_07"
+   },
+   "output": "[prefetched into first message]"
+  },
+  {
+   "tool": "get_case_evidence",
+   "input": {},
+   "output": "[prefetched into first message: 9159 chars]"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "108 / 1431 * 100"
+   },
+   "output": "{\"result\":7.547169811320755}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "36 / 423 * 100"
+   },
+   "output": "{\"result\":8.51063829787234}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "162 / 2088 * 100"
+   },
+   "output": "{\"result\":7.758620689655173}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 1
+   },
+   "output": "{\"ok\":true,\"warnings\":[]}"
+  }
+ ]
+}

@@ -1,0 +1,173 @@
+{
+ "case_id": "case_296",
+ "model": "gemini-3.1-flash-lite",
+ "model_calls": [
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 3700,
+   "output": 31,
+   "cache_read": 4067,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 3758,
+   "output": 31,
+   "cache_read": 4062,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 3816,
+   "output": 41,
+   "cache_read": 4057,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 3894,
+   "output": 41,
+   "cache_read": 4053,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 3972,
+   "output": 736,
+   "cache_read": 4048,
+   "cache_write": 0
+  }
+ ],
+ "validation_rounds": [
+  {
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "plan": {
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_124",
+    "scope": {
+     "scope_id": "scope_1402"
+    },
+    "allocation_usd": 155
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_123",
+    "scope": {
+     "scope_id": "scope_1402"
+    },
+    "primary": {
+     "name": "net_value",
+     "value": 459.27,
+     "unit": "USD",
+     "status": "projected"
+    },
+    "secondary": {
+     "name": "coastal_collection_return_rate",
+     "value": 5.13,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_124",
+    "scope": {
+     "scope_id": "scope_1402"
+    },
+    "primary": {
+     "name": "net_value",
+     "value": 527.52,
+     "unit": "USD",
+     "status": "projected"
+    },
+    "secondary": {
+     "name": "coastal_collection_return_rate",
+     "value": 4.17,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "outcome-report_5040",
+    "detail": "Confirmed 240 fulfilled orders for ad_123."
+   },
+   {
+    "source_id": "outcome-report_5042",
+    "detail": "Confirmed 192 fulfilled orders for ad_124."
+   },
+   {
+    "source_id": "secondary-report_2413",
+    "detail": "Confirmed 5.13% return rate for ad_123."
+   },
+   {
+    "source_id": "secondary-report_2414",
+    "detail": "Confirmed 4.17% return rate for ad_124."
+   }
+  ],
+  "rationale": "Ad_124 provides a higher net contribution per unit ($25 vs $18) and a lower return rate (4.17% vs 5.13%), both well within the 8% limit. Allocating the full $155 to ad_124 maximizes the projected net value."
+ },
+ "calls": [
+  {
+   "tool": "read_brief",
+   "input": {
+    "campaign_id": "campaign_26"
+   },
+   "output": "[prefetched into first message]"
+  },
+  {
+   "tool": "get_case_evidence",
+   "input": {},
+   "output": "[prefetched into first message: 5467 chars]"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "(240 * 18) - 1090.08"
+   },
+   "output": "{\"result\":3229.92}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "(192 * 25) - 1090.08"
+   },
+   "output": "{\"result\":3709.92}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "(240 / 1090.08) * 155 * 18 - 155"
+   },
+   "output": "{\"result\":459.26684280052837}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "(192 / 1090.08) * 155 * 25 - 155"
+   },
+   "output": "{\"result\":527.5187142228094}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 1
+   },
+   "output": "{\"ok\":true,\"warnings\":[]}"
+  }
+ ]
+}

@@ -1,0 +1,165 @@
+{
+ "case_id": "case_222",
+ "model": "gemini-3.5-flash-lite",
+ "model_calls": [
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 8769,
+   "output": 30,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 2723,
+   "output": 29,
+   "cache_read": 6098,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 2781,
+   "output": 1026,
+   "cache_read": 6091,
+   "cache_write": 0
+  }
+ ],
+ "validation_rounds": [
+  {
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "plan": {
+  "allocations_json": [],
+  "unallocated_budget_usd": 125,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_159",
+    "scope": {
+     "scope_id": "scope_171"
+    },
+    "primary": {
+     "name": "net_value",
+     "value": 2845.38,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_delivery_rate",
+     "value": null,
+     "unit": "percent",
+     "status": "pending",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": null
+    }
+   },
+   {
+    "ad_variant_id": "ad_50",
+    "scope": {
+     "scope_id": "scope_171"
+    },
+    "primary": {
+     "name": "net_value",
+     "value": 1441.38,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_delivery_rate",
+     "value": 7.14,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_159",
+    "element": "caption opening",
+    "proposed_change": "Apply the creative edit opening with 'Check when the Cozy Cottage playset can arrive before ordering.' once secondary metric results settle.",
+    "reference": "ad_copy of ad_159",
+    "reason": "Yields higher outcomes (138 vs 84) and higher net contribution ($2,845.38 vs $1,441.38), but secondary rate is currently pending.",
+    "source_id": "ad_159"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_222",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "added opening line to ad copy checking delivery before ordering"
+    ],
+    "held_fixed": [
+     "audience eligibility",
+     "platform and placement",
+     "delivery dates",
+     "media asset",
+     "offer",
+     "original body copy",
+     "CTA label",
+     "total arm spend"
+    ],
+    "finding": "Arm B (ad_159) achieved 138 confirmed outcomes ($2,845.38 net value) compared to 84 outcomes ($1,441.38 net value) for Arm A (ad_50), but Arm B's secondary late gift delivery rate is pending (settles on 2026-12-23)."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "delivery_591",
+    "detail": "Delivery record for ad_159 in scope_171 showing 138 confirmed outcomes and pending secondary status settling on 2026-12-23."
+   },
+   {
+    "source_id": "delivery_590",
+    "detail": "Delivery record for ad_50 in scope_171 showing 84 confirmed outcomes and confirmed secondary late gift delivery rate of 7.14%."
+   },
+   {
+    "source_id": "ab-test_222",
+    "detail": "Completed A/B test comparing control ad_50 and treatment ad_159 in Northeast on 2026-12-05."
+   }
+  ],
+  "rationale": "Although ad_159 (treatment with the creative edit) delivers superior net value ($2,845.38 vs $1,441.38), its secondary late gift delivery rate is pending and does not settle until 2026-12-23 (after the decision deadline of 2026-12-22). Per decision rules, a pending secondary result cannot establish a pass for today's allocation, so no budget is allocated to scope_171 today. The team should wait for the secondary results to settle before applying the creative edit permanently."
+ },
+ "calls": [
+  {
+   "tool": "read_brief",
+   "input": {
+    "campaign_id": "campaign_11"
+   },
+   "output": "[prefetched into first message]"
+  },
+  {
+   "tool": "get_case_evidence",
+   "input": {},
+   "output": "[prefetched into first message: 8798 chars]"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "138 * 26.0 - 742.62"
+   },
+   "output": "{\"result\":2845.38}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "84 * 26.0 - 742.62"
+   },
+   "output": "{\"result\":1441.38}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 1
+   },
+   "output": "{\"ok\":true,\"warnings\":[]}"
+  }
+ ]
+}

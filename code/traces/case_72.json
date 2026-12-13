@@ -1,0 +1,150 @@
+{
+ "case_id": "case_72",
+ "model": "gemini-3.5-flash-lite",
+ "model_calls": [
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 11345,
+   "output": 21,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 2412,
+   "output": 1008,
+   "cache_read": 10176,
+   "cache_write": 0
+  }
+ ],
+ "validation_rounds": [
+  {
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "plan": {
+  "allocations_json": [],
+  "unallocated_budget_usd": 120,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_85",
+    "scope": {
+     "scope_id": "scope_1097"
+    },
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.23,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_order_delivery_failure_rate",
+     "value": 6.25,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_86",
+    "scope": {
+     "scope_id": "scope_1097"
+    },
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.46,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_order_delivery_failure_rate",
+     "value": 6.9,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": null,
+    "element": "offer highlight and value proposition",
+    "proposed_change": "Incorporate explicit first-order discount percentage and free delivery highlights inspired by Meesho ad_91.",
+    "reference": "ad_91 copy: 'Get up to 35% off on your first order! Also enjoy 🚚 Free Delivery 💸 Cash-on-delivery ↩️ Easy returns'",
+    "reason": "Peer benchmark delivery_1984 achieved strong engagement, demonstrating that clear callouts of first-order discount percentages and delivery perks resonate well with the target audience.",
+    "source_id": "delivery_1984"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "current Flipkart ad_85",
+     "Meesho-inspired creative variant"
+    ],
+    "varied": [
+     "first-order discount percentage callout and delivery perks in copy"
+    ],
+    "held_fixed": [
+     "Hyderabad audience (scope_1097)",
+     "Facebook feed placement",
+     "mobile iOS environment"
+    ],
+    "decision_rule": "Switch if the new creative variant lowers the cost per first paid delivered eligible app order while keeping the first-order delivery failure rate at or below 10%."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "delivery_1984",
+    "detail": "Meesho peer reference extract in Hyderabad showing 7,868 interactions and 154 confirmed outcomes at a $9.01 cost per outcome."
+   },
+   {
+    "source_id": "scope_1097",
+    "detail": "Eligible scope in Hyderabad with a max spend of $120."
+   },
+   {
+    "source_id": "ad_85",
+    "detail": "Flipkart campaign ad running in scope_1097 with confirmed cost per outcome of $5.23 and failure rate of 6.25%."
+   },
+   {
+    "source_id": "ad_91",
+    "detail": "Meesho peer ad featuring clear discount and delivery benefit highlights."
+   }
+  ],
+  "rationale": "No client spend makes sense for rollout in scope_1097 because the scope's eligible campaign ads have already completed their historical delivery runs and the request budget of $120 is fully preserved as unallocated pending future tests. Meesho's engagement target can be set around 2.5% to 3.0% engagement rate (derived from 7,868 interactions over 312,970 impressions in delivery_1984). We propose testing a creative variant incorporating clear discount and delivery benefit callouts inspired by peer ad_91."
+ },
+ "calls": [
+  {
+   "tool": "read_brief",
+   "input": {
+    "campaign_id": "campaign_19"
+   },
+   "output": "[prefetched into first message]"
+  },
+  {
+   "tool": "get_case_evidence",
+   "input": {},
+   "output": "[prefetched into first message: 16470 chars]"
+  },
+  {
+   "tool": "inspect_creative",
+   "input": {
+    "ad_id": "ad_91"
+   },
+   "output": "{\"ad_id\":\"ad_91\",\"ad_source\":\"peer\",\"brand\":\"Meesho\",\"cta\":\"Shop Now\",\"ad_copy\":\"Another reason to try Meesho? 🤩 Get up to 35% off on your first order! Also enjoy 🚚 Free Delivery 💸 Cash-on-delivery ↩️ Easy returns\",\"media_path\":\"media/meesho/first-order-offer-953573607005202.jpg\",\"media\":\"image shown\"}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 1
+   },
+   "output": "{\"ok\":true,\"warnings\":[]}"
+  }
+ ]
+}

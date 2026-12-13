@@ -1,0 +1,194 @@
+{
+ "case_id": "case_332",
+ "model": "gemini-3.1-flash-lite",
+ "model_calls": [
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 4212,
+   "output": 23,
+   "cache_read": 4069,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 4272,
+   "output": 23,
+   "cache_read": 4064,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 2301,
+   "output": 24,
+   "cache_read": 6090,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 2365,
+   "output": 25,
+   "cache_read": 6083,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 2429,
+   "output": 940,
+   "cache_read": 6076,
+   "cache_write": 0
+  }
+ ],
+ "validation_rounds": [
+  {
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "plan": {
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_46",
+    "scope": {
+     "scope_id": "scope_1411"
+    },
+    "allocation_usd": 70
+   }
+  ],
+  "unallocated_budget_usd": 50,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_46",
+    "scope": {
+     "scope_id": "scope_1411"
+    },
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.83,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "value": 3.03,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_47",
+    "scope": {
+     "scope_id": "scope_1412"
+    },
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.45,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "value": 5.26,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_47",
+    "element": "sizing guide",
+    "proposed_change": "Explicitly show the audience in the sizing guide to improve relevance.",
+    "reference": "Draft creative question: 'should the sizing guide show its audience more explicitly?'"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "current ad_47",
+     "ad_47 with explicit audience sizing guide"
+    ],
+    "varied": [
+     "sizing guide content"
+    ],
+    "held_fixed": [
+     "audience",
+     "placement",
+     "offer"
+    ],
+    "decision_rule": "Switch to the new variant if it lowers the cost per unique confirmed AI factory guide download while keeping the failed_guide_delivery_rate at or below 8%."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "delivery_2416",
+    "detail": "Ad 46 performance in scope 1411."
+   },
+   {
+    "source_id": "delivery_2417",
+    "detail": "Ad 47 performance in scope 1412."
+   },
+   {
+    "source_id": "ad-limit_546",
+    "detail": "Effective ad limit for ad 46 in scope 1411."
+   }
+  ],
+  "rationale": "Ad 46 is the most efficient performer with a cost per outcome of $4.83, well below the $6.45 cost of ad 47. I have allocated the maximum allowed $70 to ad 46 in scope 1411. The remaining $50 of the $120 budget is unallocated because ad 47 is less efficient and the shared cap is tight. A test is proposed to evaluate if explicitly showing the audience in the sizing guide improves ad 47's performance."
+ },
+ "calls": [
+  {
+   "tool": "read_brief",
+   "input": {
+    "campaign_id": "campaign_10"
+   },
+   "output": "[prefetched into first message]"
+  },
+  {
+   "tool": "get_case_evidence",
+   "input": {},
+   "output": "[prefetched into first message: 6950 chars]"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "464.12 / 96"
+   },
+   "output": "{\"result\":4.834583333333334}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "464.12 / 72"
+   },
+   "output": "{\"result\":6.446111111111112}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "4 / 132 * 100"
+   },
+   "output": "{\"result\":3.0303030303030303}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "20 / 380 * 100"
+   },
+   "output": "{\"result\":5.263157894736842}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 1
+   },
+   "output": "{\"ok\":true,\"warnings\":[]}"
+  }
+ ]
+}

@@ -1,0 +1,145 @@
+{
+ "case_id": "case_358",
+ "model": "gemini-3.1-flash-lite",
+ "model_calls": [
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 4218,
+   "output": 18,
+   "cache_read": 4069,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 2241,
+   "output": 18,
+   "cache_read": 6097,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.1-flash-lite",
+   "input": 2299,
+   "output": 778,
+   "cache_read": 6090,
+   "cache_write": 0
+  }
+ ],
+ "validation_rounds": [
+  {
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "plan": {
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_140",
+    "scope": {
+     "scope_id": "scope_509"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_139",
+    "scope": {
+     "scope_id": "scope_509"
+    },
+    "spend_usd": 496,
+    "qualifying_outcomes": 120,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.13,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "correct_practice_org_share_of_workflow_starts",
+     "value": 78.16,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": ">=",
+     "limit": 82,
+     "meets_limit": false
+    }
+   },
+   {
+    "ad_variant_id": "ad_140",
+    "scope": {
+     "scope_id": "scope_509"
+    },
+    "spend_usd": 496,
+    "qualifying_outcomes": 90,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.51,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "correct_practice_org_share_of_workflow_starts",
+     "value": 84.44,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": ">=",
+     "limit": 82,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "secondary-report_2520",
+    "detail": "Ad 139 in scope 509 had a 78.16% audited rate, failing the 82% limit."
+   },
+   {
+    "source_id": "secondary-report_2521",
+    "detail": "Ad 140 in scope 509 had an 84.44% audited rate, passing the 82% limit."
+   },
+   {
+    "source_id": "scope_509",
+    "detail": "Scope 509 is the only eligible scope for the Northeast region."
+   }
+  ],
+  "rationale": "Ad 140 is the only eligible creative that meets the 82% quality floor (84.44% audited rate). Ad 139 failed the quality floor (78.16%). Therefore, the entire budget is allocated to ad 140 in the eligible Northeast scope."
+ },
+ "calls": [
+  {
+   "tool": "read_brief",
+   "input": {
+    "campaign_id": "campaign_30"
+   },
+   "output": "[prefetched into first message]"
+  },
+  {
+   "tool": "get_case_evidence",
+   "input": {},
+   "output": "[prefetched into first message: 7258 chars]"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "68/87"
+   },
+   "output": "{\"result\":0.7816091954022989}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "76/90"
+   },
+   "output": "{\"result\":0.8444444444444444}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 1
+   },
+   "output": "{\"ok\":true,\"warnings\":[]}"
+  }
+ ]
+}

@@ -1,0 +1,216 @@
+{
+ "case_id": "case_107",
+ "model": "gemini-3.5-flash-lite",
+ "model_calls": [
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 6823,
+   "output": 26,
+   "cache_read": 4075,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 2818,
+   "output": 40,
+   "cache_read": 8142,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 3048,
+   "output": 22,
+   "cache_read": 8136,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 3109,
+   "output": 1218,
+   "cache_read": 8129,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 2334,
+   "output": 1244,
+   "cache_read": 10161,
+   "cache_write": 0
+  }
+ ],
+ "validation_rounds": [
+  {
+   "errors": [
+    "evidence source_id scorecards_by_ad_and_scope was not in the retrieved evidence"
+   ],
+   "warnings": []
+  },
+  {
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "plan": {
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_156",
+    "scope": {
+     "scope_id": "scope_160"
+    },
+    "allocation_usd": 160.0
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_156",
+    "scope": {
+     "scope_id": "scope_160"
+    },
+    "spend_usd": 582.48,
+    "qualifying_outcomes": 168,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.47,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_fold8_return_rate",
+     "value": 8.55,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_41",
+    "scope": {
+     "scope_id": "scope_160"
+    },
+    "spend_usd": 582.48,
+    "qualifying_outcomes": 80,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.28,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_fold8_return_rate",
+     "value": 8.7,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_156",
+    "element": "caption opening",
+    "proposed_change": "Keep the winning challenger caption addition 'See what happens to your group chats when you switch to the Fold8.' running in California.",
+    "reference": "ab-test_107 arm_02 / delivery_574 & delivery_575",
+    "reason": "Achieved a lower cost per retained switcher order ($3.47 vs $7.28 for ad_41) while meeting the return rate limit (8.55% <= 10%).",
+    "source_id": "ab-test_107"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_107",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "caption prefix added to ad_156: 'See what happens to your group chats when you switch to the Fold8.'"
+    ],
+    "held_fixed": [
+     "audience",
+     "platform",
+     "placement",
+     "offer",
+     "CTA",
+     "media"
+    ],
+    "finding": "Challenger ad_156 outperformed control ad_41 with a cost per retained switcher order of $3.47 (168 outcomes for $582.48 pooled) versus $7.28 for ad_41 (80 outcomes for $582.48), while both passed the 10% return rate secondary limit (8.55% vs 8.70%)."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "ab-test_107",
+    "detail": "Completed test comparing control ad_41 (arm_01) and challenger ad_156 deliveries (arm_02: delivery_574 and delivery_575) in scope_160."
+   },
+   {
+    "source_id": "scope_160",
+    "detail": "Eligible California scope with max_spend_usd of $160.0."
+   },
+   {
+    "source_id": "delivery_574",
+    "detail": "First treatment delivery for ad_156 in scope_160."
+   },
+   {
+    "source_id": "delivery_575",
+    "detail": "Second treatment delivery for ad_156 in scope_160."
+   }
+  ],
+  "rationale": "Ad_156 (challenger variant) is allocated the full $160 California budget because it achieved a superior cost per retained outcome ($3.47 vs $7.28 for control ad_41) while safely meeting the 10% return rate limit at 8.55%. The gain from the added group chat caption is carried forward for rollout. All budget is fully absorbed by the eligible passing option."
+ },
+ "calls": [
+  {
+   "tool": "read_brief",
+   "input": {
+    "campaign_id": "campaign_09"
+   },
+   "output": "[prefetched into first message]"
+  },
+  {
+   "tool": "get_case_evidence",
+   "input": {},
+   "output": "[prefetched into first message: 16049 chars]"
+  },
+  {
+   "tool": "sql_query",
+   "input": {
+    "sql": "SELECT * FROM sqlite_master WHERE type='table';"
+   },
+   "output": "{\"columns\":[\"type\",\"name\",\"tbl_name\",\"rootpage\",\"sql\"],\"rows\":[],\"truncated\":false}"
+  },
+  {
+   "tool": "compare_rates",
+   "input": {
+    "n_b": 936,
+    "success_b": 80,
+    "success_a": 48,
+    "n_a": 552
+   },
+   "output": "{\"rate_a\":0.08695652173913043,\"rate_b\":0.08547008547008547,\"diff\":0.0014864362690449606,\"ci95\":[-0.028066128746655147,0.031039001284745068],\"p_value\":0.9213108243962568,\"supports_difference\":false,\"note\":\"Small samples rarely support a winner; say so and propose a test instead of over-claiming.\"}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "160 / 3.47"
+   },
+   "output": "{\"result\":46.10951008645533}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 1
+   },
+   "output": "{\"validation_errors\":[\"evidence source_id scorecards_by_ad_and_scope was not in the retrieved evidence\"]}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 2
+   },
+   "output": "{\"ok\":true,\"warnings\":[]}"
+  }
+ ]
+}

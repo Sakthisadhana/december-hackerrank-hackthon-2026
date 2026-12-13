@@ -1,0 +1,215 @@
+{
+ "case_id": "case_140",
+ "model": "gemini-3.5-flash-lite",
+ "model_calls": [
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 8873,
+   "output": 22,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 2833,
+   "output": 24,
+   "cache_read": 6098,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 2895,
+   "output": 23,
+   "cache_read": 6092,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 2956,
+   "output": 25,
+   "cache_read": 6086,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 3020,
+   "output": 25,
+   "cache_read": 6079,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 3083,
+   "output": 1217,
+   "cache_read": 6073,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 2301,
+   "output": 996,
+   "cache_read": 8101,
+   "cache_write": 0
+  }
+ ],
+ "validation_rounds": [
+  {
+   "errors": [
+    "analyzed comparison None is not a visible completed test"
+   ],
+   "warnings": []
+  },
+  {
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "plan": {
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_113",
+    "scope": {
+     "scope_id": "scope_1133"
+    },
+    "allocation_usd": 145.0
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_113",
+    "scope": {
+     "scope_id": "scope_1133"
+    },
+    "spend_usd": 460.86,
+    "qualifying_outcomes": 102,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.52,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "post_publish_verification_failure_rate",
+     "value": 7.32,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_114",
+    "scope": {
+     "scope_id": "scope_1133"
+    },
+    "spend_usd": 460.86,
+    "qualifying_outcomes": 78,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.91,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "post_publish_verification_failure_rate",
+     "value": 6.38,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "scope_1133",
+    "detail": "Scope scope_1133 is eligible with max_spend_usd of 145.0."
+   },
+   {
+    "source_id": "scope_1132",
+    "detail": "Scope scope_1132 is ineligible (eligible=0) and has max_spend_usd null."
+   },
+   {
+    "source_id": "delivery_2035",
+    "detail": "Reference extract delivery_2035 has unavailable outcomes and secondary metrics."
+   },
+   {
+    "source_id": "delivery_2032",
+    "detail": "Delivery delivery_2032 in scope_1133 for ad_113 had 460.86 spend, 102 qualifying outcomes ($4.52 cost per outcome), and 7.32% secondary failure rate (passing the 10% limit)."
+   },
+   {
+    "source_id": "delivery_2033",
+    "detail": "Delivery delivery_2033 in scope_1133 for ad_114 had 460.86 spend, 78 qualifying outcomes ($5.91 cost per outcome), and 6.38% secondary failure rate (passing the 10% limit)."
+   }
+  ],
+  "rationale": "Reference extract delivery_2035 belongs to an ineligible scope with unavailable outcomes, so it does not provide a usable benchmark. In the eligible scope_1133 (max spend USD 145), ad_113 outperforms ad_114 with a lower cost per outcome of USD 4.52 while comfortably meeting the 10% secondary verification failure rate limit at 7.32%. The entire USD 145 budget is allocated to ad_113 in scope_1133 with zero unallocated budget."
+ },
+ "calls": [
+  {
+   "tool": "read_brief",
+   "input": {
+    "campaign_id": "campaign_24"
+   },
+   "output": "[prefetched into first message]"
+  },
+  {
+   "tool": "get_case_evidence",
+   "input": {},
+   "output": "[prefetched into first message: 8731 chars]"
+  },
+  {
+   "tool": "sql_query",
+   "input": {
+    "sql": "SELECT * FROM sqlite_master;"
+   },
+   "output": "{\"columns\":[\"type\",\"name\",\"tbl_name\",\"rootpage\",\"sql\"],\"rows\":[],\"truncated\":false}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "460.86 / 102"
+   },
+   "output": "{\"result\":4.518235294117647}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "460.86 / 78"
+   },
+   "output": "{\"result\":5.908461538461538}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "18 / 246 * 100"
+   },
+   "output": "{\"result\":7.317073170731707}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "18 / 282 * 100"
+   },
+   "output": "{\"result\":6.382978723404255}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 1
+   },
+   "output": "{\"validation_errors\":[\"analyzed comparison None is not a visible completed test\"]}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 2
+   },
+   "output": "{\"ok\":true,\"warnings\":[]}"
+  }
+ ]
+}

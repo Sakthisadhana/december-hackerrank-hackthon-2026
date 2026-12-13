@@ -1,0 +1,145 @@
+{
+ "case_id": "case_155",
+ "model": "gemini-3.5-flash-lite",
+ "model_calls": [
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 8068,
+   "output": 81,
+   "cache_read": 0,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 2142,
+   "output": 844,
+   "cache_read": 6083,
+   "cache_write": 0
+  }
+ ],
+ "validation_rounds": [
+  {
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "plan": {
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_123",
+    "scope": {
+     "scope_id": "scope_398"
+    },
+    "allocation_usd": 155
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_123",
+    "scope": {
+     "scope_id": "scope_398"
+    },
+    "spend_usd": 856.88,
+    "qualifying_outcomes": 160,
+    "primary": {
+     "name": "net_value",
+     "value": 5863.12,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "coastal_collection_return_rate",
+     "value": 5.74,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_124",
+    "scope": {
+     "scope_id": "scope_398"
+    },
+    "spend_usd": 856.88,
+    "qualifying_outcomes": 112,
+    "primary": {
+     "name": "net_value",
+     "value": 3847.12,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "coastal_collection_return_place",
+     "value": 6.32,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "delivery_920",
+    "detail": "ad_123 in scope_398 achieved 160 qualifying outcomes with $856.88 spend and 5.74% return rate."
+   },
+   {
+    "source_id": "delivery_921",
+    "detail": "ad_124 in scope_398 achieved 112 qualifying outcomes with $856.88 spend and 6.32% return rate."
+   },
+   {
+    "source_id": "scope_398",
+    "detail": "scope_398 is eligible with max_spend_usd of 155."
+   }
+  ],
+  "rationale": "Ad 123 in scope 398 generated higher net value ($5,863.12 net value from 160 qualifying orders) compared to Ad 124 ($3,847.12 net value from 112 qualifying orders), while comfortably meeting the secondary return rate limit of 5.74% <= 8%. Therefore, the full $155 budget is allocated to ad_123 in scope_398, answering the client's question on order/result discrepancies by confirming fulfilled and returned orders against placed funnel orders."
+ },
+ "calls": [
+  {
+   "tool": "read_brief",
+   "input": {
+    "campaign_id": "campaign_26"
+   },
+   "output": "[prefetched into first message]"
+  },
+  {
+   "tool": "get_case_evidence",
+   "input": {},
+   "output": "[prefetched into first message: 6490 chars]"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "160 * 42.0 - 856.88"
+   },
+   "output": "{\"result\":5863.12}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "112 * 42.0 - 856.88"
+   },
+   "output": "{\"result\":3847.12}"
+  },
+  {
+   "tool": "sql_query",
+   "input": {
+    "sql": "SELECT * FROM sqlite_master"
+   },
+   "output": "{\"columns\":[\"type\",\"name\",\"tbl_name\",\"rootpage\",\"sql\"],\"rows\":[],\"truncated\":false}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 1
+   },
+   "output": "{\"ok\":true,\"warnings\":[]}"
+  }
+ ]
+}

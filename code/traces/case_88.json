@@ -1,0 +1,192 @@
+{
+ "case_id": "case_88",
+ "model": "gemini-3.5-flash-lite",
+ "model_calls": [
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 4551,
+   "output": 19,
+   "cache_read": 4069,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 2560,
+   "output": 21,
+   "cache_read": 6097,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 2605,
+   "output": 1246,
+   "cache_read": 6090,
+   "cache_write": 0
+  }
+ ],
+ "validation_rounds": [
+  {
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "plan": {
+  "allocations_json": [],
+  "unallocated_budget_usd": 166.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_01",
+    "scope": {
+     "scope_id": "scope_289"
+    },
+    "spend_usd": 91.0,
+    "qualifying_outcomes": 21,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.33,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "kit_eligibility_rejection_rate",
+     "value": 8.33,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_05",
+    "scope": {
+     "scope_id": "scope_289"
+    },
+    "spend_usd": 91.0,
+    "qualifying_outcomes": 28,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.25,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "kit_eligibility_rejection_rate",
+     "value": 14.29,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": false
+    }
+   },
+   {
+    "ad_variant_id": "ad_05",
+    "scope": {
+     "scope_id": "scope_290"
+    },
+    "spend_usd": 91.0,
+    "qualifying_outcomes": 15,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.07,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "kit_eligibility_rejection_rate",
+     "value": 8.89,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "current opening",
+     "model-check opening"
+    ],
+    "varied": [
+     "opening scene"
+    ],
+    "held_fixed": [
+     "New York City audience",
+     "copy",
+     "CTA",
+     "offer",
+     "placement"
+    ],
+    "estimated_cost_usd": 50.0,
+    "available_for_test_usd": 166.0,
+    "fits_budget": true,
+    "fits_deadline": false,
+    "decision_rule": "Switch if the model-check opening lowers cost per confirmed eligible kit request and kit eligibility rejection rate stays at or below 12% after both arms settle."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_88",
+    "detail": "Request budget is USD 166 with decision deadline 2026-01-30."
+   },
+   {
+    "source_id": "ad-limit_13",
+    "detail": "New York test slot is January 28, media floor $22 each arm, setup $6 once. Test starts Jan 28, takes delivery + 2 fulfillment/review days, missing the Jan 31 result deadline."
+   },
+   {
+    "source_id": "delivery_753",
+    "detail": "Ad 01 in scope_289 meets secondary limit at 8.33% rejection rate."
+   },
+   {
+    "source_id": "delivery_754",
+    "detail": "Ad 05 in scope_290 meets secondary limit at 8.89% rejection rate."
+   },
+   {
+    "source_id": "delivery_755",
+    "detail": "Ad 05 in scope_289 fails secondary limit at 14.29% rejection rate."
+   }
+  ],
+  "rationale": "No rollout allocations are made because scope caps and remaining capacities prevent further spending within the USD 166 budget. The balance of USD 166 can buy the USD 50 model-check opening test in New York City (fits_budget: true), but the test cannot meet the January 31 result deadline (fits_deadline: false) because starting on January 28 plus delivery and 2 days of review results in completion after January 31."
+ },
+ "calls": [
+  {
+   "tool": "read_brief",
+   "input": {
+    "campaign_id": "campaign_01"
+   },
+   "output": "[prefetched into first message]"
+  },
+  {
+   "tool": "get_case_evidence",
+   "input": {},
+   "output": "[prefetched into first message: 8197 chars]"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "166 - 0"
+   },
+   "output": "{\"result\":166}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "22 * 2 + 6"
+   },
+   "output": "{\"result\":50}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 1
+   },
+   "output": "{\"ok\":true,\"warnings\":[]}"
+  }
+ ]
+}

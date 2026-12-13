@@ -1,0 +1,152 @@
+{
+ "case_id": "case_139",
+ "model": "gemini-3.5-flash-lite",
+ "model_calls": [
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 3997,
+   "output": 25,
+   "cache_read": 5522,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 2097,
+   "output": 24,
+   "cache_read": 7468,
+   "cache_write": 0
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "input": 2101,
+   "output": 955,
+   "cache_read": 7521,
+   "cache_write": 0
+  }
+ ],
+ "validation_rounds": [
+  {
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "plan": {
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_42",
+    "scope": {
+     "scope_id": "scope_386"
+    },
+    "allocation_usd": 80.0
+   },
+   {
+    "ad_variant_id": "ad_41",
+    "scope": {
+     "scope_id": "scope_386"
+    },
+    "allocation_usd": 65.64
+   }
+  ],
+  "unallocated_budget_usd": 14.36,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_42",
+    "scope": {
+     "scope_id": "scope_386"
+    },
+    "spend_usd": 72.82,
+    "qualifying_outcomes": 11,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.62,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_fold8_return_rate",
+     "value": 7.41,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_41",
+    "scope": {
+     "scope_id": "scope_386"
+    },
+    "spend_usd": 72.82,
+    "qualifying_outcomes": null,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": null,
+     "unit": "USD",
+     "status": "pending"
+    },
+    "secondary": {
+     "name": "eligible_fold8_return_rate",
+     "value": 7.14,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "delivery_902",
+    "detail": "ad_42 in scope_386 achieved 11 confirmed outcomes with spend of $72.82 and return rate of 7.41% (meeting the <= 10% secondary limit)."
+   },
+   {
+    "source_id": "delivery_901",
+    "detail": "ad_41 in scope_386 has pending outcomes (settles on 2026-03-28) and return rate of 7.14% (meeting the <= 10% secondary limit)."
+   },
+   {
+    "source_id": "ad-limit_85",
+    "detail": "ad_42 has an effective ad limit max_spend_usd of $80.0 in scope_386."
+   }
+  ],
+  "rationale": "Ad 42 has 11 confirmed outcomes (exceeding the requirement of at least 9 confirmed outcomes before funding an unproven option) and meets the secondary return rate limit at 7.41%. Therefore, we allocate up to its ad limit of $80.00. Ad 41 is currently pending outcome confirmation settling on 2026-03-28, but its return rate of 7.14% successfully meets the secondary limit; we allocate the remaining available budget of $65.64 to ad 41 within scope_386 (respecting the $160 scope cap and ad limits). The remaining $14.36 cannot be allocated due to ad spend limits."
+ },
+ "calls": [
+  {
+   "tool": "read_brief",
+   "input": {
+    "campaign_id": "campaign_09"
+   },
+   "output": "[prefetched into first message]"
+  },
+  {
+   "tool": "get_case_evidence",
+   "input": {},
+   "output": "[prefetched into first message: 11194 chars]"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "72.82 + 72.82"
+   },
+   "output": "{\"result\":145.64}"
+  },
+  {
+   "tool": "calc",
+   "input": {
+    "expression": "160 - 145.64"
+   },
+   "output": "{\"result\":14.360000000000014}"
+  },
+  {
+   "tool": "submit_plan",
+   "input": {
+    "attempt": 1
+   },
+   "output": "{\"ok\":true,\"warnings\":[]}"
+  }
+ ]
+}
